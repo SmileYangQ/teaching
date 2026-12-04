@@ -436,6 +436,55 @@ section.dp .part{padding:14px 56px 0}
 #vpanel button{font:inherit;font-size:26px;padding:6px 20px;border:3px solid #c96a0a;border-radius:14px;background:#fff7ec;color:#7a4b00;cursor:pointer}
 #vpanel #voiceNote{font-size:22px;color:#9a3b00}
 #vpanel b{font-size:36px;color:#d6361f}
+.dp .ctrl{gap:8px}
+.dp .ctrl .btn{font-size:30px;padding:4px 10px;min-width:0;line-height:1.25}
+.dp .vid.caphide .cap{visibility:hidden}
+.dp .ghead .spk{margin-left:auto;font-size:24px;padding:4px 14px}
+.dp .gskip{font-size:24px;padding:4px 14px;margin-left:10px}
+.dp .game .qt{font-size:26px;line-height:1.9}
+.dp .game .qbody{flex:1 1 360px}
+.dp .game .qleft{width:300px;max-width:300px}
+.dp .game .qleft .sci,.dp .game .qleft .pv input{min-width:0;width:100%}
+.dp .game .qleft .sct{font-size:15px}
+@keyframes hlh{from{fill:#4aa3e8}to{fill:#9fd3ff}}
+.dp .hlg rect[fill="#4aa3e8"],.dp .hlr[fill="#4aa3e8"]{animation-name:hlh}
+.dp .hlg rect.a-pop[fill="#4aa3e8"],.dp .hlr.a-pop[fill="#4aa3e8"]{animation:pop .5s cubic-bezier(.3,1.5,.6,1) both,hlh .9s ease-in-out infinite alternate}
+.dp .hlg rect.a-grow[fill="#4aa3e8"]{animation-name:grow,hlh}
+.dp .ctrl .mute.on{background:#d6361f;color:#fff;border-color:#d6361f}
+
+/* ===== v3 版面：標題列在上、題目、教學動畫（最大）、字幕＋播放鈕在下；段落按鈕收進左側抽屜 ===== */
+section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
+.dp .phead{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:16px;height:54px;margin:0}
+.dp .phead>div{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:nowrap;min-width:0}
+.dp .phead h2{font-size:30px;margin:0;white-space:nowrap}
+.dp .phead p{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp .prog{display:none!important}
+.dp .menub{flex:none;font-size:34px;line-height:1;min-width:64px;height:50px;padding:0 14px;border-radius:14px;border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer}
+.dp .vid{padding:0;border:0;background:none;box-shadow:none;margin:0;border-radius:0}
+.dp .vid .segs{position:absolute;left:0;top:70px;z-index:30;width:340px;max-height:880px;overflow:auto;flex-direction:column;flex-wrap:nowrap;gap:8px;padding:14px;margin:0;background:#fff;border:3px solid #e7c9a0;border-left:0;border-radius:0 22px 22px 0;box-shadow:6px 8px 26px rgba(0,0,0,.3);transform:translateX(-110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.dp .vid.segopen .segs{transform:none;visibility:visible;transition:transform .22s}
+.dp .vid .segs button{width:100%;text-align:left;font-size:28px;min-height:60px;white-space:normal;line-height:1.3}
+.dp .vid .vbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:70px minmax(0,1fr) 128px;row-gap:8px;column-gap:0;height:1004px}
+.dp .vbox>.vq{grid-column:1/3;grid-row:1;font-size:42px;line-height:1.45;margin:0;padding:4px 18px;white-space:nowrap;overflow:hidden;align-items:center}
+.dp .vbox>.vq[hidden]{display:flex!important;visibility:hidden}
+.dp .vbox>.stagebox{grid-column:1/3;grid-row:2;min-height:0;height:100%;align-self:stretch;display:block}
+.dp .vbox .stage{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.dp .vbox>.cap{grid-column:1;grid-row:3;font-size:42px;line-height:1.35;margin:0;height:128px;min-height:0;overflow:hidden;padding:8px 16px;display:block}
+.dp .vbox>.endcard{grid-column:1/3;grid-row:2;align-self:end;justify-self:center;z-index:6;margin:0 0 16px;font-size:30px}
+.dp .vbox>.ctrl{grid-column:2;grid-row:3;align-self:center;margin:0 240px 0 16px;flex-wrap:nowrap}
+.dp .ctrl .cnt{position:absolute;top:20px;right:60px;font-size:26px;margin:0}
+.dp .ctrl .bar{position:absolute;left:40px;right:40px;top:930px;height:6px;margin:0;flex:none}
+.dp .vid.measure .stage *{animation:none!important}
+#st:has(.slide.on .vbox:not([hidden])) #navb{display:none!important}
+.dp .pscroll{height:800px}
+.dp .game .q.hasleft{grid-template-columns:300px minmax(0,1fr)}
+.dp .game .q.hasleft .qleft{grid-column:1;grid-row:1/3}
+.dp .game .q.hasleft .qbody{grid-column:2;grid-row:1}
+.dp .game .q.hasleft .qfig{grid-column:2;grid-row:2}
+@keyframes hlp{from{fill:#8e5bd4}to{fill:#b995ee}}
+.dp .hlg rect[fill="#8e5bd4"],.dp .hlr[fill="#8e5bd4"]{animation-name:hlp}
+.dp .hlg rect.a-pop[fill="#8e5bd4"],.dp .hlr.a-pop[fill="#8e5bd4"]{animation:pop .5s cubic-bezier(.3,1.5,.6,1) both,hlp .9s ease-in-out infinite alternate}
+.dp .hlg rect.a-grow[fill="#8e5bd4"]{animation-name:grow,hlp}
 </style><style id="wscss"></style></head><body>
 <div id="fr"><div id="st">
 <div data-id="toc" data-ch="0" class="slide"><section><h2>目次</h2></section></div><div data-id="p01" data-ch="0" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part1">
@@ -799,7 +848,7 @@ function paper(x,y,s,anim){return `<rect${cl(anim,'a-pop')} x="${x}" y="${y}" wi
 function vlines(x,y,s,anim){let m='';for(let i=1;i<10;i++){const X=x+s*i/10;m+=`<line${cl(anim,'a-draw')} style="animation-delay:${anim?i*.1:0}s" x1="${X}" y1="${y}" x2="${X}" y2="${y+s}" stroke="${P.line}" stroke-width="1.2"/>`}return m}
 function hlines(x,y,s,anim){let m='';for(let i=1;i<10;i++){const Y=y+s*i/10;m+=`<line${cl(anim,'a-draw')} style="animation-delay:${anim?i*.1:0}s" x1="${x}" y1="${Y}" x2="${x+s}" y2="${Y}" stroke="${P.line}" stroke-width="1.2"/>`}return m}
 function grid(x,y,s){return paper(x,y,s)+vlines(x,y,s)+hlines(x,y,s)}
-function cells(x,y,s,list,anim,d0=0,st=.3){const c=s/10;return list.map((i,k)=>`<rect${cl(anim,'a-pop')} style="animation-delay:${anim?d0+k*st:0}s" x="${x+Math.floor(i/10)*c}" y="${y+(i%10)*c}" width="${c}" height="${c}" fill="${P.shade}" stroke="#e08a2a" stroke-width=".8"/>`).join('')}
+function cells(x,y,s,list,anim,d0=0,st=.3,mode){const c=s/10;return list.map((i,k)=>`<rect${cl(anim,'a-pop')}${(mode==='T'||(mode==='S'&&k<Math.floor(list.length/10)*10))?' data-t="1"':''} style="animation-delay:${anim?d0+k*st:0}s" x="${x+Math.floor(i/10)*c}" y="${y+(i%10)*c}" width="${c}" height="${c}" fill="${P.shade}" stroke="#e08a2a" stroke-width=".8"/>`).join('')}
 function strips(x,y,s,list,anim,d0=0,st=.3){const c=s/10;return list.map((i,k)=>`<rect${cl(anim,'a-pop')} style="animation-delay:${anim?d0+k*st:0}s" x="${x+i*c}" y="${y}" width="${c}" height="${s}" fill="${P.shade}" stroke="#e08a2a" stroke-width=".8"/>`).join('')}
 function fullShade(x,y,s,anim){return `<rect${cl(anim,'a-pop')} x="${x}" y="${y}" width="${s}" height="${s}" fill="${P.shade}" stroke="${P.edge}" stroke-width="2"/>`}
 function lbl(k,x,y,t,o={}){const{size=28,anchor='start',color=INK,anim=true,delay=0}=o;return `<g class="lbl${anim?' a-pop':''}" data-k="${k}" style="animation-delay:${delay}s"><rect class="gl" rx="10"/><text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${anchor}" fill="${color}">${t}</text></g>`}
@@ -923,7 +972,7 @@ rate=store.get('d01rate',.9);$('#rateSel').value=String(rate);
 function stopSpeech(){window.__narrStop&&__narrStop();if(hasTTS)try{speechSynthesis.cancel()}catch(e){}}
 function say(text){const au=window.__narrAudio&&__narrAudio(text);if(au&&voiceOn){stopSpeech();return au(rate).then(ok=>ok?undefined:say0(text))}return say0(text)}
 function say0(text){return new Promise(res=>{const fb=()=>setTimeout(res,(330*text.length+500)/rate);
- if(!voiceOn||!hasTTS){fb();return}
+ if(!voiceOn||!hasTTS||window.__muted){fb();return}
  try{stopSpeech();const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';if(curVoice)u.voice=curVoice;u.rate=rate;let done=false;
   const fin=()=>{if(!done){done=true;clearTimeout(g);res()}};const g=setTimeout(fin,(600*text.length+4000)/rate);let started=false;u.onstart=()=>{started=true};setTimeout(()=>{if(!started){try{speechSynthesis.cancel()}catch(e){}fin()}},6000);u.onend=fin;u.onerror=fin;
   setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fin()}},60)}catch(e){fb()}})}
@@ -989,10 +1038,10 @@ const SEGS={
   {cap:'再塗3格，是 0.03 張。',act:S=>A(S,cells(60,70,300,[10,11,12],1)+lbl('c2',400,220,'3格 = 0.03 張'))},
   {cap:'0.1 和 0.03 合起來，用直式算：小數點對齊，0.1 + 0.03 = 0.13 張。',min:4600,act:S=>A(S,vcalc('c3',560,290,['0.1','0.03'],'+','0.13',{fs:32,unit:'張'}))}]},
  {t:'試試看',q:'27個 0.01 是多少？55/100 是多少？（答案用小數表示）',build:S=>A(S,grid(60,70,300)),steps:[
-  {cap:'試試看：27個 0.01，先塗2條，是 0.2。',min:1800,act:S=>A(S,cells(60,70,300,range(20),1,0,.05)+lbl('d1',400,140,'2條 = 0.2'))},
+  {cap:'試試看：27個 0.01，先塗2條，是 0.2。',min:1800,act:S=>A(S,cells(60,70,300,range(20),1,0,.05,'T')+lbl('d1',400,140,'2條 = 0.2'))},
   {cap:'再塗7格，是 0.07。',act:S=>A(S,cells(60,70,300,range(20,27),1,0,.2)+lbl('d2',400,220,'7格 = 0.07'))},
   {cap:'0.2 和 0.07 合起來，用直式算：0.2 + 0.07 = 0.27。27個 0.01 就是 0.27。',min:4600,act:S=>A(S,vcalc('d3',560,290,['0.2','0.07'],'+','0.27',{fs:32})+lbl('d3b',400,432,'27個 0.01 = 0.27',{size:26,color:BLUE,delay:3.2}))},
-  {cap:'55/100 是100份裡的55份，寫成小數是 0.55。',min:2600,act:S=>{S.innerHTML='';A(S,grid(60,70,300)+cells(60,70,300,range(55),1,0,.03)+lblFrac('d4',400,235,'','55','100','= 0.55',{size:40,color:BLUE}))}}]}],
+  {cap:'55/100 是100份裡的55份，寫成小數是 0.55。',min:2600,act:S=>{S.innerHTML='';A(S,grid(60,70,300)+cells(60,70,300,range(55),1,0,.03,'S')+lblFrac('d4',400,235,'','55','100','= 0.55',{size:40,color:BLUE}))}}]}],
 4:[
  {t:'1毫米是幾公分',q:'1毫米是幾公分？',steps:[
   {cap:'這是一把尺，從 0 到 5 公分。',min:2400,act:S=>A(S,rulerCm(60,70,680,5,1))},
@@ -1026,7 +1075,7 @@ const SEGS={
   {cap:'所以 1.36 公尺，就是1公尺36公分。',act:S=>A(S,lbl('d3',525,360,'1.36公尺 = 1公尺36公分',{anchor:'middle',size:36,color:BLUE}))}]}],
 5:[
  {t:'0.3 和 0.05',q:'3個 0.1 張色紙和5個 0.01 張色紙合起來是幾張色紙？把答案記在定位板上。',build:S=>A(S,grid(60,60,300)),steps:[
-  {cap:'3個 0.1 張，就是3條，是 0.3 張。',min:1800,act:S=>A(S,cells(60,60,300,range(30),1,0,.03)+lbl('a1',400,100,'3個 0.1 張 = 0.3 張',{size:26}))},
+  {cap:'3個 0.1 張，就是3條，是 0.3 張。',min:1800,act:S=>A(S,cells(60,60,300,range(30),1,0,.03,'T')+lbl('a1',400,100,'3個 0.1 張 = 0.3 張',{size:26}))},
   {cap:'5個 0.01 張，就是5小格，是 0.05 張。',act:S=>A(S,cells(60,60,300,range(30,35),1,0,.25)+lbl('a2',400,158,'5個 0.01 張 = 0.05 張',{size:26}))},
   {cap:'0.3 和 0.05 合起來，用直式算：0.3 + 0.05 = 0.35 張，讀作「零點三五張」。',min:4600,act:S=>A(S,vcalc('a3',560,222,['0.3','0.05'],'+','0.35',{fs:30,unit:'張'}))},
   {cap:'記在定位板上：個位是0，十分位是3，百分位是5。',min:2400,glow:['b0','b1','b2'],act:S=>{S.querySelectorAll('[data-k="a3"]').forEach(e=>e.remove());A(S,lbl('a4',400,222,'合起來：0.35 張',{size:30,color:BLUE,anim:false})+board(400,262,115,['0','3','5'],1))}}]},
@@ -1046,7 +1095,7 @@ const SEGS={
   {cap:'7 在百分位，表示7個 0.01。',glow:['g7','m7'],act:S=>A(S,`<line class="a-draw" x1="470" y1="246" x2="630" y2="292" stroke="${BLUE}" stroke-width="3"/>`+lbl('m7',640,330,'7個 0.01',{anchor:'middle',size:32}))},
   {cap:'1.37 就是1個 1、3個 0.1 和7個 0.01 合起來，用直式算：1 + 0.3 + 0.07 = 1.37。',min:5200,glow:['m9'],act:S=>A(S,vcalc('m9',740,80,['1','0.3','0.07'],'+','1.37',{fs:28}))}]},
  {t:'15個 0.01',q:'7個 0.1 和 15個 0.01 合起來是多少？',build:S=>A(S,grid(60,60,300)),steps:[
-  {cap:'7個 0.1 和 15個 0.01 合起來是多少？先塗7個 0.1，就是7條。',min:2200,act:S=>A(S,cells(60,60,300,range(70),1,0,.02)+lbl('e1',400,100,'7個 0.1',{size:26}))},
+  {cap:'7個 0.1 和 15個 0.01 合起來是多少？先塗7個 0.1，就是7條。',min:2200,act:S=>A(S,cells(60,60,300,range(70),1,0,.02,'T')+lbl('e1',400,100,'7個 0.1',{size:26}))},
   {cap:'再塗15個 0.01。其中10個 0.01 剛好塗滿1條，可以換成1個 0.1。',min:3000,act:S=>A(S,cells(60,60,300,range(70,80),1,0,.12)+`<rect class="a-fade" style="animation-delay:1.2s" x="268" y="58" width="34" height="304" fill="none" stroke="${BLUE}" stroke-width="4" rx="3"/>`+lbl('e2',400,158,'10個 0.01 = 1個 0.1',{size:26,delay:1.2}))},
   {cap:'15個 0.01 用掉10個，還剩下5個 0.01。',act:S=>A(S,cells(60,60,300,range(80,85),1,0,.25)+lbl('e3',400,214,'剩下 5個 0.01',{size:26}))},
   {cap:'所以是8個 0.1 和5個 0.01，合起來是 0.85。',act:S=>A(S,lbl('e4',400,264,'8個 0.1 和 5個 0.01 = 0.85',{size:24,color:BLUE}))},
@@ -1073,7 +1122,7 @@ const SEGS={
 6:[
  {t:'0.49 和 0.44',q:'0.49 公尺的彩帶和 0.44 公尺的繩子，哪一條比較長？',build:S=>A(S,boardN(70,40,105,2)+`<text x="62" y="${bry(40,0)}" font-size="20" font-weight="700" text-anchor="end" fill="${INK}">彩帶</text><text x="62" y="${bry(40,1)}" font-size="20" font-weight="700" text-anchor="end" fill="${INK}">繩子</text>`),steps:[
   {cap:'0.49 公尺的彩帶和 0.44 公尺的繩子，哪一條比較長？先記在定位板上。',min:2800,glow:['a0','a1','a2','b0','b1','b2'],act:S=>A(S,['0','4','9'].map((d,i)=>dgt('a'+i,bcx(70,105,i),bry(40,0),d,{pop:1,size:40,delay:i*.25})).join('')+['0','4','4'].map((d,i)=>dgt('b'+i,bcx(70,105,i),bry(40,1),d,{pop:1,size:40,delay:.8+i*.25})).join(''))},
-  {cap:'方法一：0.49 公尺是49個 0.01 公尺，0.44 公尺是44個 0.01 公尺。',min:3000,act:S=>A(S,grid(470,40,140)+cells(470,40,140,range(49),1,0,.02)+grid(630,40,140)+cells(630,40,140,range(44),1,.5,.02)+lbl('g1',540,212,'0.49',{size:24,anchor:'middle'})+lbl('g2',700,212,'0.44',{size:24,anchor:'middle'})+lbl('m1',70,282,'0.49 是 49個 0.01，0.44 是 44個 0.01',{size:24,delay:1.4}))},
+  {cap:'方法一：0.49 公尺是49個 0.01 公尺，0.44 公尺是44個 0.01 公尺。',min:3000,act:S=>A(S,grid(470,40,140)+cells(470,40,140,range(49),1,0,.02,'S')+grid(630,40,140)+cells(630,40,140,range(44),1,.5,.02,'S')+lbl('g1',540,212,'0.49',{size:24,anchor:'middle'})+lbl('g2',700,212,'0.44',{size:24,anchor:'middle'})+lbl('m1',70,282,'0.49 是 49個 0.01，0.44 是 44個 0.01',{size:24,delay:1.4}))},
   {cap:'49個比44個多，所以 0.49 大於 0.44。',act:S=>A(S,lbl('m2',70,328,'49 > 44，所以 0.49 > 0.44',{size:24}))},
   {cap:'方法二：從最大的位數開始比。個位都是 0，十分位都是 4，一樣大。',min:3000,hlBox:[0,0,0,0],act:S=>A(S,colBox(70,40,105,0,2,'#2e9e5b')+colBox(70,40,105,1,2,'#2e9e5b')+lbl('m3',70,382,'個位一樣，十分位也一樣',{size:24}))},
   {cap:'再比百分位，9 大於 4，所以 0.49 大於 0.44，彩帶比較長。',min:3000,hlBox:[0,0,0,0],act:S=>A(S,colBox(70,40,105,2,2,RED)+lbl('m4',70,432,'百分位 9 > 4　答：彩帶比較長',{size:26,color:BLUE}))}]},
@@ -1145,7 +1194,7 @@ class Player{
   const qs=document.getElementById('qs'+root.dataset.b);
   root.innerHTML=`<div class="segs" role="group" aria-label="影片段落">${segs.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s.t}</button>`).join('')}<button type="button" class="pr">${segs.length+1}. 動手練習</button></div>
   <div class="vbox"><div class="vq" hidden></div><div class="cap" aria-live="polite"></div><div class="stagebox"><svg class="stage" viewBox="0 0 800 450" role="img" aria-label="教學動畫"></svg><button class="bigplay" type="button" aria-label="播放影片">${PLAY}</button></div><div class="endcard" hidden><span class="endmsg">這一段播完了！</span><button class="btn warm rep" type="button">重播這段</button><button class="btn nx" type="button">下一段</button></div>
-  <div class="ctrl"><button class="btn ghost pv" type="button">上一句</button><button class="btn pl" type="button">播放</button><button class="btn ghost nt" type="button">下一句</button><div class="bar"><i></i></div><span class="cnt"></span></div></div>
+  <div class="ctrl"><button class="btn ghost pv" type="button" title="上一句" aria-label="上一句">⏮️</button><button class="btn pl" type="button" title="播放／暫停" aria-label="播放／暫停">▶️</button><button class="btn ghost nt" type="button" title="下一句" aria-label="下一句">⏭️</button><button class="btn ghost rp" type="button" title="重播這一句" aria-label="重播這一句">🔁</button><button class="btn ghost hc" type="button" title="隱藏字幕（先猜再看答案）" aria-label="隱藏字幕">🙈</button><button class="btn ghost all" type="button" title="連續播放：從第 1 段一路播到「動手練習」前" aria-label="連續播放">🎬</button><button class="btn ghost mute" type="button" title="點一下靜音" aria-label="靜音">🔊</button><div class="bar"><i></i></div><span class="cnt"></span></div></div>
   <div class="pract" hidden></div>`;
   if(qs)qs.remove();$('.pract',root).appendChild(gameBox(+root.dataset.b));
   $('.segs .pr',root).onclick=()=>this.practice();
@@ -1156,7 +1205,7 @@ class Player{
   $('.rep',root).onclick=()=>this.go(this.si,0,true);
   $('.nx',root).onclick=()=>{if(this.si<this.segs.length-1)this.go(this.si+1,0,true);else this.practice()};
   this.go(0,0,false)}
- go(si,st,play){this.tok++;stopSpeech();this.si=si;this.st=st;this.done=false;this.svg.classList.remove('hold');$('.vq',this.root).classList.remove('reading');
+ go(si,st,play){this.once=false;if(this._k)this._k=0;else this.cont=false;this.tok++;stopSpeech();this.si=si;this.st=st;this.done=false;this.svg.classList.remove('hold');$('.vq',this.root).classList.remove('reading');
   const seg=this.segs[si],S=this.svg;S.innerHTML='';
   if(seg.build)seg.build(S);
   const SH=[P.shade,'#8fb8ff'],shades=()=>[...S.querySelectorAll('rect')].filter(e=>SH.includes(e.getAttribute('fill')));let last=[];
@@ -1168,7 +1217,7 @@ class Player{
    let hl=[];if(step.hlBox)hl=shades().filter(e=>inB(e,step.hlBox));else if(/合起來/.test(step.cap))hl=shades();else if(cur.length)hl=cur;else if(/\d\.\d|\d\/\d/.test(step.cap)){const l=last.filter(e=>e.isConnected);hl=l.length?l:shades()}
    const hs=new Set(hl.filter(e=>e.parentNode===S)),runs=[];let run=null;[...S.children].forEach(e=>{if(hs.has(e)){if(!run){run=[];runs.push(run)}run.push(e)}else run=null});runs.forEach(rn=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','hlg');S.insertBefore(g,rn[0]);rn.forEach(e=>g.appendChild(e))})
    hl.filter(e=>e.parentNode!==S&&!(e.parentNode.classList&&e.parentNode.classList.contains('hlg'))).forEach(e=>e.classList.add('hlr'))}
-  fitGlows(S);
+  fitGlows(S);window.__dpTint&&__dpTint(S);window.__dpAfterGo&&__dpAfterGo(S);
   const gl=step.glow||[...S.querySelectorAll('.lbl')].map(g=>g.dataset.k).filter(k=>!before.has(k));
   gl.forEach(k=>S.querySelectorAll(`[data-k="${k}"]`).forEach(g=>g.classList.add('glow')));
   this.cap.innerHTML=capHtml(step.cap);{const vq=$('.vq',this.root);vq.hidden=!seg.q;if(seg.q)vq.innerHTML='<b>題目</b>'+capHtml(seg.q)}
@@ -1179,18 +1228,19 @@ class Player{
   this.setPlaying(play);if(play)this.run()}
  refit(){fitGlows(this.svg)}
  practice(){this.pause();$('.vbox',this.root).hidden=true;$('.pract',this.root).hidden=false;$$('.segs button[data-i]',this.root).forEach(b=>b.classList.remove('on'));$('.segs .pr',this.root).classList.add('on')}
- setPlaying(p){this.playing=p;$('.pl',this.root).textContent=p?'暫停':(this.done?'重播':'播放');$('.bigplay',this.root).hidden=p||this.everPlayed;if(p)this.everPlayed=true}
+ setPlaying(p){this.playing=p;$('.pl',this.root).textContent=p?'⏸️':(this.done?'🔄':'▶️');$('.bigplay',this.root).hidden=p||this.everPlayed;if(p)this.everPlayed=true}
  run(){const tok=this.tok,seg=this.segs[this.si],step=seg.steps[this.st],vq=$('.vq',this.root),S=this.svg;
   const main=()=>{if(tok!==this.tok)return;S.classList.remove('hold');vq.classList.remove('reading');this.cap.innerHTML=capHtml(step.cap);const t0=performance.now();
-   say(step.say||toSay(step.cap)).then(()=>{if(tok!==this.tok)return;const w=Math.max(0,(step.min||1200)-(performance.now()-t0))+600;setTimeout(()=>{if(tok===this.tok)this.next(true)},w)})};
+   say(step.say||toSay(step.cap)).then(()=>{if(tok!==this.tok)return;const w=Math.max(0,(step.min||1200)-(performance.now()-t0))+600;setTimeout(()=>{if(tok===this.tok){if(this.once){this.once=false;this.setPlaying(false)}else this.next(true)}},w)})};
   if(this.st===0&&seg.q){S.classList.add('hold');vq.classList.add('reading');this.cap.innerHTML='<span class="qcap">先聽題目：</span>'+capHtml(seg.q);
    say(toSay('先聽題目。'+seg.q)).then(()=>setTimeout(main,500))}else main()}
  next(auto){const seg=this.segs[this.si];
-  if(this.st<seg.steps.length-1){this.go(this.si,this.st+1,auto||this.playing);return}
-  if(auto){this.tok++;this.done=true;this.setPlaying(false);const ec=$('.endcard',this.root);ec.hidden=false;$('.nx',this.root).textContent=this.si>=this.segs.length-1?'去動手練習':'下一段';return}
+  if(this.st<seg.steps.length-1){if(auto&&this.cont)this._k=1;this.go(this.si,this.st+1,auto||this.playing);return}
+  if(auto&&this.cont&&this.si<this.segs.length-1){this._k=1;this.go(this.si+1,0,true);return}
+  if(auto){this.cont=false;this.tok++;this.done=true;this.setPlaying(false);const ec=$('.endcard',this.root);ec.hidden=false;$('.nx',this.root).textContent=this.si>=this.segs.length-1?'去動手練習':'下一段';return}
   if(this.si<this.segs.length-1)this.go(this.si+1,0,this.playing)}
  prev(){if(this.st>0)this.go(this.si,this.st-1,this.playing);else if(this.si>0)this.go(this.si-1,0,this.playing)}
- pause(){if(this.playing){this.tok++;stopSpeech();this.setPlaying(false)}this.svg.classList.remove('hold');$('.vq',this.root).classList.remove('reading')}
+ pause(){this.cont=false;if(this.playing){this.tok++;stopSpeech();this.setPlaying(false)}this.svg.classList.remove('hold');$('.vq',this.root).classList.remove('reading')}
  toggle(){if(this.playing)this.pause();else this.go(this.si,this.done?0:this.st,true)}
 }
 
@@ -1665,18 +1715,19 @@ function wordP(k,op){const nm=pick(NAMES);if(op==='+'){const c=pick([['蘋果','
 function makeSet(b){const ks=GAME[b],out=[],seen=new Set();let pool=[];
  while(out.length<10){if(!pool.length)pool=shuf([...ks]);const k=pool.pop();let sp,key,tr=0;do{sp=k();key=sp.custom?sp.custom+out.length:(sp.q+JSON.stringify(sp.f))}while(seen.has(key)&&++tr<6);seen.add(key);out.push(sp)}
  return out}
-let autoRead=store.get('d01autoread',true);
+let autoRead=store.get('d01autoread',false);
 function gameBox(b){const box=document.createElement('div');box.className='game';let set=[],idx=0,res=[],round=(store.get('d01rounds',{})[b]||0);
  const intro=()=>{box.innerHTML=`<div class="gstart"><h3>闖關挑戰</h3><p>一關有 10 題，全部答對就過關！<br>一次就答對加 10 分，想一想再答對加 5 分。每一關的題目都不一樣。</p><button class="btn warm gbig" type="button">開始第 ${round+1} 關</button></div>`;$('.gbig',box).onclick=start};
  const start=()=>{set=makeSet(b);idx=0;res=[];show()};
  const show=()=>{if(idx>=set.length){finish();return}
-  box.innerHTML=`<div class="ghead"><b class="gtt">第 ${round+1} 關</b><label class="gauto"><input type="checkbox" class="gar"${autoRead?' checked':''}>自動唸題目</label><div class="gdots">${range(10).map(i=>`<span class="gd${i<idx?(res[i]?' ok':' mid'):i===idx?' cur':''}">${i+1}</span>`).join('')}</div><span class="gsc">★ ${res.filter(x=>x).length}</span></div><div class="gq"></div>`;
+  box.innerHTML=`<div class="ghead"><b class="gtt">第 ${round+1} 關</b><label class="gauto"><input type="checkbox" class="gar"${autoRead?' checked':''}>自動唸題目</label><div class="gdots">${range(10).map(i=>`<span class="gd${i<idx?(res[i]?' ok':' mid'):i===idx?' cur':''}">${i+1}</span>`).join('')}</div><button class="btn ghost gskip" type="button" title="換一題（不算分）">🔀 換一題</button><span class="gsc">★ ${res.filter(x=>x).length}</span></div><div class="gq"></div>`;
   $('.gar',box).onchange=e=>{autoRead=e.target.checked;store.set('d01autoread',autoRead)};
+  $('.gskip',box).onclick=()=>{const ns=makeSet(b);set[idx]=ns[(Math.random()*ns.length)|0]||set[idx];show()};
   const sp=set[idx],opt={game:true,last:idx===set.length-1,onWin:first=>{res[idx]=first;idx++;show()}};
   const card=sp.custom?({paint10:paintTenCard,paint:paintCard,slider:sliderCard,nline:nlineCard}[sp.custom])(opt):qCard(sp,b,null,opt);
   card.classList.add('wide');$('.gq',box).appendChild(card);stopSpeech();
   const qb=card.querySelector('.qbody'),tb=document.createElement('div');tb.className='qtools';tb.innerHTML=`<button class="btn ghost spk" type="button">${SPK}唸題目</button>`;qb.prepend(tb);
-  const readQ=()=>say(toSay(sp.custom?card.querySelector('.qt').textContent:qText(sp)));tb.querySelector('.spk').onclick=readQ;
+  const readQ=()=>say(toSay(sp.custom?card.querySelector('.qt').textContent:qText(sp)));tb.querySelector('.spk').onclick=readQ;$('.gskip',box).before(tb.querySelector('.spk'));tb.remove();
   const hd=card.querySelector('.hint');if(hd&&hd.textContent.trim()){const hb=document.createElement('button');hb.className='btn ghost hintb';hb.type='button';hb.textContent='提示';hb.onclick=()=>{hd.hidden=false;card.dataset.hinted='1';say(toSay(spoken(hd.innerHTML)))};const qa=card.querySelector('.qact');qa.insertBefore(hb,qa.querySelector('.fb'))}
   if(!sp.custom&&!card.querySelector('.pv')){const sc=document.createElement('div');sc.className='scratch';sc.innerHTML=`<div class="sct">定位板：可以先把數字寫在這裡想一想（不算分）</div><div style="overflow-x:auto"><table class="pv"><tr><th class="pt">個位<small>(1)</small></th><th>十分位<small>(0.1)</small></th><th>百分位<small>(0.01)</small></th></tr>${range(sp.rows||(b===7?3:Math.max(1,Math.min(4,(sp.q.replace(/<[^>]+>/g,'').match(/\d+\.\d+/g)||[]).length)))).map(()=>`<tr>${['個位','十分位','百分位'].map(n=>`<td><input class="sci" maxlength="3" inputmode="numeric" autocomplete="off" aria-label="草稿${n}"></td>`).join('')}</tr>`).join('')}</table></div><button class="btn ghost scclr" type="button">清除</button>`;sc.querySelector('.scclr').onclick=()=>sc.querySelectorAll('.sci').forEach(i=>i.value='');card.dataset.sc=1;card._sc=sc}
   {const left=document.createElement('div');left.className='qleft';const qt=card.querySelector('.qt');
@@ -1702,7 +1753,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>Object.val
 const D=window.__dp,vidOf=()=>SL[c].querySelector('.vid[data-b]');
 window.__dpPage=()=>{D.stopSpeech();window.__narrWarmPage&&__narrWarmPage();Object.values(D.players).forEach(p=>p.pause());
  document.getElementById('st').classList.toggle('istoc',SL[c].dataset.id==='toc');
- const r=vidOf();if(r){const b=r.dataset.b;if(!D.players[b])D.players[b]=new D.Player(r,D.SEGS[b]);else D.players[b].refit()}};
+ const r=vidOf();if(r){const b=r.dataset.b;if(!D.players[b]){D.players[b]=new D.Player(r,D.SEGS[b]);window.__dpCrop&&__dpCrop(D.players[b],r)}else D.players[b].refit();window.__wireCtrl&&__wireCtrl(r,D.players[b])}};
 window.__dpStep=d=>{const r=vidOf();if(!r)return false;const P=D.players[r.dataset.b];if(!P)return false;
  const pr=r.querySelector('.pract'),inPr=!!pr&&!pr.hidden,last=P.segs.length-1;
  if(d>0){if(inPr)return false;if(P.si>=last&&P.st>=P.segs[last].steps.length-1){P.practice();return true}P.next(false);return true}
@@ -2179,11 +2230,70 @@ window.__narrStop=()=>{const a=cur.a,f=cur.fin;cur.a=null;cur.fin=null;if(a){try
 window.__narrAudio=text=>{const src=window.__NARR[text];if(!src)return null;
  return rate=>new Promise(res=>{const a=get(src);let done=false;
   const fin=ok=>{if(!done){done=true;a.onended=a.onerror=null;if(cur.a===a){cur.a=null;cur.fin=null}res(ok)}};
-  cur.a=a;cur.fin=fin;a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,(rate||.9)/.9));
+  cur.a=a;cur.fin=fin;a.muted=!!window.__muted;a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,(rate||.9)/.9));
   a.onended=()=>fin(true);a.onerror=()=>fin(false);
   try{a.pause();a.currentTime=0}catch(e){}
   const p=a.play();if(p&&p.catch)p.catch(()=>fin(false))})};
+window.__dpTint=S=>{try{
+ const papers=[...S.querySelectorAll('rect')].filter(r=>r.getAttribute('fill')==='#fde4c4').map(r=>+r.getAttribute('width'));
+ S.querySelectorAll('rect').forEach(r=>{if(r.getAttribute('fill')!=='#f6a23c'||r.dataset.t)return;const w=+r.getAttribute('width'),h=+r.getAttribute('height');
+  if(Math.abs(w-h)<.01&&papers.some(p=>Math.abs(p-10*w)<1.5)){r.setAttribute('fill','#4aa3e8');r.setAttribute('stroke','#2b7bc0')}});
+ S.querySelectorAll('text').forEach(t=>{if(t.childElementCount||!/0\.\d/.test(t.textContent))return;
+  const parts=t.textContent.split(/(\d+\.\d+)/);if(parts.length<3)return;t.textContent='';
+  parts.forEach(p=>{if(!p)return;const m=/^0\.(\d)(\d)?$/.exec(p),ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.textContent=p;
+   if(m){if(m[2]===undefined)ts.setAttribute('fill','#d9730d');else if(m[1]==='0')ts.setAttribute('fill','#1f78c8')}
+   t.appendChild(ts)})})}catch(e){}};
+window.__muted=false;
+const paint=()=>document.querySelectorAll('.mute').forEach(b=>{const m=window.__muted;b.textContent=m?'🔇':'🔊';b.classList.toggle('on',m);b.title=m?'目前靜音（點一下恢復聲音）':'點一下靜音';b.setAttribute('aria-label',b.title)});
+window.__setMute=m=>{window.__muted=!!m;cache.forEach(a=>{a.muted=!!m});if(m&&!cur.a){try{speechSynthesis.cancel()}catch(e){}}paint()};
+const SPD=[['0.75','🐢','慢速'],['0.9','🚶','適中'],['1.05','🐇','快速']];
+const spdOf=()=>{const v=document.getElementById('rateSel').value;return SPD.find(x=>x[0]===v)||SPD[1]};
+const paintSpd=()=>document.querySelectorAll('.spd').forEach(b=>{const x=spdOf();b.textContent=x[1];b.title='說話速度：'+x[2]+'（點一下切換）';b.setAttribute('aria-label',b.title)});
+const rs=document.getElementById('rateSel');rs.addEventListener('change',()=>{if(cur.a)cur.a.playbackRate=Math.max(.5,Math.min(2,(+rs.value||.9)/.9));paintSpd()});
+window.__wireCtrl=(root,P)=>{const ct=root.querySelector('.ctrl');if(!ct||ct.dataset.w)return;ct.dataset.w='1';
+ ct.querySelector('.mute').addEventListener('click',()=>window.__setMute(!window.__muted));
+ ct.querySelector('.rp').addEventListener('click',()=>{P.go(P.si,P.st,true);P.once=true});
+ const hc=ct.querySelector('.hc');hc.addEventListener('click',()=>{const h=root.classList.toggle('caphide');hc.textContent=h?'👀':'🙈';hc.title=h?'字幕已隱藏（點一下顯示）':'隱藏字幕（先猜再看答案）';hc.setAttribute('aria-label',hc.title)});
+ ct.querySelector('.all').addEventListener('click',()=>{P.cont=true;P._k=1;P.go(0,0,true)});
+ paint();paintSpd()};
 setTimeout(()=>warm(1),800);
+})();
+
+/* v3：自動裁掉動畫空白邊、字幕／題目自動縮到放得下、段落抽屜、紫色（1） */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+window.__dpCrop=(P,root)=>{const S=root.querySelector('svg.stage');if(!S)return;root.__P=P;root.__measuring=true;root.classList.add('measure');
+ try{P.vb=P.segs.map((sg,i)=>{let u=null;
+  sg.steps.forEach((st,j)=>{P.go(i,j,false);const b=S.getBBox();if(b.width<1||b.height<1)return;
+   u=u?[Math.min(u[0],b.x),Math.min(u[1],b.y),Math.max(u[2],b.x+b.width),Math.max(u[3],b.y+b.height)]:[b.x,b.y,b.x+b.width,b.y+b.height]});
+  if(!u)return [0,0,800,450];
+  let [x0,y0,x1,y1]=u;const m=26;x0-=m;y0-=m;x1+=m;y1+=m;let w=x1-x0,h=y1-y0;const MW=440,MH=250;
+  if(w<MW){const c=(x0+x1)/2;x0=c-MW/2;w=MW}if(h<MH){const c=(y0+y1)/2;y0=c-MH/2;h=MH}
+  return [x0,y0,w,h].map(v=>Math.round(v*10)/10)})}catch(e){P.vb=null}
+ root.__measuring=false;root.classList.remove('measure');P.go(0,0,false)};
+function fitText(root){const cap=root.querySelector('.cap'),vq=root.querySelector('.vq');
+ if(cap){cap.style.fontSize='';let f=42;while(cap.scrollHeight>cap.clientHeight+1&&f>30){f-=2;cap.style.fontSize=f+'px'}}
+ if(vq&&!vq.hidden){vq.style.fontSize='';let f=42;while(vq.scrollWidth>vq.clientWidth+1&&f>26){f-=2;vq.style.fontSize=f+'px'}}}
+window.__dpFitText=fitText;
+window.__dpAfterGo=S=>{const root=S.closest('.vid');if(!root||root.__measuring)return;const P=root.__P;
+ if(P&&P.vb&&P.vb[P.si])S.setAttribute('viewBox',P.vb[P.si].join(' '));setTimeout(()=>fitText(root),0)};
+/* 紫色：一整張（1）*/
+const _t=window.__dpTint;
+window.__dpTint=S=>{_t&&_t(S);try{
+ const papers=[...S.querySelectorAll('rect')].filter(r=>r.getAttribute('fill')==='#fde4c4').map(r=>+r.getAttribute('width'));let whole=false;
+ S.querySelectorAll('rect').forEach(r=>{if(r.getAttribute('fill')!=='#f6a23c'||r.dataset.t)return;const w=+r.getAttribute('width'),h=+r.getAttribute('height');
+  if(Math.abs(w-h)<.01&&papers.some(p=>Math.abs(p-w)<1.5)){r.setAttribute('fill','#8e5bd4');r.setAttribute('stroke','#6b3fb0');whole=true}});
+ S.querySelectorAll('text').forEach(t=>{if(t.childElementCount)return;const s=t.textContent.trim();
+  if(s==='(1)'){t.textContent='';[['(',0],['1',1],[')',0]].forEach(([x,c])=>{const ts=document.createElementNS(NS,'tspan');ts.textContent=x;if(c)ts.setAttribute('fill','#7a45c8');t.appendChild(ts)})}
+  else if(whole&&s==='1')t.setAttribute('fill','#7a45c8');
+  else if(/個 1(?![\d.])/.test(s)){const parts=s.split(/(?<=個 )(1)(?![\d.])/);t.textContent='';parts.forEach(x=>{if(!x)return;const ts=document.createElementNS(NS,'tspan');ts.textContent=x;if(x==='1')ts.setAttribute('fill','#7a45c8');t.appendChild(ts)})}})}catch(e){}};
+/* 段落抽屜 + ☰ */
+const _w=window.__wireCtrl;
+window.__wireCtrl=(root,P)=>{_w&&_w(root,P);const ph=root.closest('.part').querySelector('.phead');
+ if(ph&&!ph.querySelector('.menub')){const b=document.createElement('button');b.type='button';b.className='menub';b.textContent='☰';b.title='段落選單';b.setAttribute('aria-label','段落選單');
+  b.addEventListener('click',()=>root.classList.toggle('segopen'));ph.prepend(b);
+  root.querySelector('.segs').addEventListener('click',e=>{if(e.target.closest('button'))root.classList.remove('segopen')})}};
+document.addEventListener('click',e=>{if(e.target.closest('.segs,.menub'))return;document.querySelectorAll('.vid.segopen').forEach(v=>v.classList.remove('segopen'))},true);
 })();
 </script>
 
