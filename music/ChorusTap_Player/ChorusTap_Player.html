@@ -183,7 +183,7 @@
     <div id="rangeTab" class="rtab">
       <div id="rpHint">點第一句＝起點，再點一句＝終點（同一句點兩次＝只重複這一句）。也可以點「段落」標題，重複整段。</div>
       <div id="rpQuick"><button id="rpCur">這一句</button><button id="rpCur2">這一句＋下一句</button><button id="rpSecs" disabled>▶ 重複勾選的段落（0）</button><button id="rpClear">取消區段重複</button><button id="rpResetSec">重設為自動分段</button></div>
-      <div id="secFile"><div id="secStatus"></div><div id="secBtns"><button id="secDl">⬇ 下載分段設定檔</button><button id="secLoad">📂 載入分段設定檔</button><input type="file" id="secFileInput" accept=".json,application/json" hidden></div></div>
+      <div id="secFile"><div id="secStatus"></div><div id="secBtns"><button id="secDl">⬇ 下載分段設定檔</button><button id="secLoad">📂 載入分段設定檔</button><button id="secForce" hidden>仍要套用設定檔的分段</button><input type="file" id="secFileInput" accept=".json,application/json" hidden></div></div>
       <div id="rpList"></div>
     </div>
     <div id="adjTab" class="rtab" hidden>
@@ -452,7 +452,7 @@ let prefs={order:[],off:[],autoNext:true,repeat:PRELOAD?'off':'list',gap:3,scale
 try{ const sv=JSON.parse(localStorage.getItem(PK)||'{}'); Object.assign(prefs,sv); if(sv.loop===false&&!sv.repeat) prefs.repeat='off'; }catch(e){}
 let subPool=[], songs=[], startSong=null, playIdx=-1, L=[], items=[], active=false, inter=null;
 let selected=new Set(), anchor=null;
-let ranges=[], rIdx=0, secSel=new Set(), fileSec={}, fileSecLabel='', dataSource='';
+let ranges=[], rIdx=0, secSel=new Set(), fileSec={}, fileSecLabel='', dataSource='', secLoadMsg='';
 let singScale=prefs.scale||1, repeat=['off','list','one'].includes(prefs.repeat)?prefs.repeat:'list', rangeOn=false, loopA=null, loopB=null, barTimer=null, toastTimer=null, fontTick=0, sig='', lastFocusKey='', rebuild=true;
 const playable=s=>!!(s&&s.on&&s.lines&&s.lines.length&&s.audio);
 function savePrefs(){ prefs.order=songs.map(s=>s.name); prefs.off=songs.filter(s=>!s.on&&!s.err).map(s=>s.name); prefs.autoNext=$('optNext').checked; prefs.repeat=repeat; prefs.fade=$('optFade').checked; prefs.gap=+$('optGap').value; prefs.scale=singScale; try{ localStorage.setItem(PK,JSON.stringify(prefs)); }catch(e){} }
@@ -548,9 +548,9 @@ async function fromFolder(files){
 $('pickBtn').addEventListener('click',()=>$('dirInput').click());
 $('dirInput').addEventListener('change',async e=>{
   const files=[...e.target.files]; if(!files.length) return; say('讀取資料夾中…');
-  fileSec={}; fileSecLabel=''; dataSource='你選的資料夾'; const {out,na,ns}=await fromFolder(files); songs=out; const sf=files.find(f=>/^sections\.json$/i.test(f.name)); if(sf) ingestSections(await readText(sf),'你選的資料夾'); await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
+  fileSec={}; fileSecLabel=''; secLoadMsg=''; dataSource='你選的資料夾'; const {out,na,ns}=await fromFolder(files); songs=out; const sf=files.find(f=>/^sections\.json$/i.test(f.name)); if(sf) ingestSections(await readText(sf),'你選的資料夾'); else secLoadMsg='你選的資料夾裡沒有 sections.json'; await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
   const ok=songs.filter(playable).length, ng=songs.filter(s=>s.guess&&playable(s)).length;
-  say(ok?('已讀到 '+ok+' 首可播放的歌（你選的資料夾裡有 '+na+' 個音樂檔、'+ns+' 個字幕檔）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':'')):'沒有找到可播放的歌（找到 '+na+' 個音樂檔、'+ns+' 個字幕檔）。每首歌需要「歌名.mp3 ＋ 同名的 歌名.srt／.lrc」，原因已標在右邊。',!ok);
+  say(ok?('已讀到 '+ok+' 首可播放的歌（你選的資料夾裡有 '+na+' 個音樂檔、'+ns+' 個字幕檔）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':'')+(secLoadMsg?' '+secLoadMsg+'。':'')):'沒有找到可播放的歌（找到 '+na+' 個音樂檔、'+ns+' 個字幕檔）。每首歌需要「歌名.mp3 ＋ 同名的 歌名.srt／.lrc」，原因已標在右邊。',!ok);
   e.target.value='';
 });
 const fileUrl=n=>DIR.split('/').map(encodeURIComponent).join('/')+'/'+n.split('/').map(encodeURIComponent).join('/');
@@ -597,36 +597,43 @@ async function loadWeb(){
   say('讀取歌單中…');
   const r=await webList();
   if(!r){ say('讀不到歌單。放在 GitHub Pages 時，請確認儲存庫是公開的、旁邊有 '+DIR+' 資料夾；也可以在 '+DIR+' 資料夾放一個 list.json（內容像 ["01_歌名","02_歌名"]），或按「選擇資料夾」。',true); renderList(); return; }
-  fileSec={}; fileSecLabel=''; dataSource=r.how; songs=await songsFromEntries(r.ents); await loadSectionsWeb(r.secName); await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
+  fileSec={}; fileSecLabel=''; secLoadMsg=''; dataSource=r.how; songs=await songsFromEntries(r.ents); await loadSectionsWeb(r.secName); await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
   const ok=songs.filter(playable).length, ng=songs.filter(s=>s.guess&&playable(s)).length;
-  say('已讀到 '+ok+' 首可播放的歌（來源：'+r.how+(r.na!=null?'；共 '+r.na+' 個音樂檔、'+r.ns+' 個字幕檔':'')+'）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':''),!ok);
+  say('已讀到 '+ok+' 首可播放的歌（來源：'+r.how+(r.na!=null?'；共 '+r.na+' 個音樂檔、'+r.ns+' 個字幕檔':'')+'）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':'')+(secLoadMsg?' '+secLoadMsg+'。':''),!ok);
 }
 $('reloadBtn').addEventListener('click',()=>{ if(/^https?:$/.test(location.protocol)) loadWeb(); else say('請按「📂 選擇資料夾」選你的 '+DIR+' 資料夾。'); });
 
 /* ---------- sections.json: portable section settings (lives next to the songs, e.g. on GitHub) ---------- */
 function ingestSections(txt,label){
-  let j; try{ j=JSON.parse(txt); }catch(e){ say('分段設定檔讀取失敗（不是有效的 JSON 檔）。',true); return 0; }
+  let j; try{ j=JSON.parse(txt); }catch(e){ secLoadMsg='分段設定檔讀取失敗（不是有效的 JSON 檔）'; say(secLoadMsg+'。',true); return 0; }
   const so=(j&&j.songs)||{}; let n=0;
-  Object.keys(so).forEach(k=>{ const v=so[k]; if(v&&Array.isArray(v.breaks)){ fileSec[k]={sig:String(v.sig),lines:v.lines||0,breaks:v.breaks.map(Number).filter(x=>x>0),names:v.names||{},updated:+v.updated||1}; n++; } });
-  fileSecLabel=label; songs.forEach(s=>{ s.sec=null; }); return n;
+  Object.keys(so).forEach(k=>{ const v=so[k]; if(v&&Array.isArray(v.breaks)){ fileSec[k]={sig:String(v.sig),lh:Array.isArray(v.lh)?v.lh:null,lines:v.lines||0,breaks:v.breaks.map(Number).filter(x=>x>0),names:v.names||{},updated:+v.updated||1}; n++; } });
+  fileSecLabel=label; secLoadMsg='分段設定檔（'+label+'）：已讀到 '+n+' 首歌的分段'; songs.forEach(s=>{ s.sec=null; s.secForce=false; }); return n;
 }
-function secDirty(s){ if(!s.lines) return false; const x=getSec(s), f=fileSec[s.name]; return x.src==='local'&&x.updated>0&&!(f&&f.sig===x.sig&&f.updated>=x.updated); }
+function secDirty(s){ if(!s.lines) return false; const x=getSec(s); if(!(x.src==='local'&&x.updated>0)) return false; const ff=findFileEntry(s); return !(ff&&(ff.e.updated||0)>=x.updated); }
 function secStatusText(){
-  const s=songs[playIdx]; if(!s||!L.length) return ''; const x=getSec(s);
+  const s=songs[playIdx]; if(!s||!L.length) return ''; const x=getSec(s), fi=s.fileInfo;
   if(secDirty(s)) return '⚠ 這首歌的分段目前只存在這個瀏覽器。請按「⬇ 下載分段設定檔」，把 sections.json 放進 mus 資料夾（覆蓋舊的），其他瀏覽器才讀得到。';
-  if(x.src==='file') return '✔ 這首歌的分段來自設定檔 sections.json'+(fileSecLabel?'（'+fileSecLabel+'）':'')+'。';
-  if(x.src==='local') return '✔ 分段已寫入設定檔，和這個瀏覽器一致。';
+  if(x.src==='file') return '✔ 這首歌的分段來自設定檔 sections.json'+(fileSecLabel?'（'+fileSecLabel+'）':'')+'。'+(fi&&fi.renamed?'設定檔裡的歌名是「'+fi.key+'」，歌詞內容相符，已套用。':'')+(fi&&fi.level==='similar'?'（歌詞和設定檔記錄有些微不同，仍套用。）':'');
+  if(Object.keys(fileSec).length){
+    if(fi&&fi.level==='name-only') return '⚠ 設定檔裡有這首歌（'+fi.key+'），但歌詞內容和設定檔記錄的不一致（可能字幕改過），所以沒有套用。若確定要用，請按「仍要套用設定檔的分段」。';
+    return '⚠ 已讀到設定檔，但裡面找不到這首歌的分段。設定檔裡有：'+Object.keys(fileSec).join('、')+'。（歌名不同或歌詞不一致都會這樣。）';
+  }
+  if(secLoadMsg) return '目前是自動分段。'+secLoadMsg+'。自訂分段後，請下載分段設定檔，放進 mus 資料夾。';
   return '目前是自動分段（還沒自訂過）。自訂後請下載分段設定檔，放進 mus 資料夾。';
 }
 function buildSectionsFile(){
   const out={app:'ChorusTap',version:1,note:'ChorusTap Player 的段落設定。請放在 mus 資料夾（和歌曲、字幕同一層），檔名固定為 sections.json。',songs:{}};
   Object.keys(fileSec).forEach(k=>{ out.songs[k]=fileSec[k]; });
-  songs.forEach(s=>{ if(!s.lines) return; const x=getSec(s); if(x.src==='local'&&x.updated>0) out.songs[s.name]={sig:x.sig,lines:s.lines.length,breaks:[...x.breaks].sort((a,b)=>a-b),names:x.names,updated:x.updated}; });
+  songs.forEach(s=>{ if(!s.lines) return; const x=getSec(s); if(x.src==='local'&&x.updated>0){ const ff=findFileEntry(s); if(ff&&ff.renamed) delete out.songs[ff.key]; out.songs[s.name]={sig:x.sig,lh:x.lh,lines:s.lines.length,breaks:[...x.breaks].sort((a,b)=>a-b),names:x.names,updated:x.updated}; } });
   return JSON.stringify(out,null,1);
 }
 function downloadSections(){ dlText('sections.json',buildSectionsFile(),false); toast('已下載 sections.json — 請放進 mus 資料夾（覆蓋舊的）'); renderRangePanel(); }
 async function loadSectionsWeb(secName){
-  try{ const r=await fetch(fileUrl(secName||'sections.json'),{cache:'no-store'}); if(r.ok){ const n=ingestSections(await readText(r),'mus/sections.json'); return n; } }catch(e){} return 0;
+  const name=secName||'sections.json';
+  try{ const r=await fetch(fileUrl(name),{cache:'no-store'}); if(r.ok){ return ingestSections(await readText(r),DIR+'/'+name); } secLoadMsg=secName?('找到 '+name+'，但讀取失敗（HTTP '+r.status+'）'):('沒有找到 '+DIR+'/sections.json（HTTP '+r.status+'）'); }
+  catch(e){ secLoadMsg='讀取 '+name+' 時出錯：'+e.message; }
+  return 0;
 }
 /* ---------- manual subtitle choice (remembered) + sanity check ---------- */
 async function attachSub(s,name){
@@ -772,15 +779,35 @@ function autoBreaks(s){
   const ls=s.lines; if(ls.length<2) return []; const gaps=[]; for(let i=0;i<ls.length-1;i++) gaps.push(ls[i+1].s0-ls[i].e0);
   const sorted=gaps.slice().sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)]||0, thr=Math.max(1.5,med*2.2); const br=[]; for(let i=0;i<ls.length-1;i++) if(gaps[i]>=thr) br.push(i+1); return br;
 }
-function saveSec(s,touch){ if(touch) s.sec.updated=Date.now(); secStore[adjKey(s)]={sig:s.sec.sig,breaks:[...s.sec.breaks].sort((a,b)=>a-b),names:s.sec.names,updated:s.sec.updated||0}; persistSec(); if(touch) s.sec.src='local'; }
+/* line-break / whitespace differences must not matter: compare normalised text, and tolerate small lyric edits */
+function lineHashes(s){ return s.lines.map(l=>{ let h=5381; const x=l.t.replace(/\s+/g,'').toLowerCase(); for(let i=0;i<x.length;i++) h=((h<<5)+h+x.charCodeAt(i))|0; return (h>>>0).toString(36); }); }
+function textSigSpaced(s){ let h=5381; const str=s.lines.map(l=>l.t.replace(/\n/g,' ')).join('\n'); for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0; return String(h); }
+function oldSigs(s){ return [textSig(s),textSigSpaced(s)]; }
+function sigNewOf(s){ let h=5381; const x=lineHashes(s).join('|'); for(let i=0;i<x.length;i++) h=((h<<5)+h+x.charCodeAt(i))|0; return 'n'+(h>>>0).toString(36); }
+function sameText(e,s,sn,so){
+  if(!e) return null; if(e.sig===sn||so.includes(e.sig)) return 'exact';
+  if(Array.isArray(e.lh)&&e.lh.length===s.lines.length){ const cur=lineHashes(s); let same=0; for(let i=0;i<cur.length;i++) if(cur[i]===e.lh[i]) same++; if(cur.length&&same/cur.length>=0.8) return 'similar'; }
+  return null;
+}
+function findFileEntry(s){
+  const sn=sigNewOf(s), so=oldSigs(s), byName=fileSec[s.name];
+  if(byName){ return {e:byName,level:sameText(byName,s,sn,so)||'name-only',key:s.name}; }
+  const keys=Object.keys(fileSec);
+  for(const k of keys) if(sameText(fileSec[k],s,sn,so)==='exact') return {e:fileSec[k],level:'exact',key:k,renamed:true};
+  for(const k of keys) if(sameText(fileSec[k],s,sn,so)==='similar') return {e:fileSec[k],level:'similar',key:k,renamed:true};
+  return null;
+}
+function saveSec(s,touch){ if(touch) s.sec.updated=Date.now(); secStore[adjKey(s)]={sig:s.sec.sig,lh:s.sec.lh,breaks:[...s.sec.breaks].sort((a,b)=>a-b),names:s.sec.names,updated:s.sec.updated||0}; persistSec(); if(touch) s.sec.src='local'; }
 function getSec(s){
-  const sig=textSig(s); if(s.sec&&s.sec.sig===sig) return s.sec;
-  const loc=secStore[adjKey(s)], fil=fileSec[s.name], c=[];
-  if(loc&&loc.sig===sig) c.push({src:'local',sig,breaks:loc.breaks,names:loc.names,updated:loc.updated||0});
-  if(fil&&fil.sig===sig) c.push({src:'file',sig,breaks:fil.breaks,names:fil.names,updated:fil.updated||0});
+  const sig=sigNewOf(s); if(s.sec&&s.sec.sig===sig) return s.sec;
+  const c=[], loc=secStore[adjKey(s)];
+  if(sameText(loc,s,sig,oldSigs(s))) c.push({src:'local',breaks:loc.breaks,names:loc.names,updated:loc.updated||0});
+  const ff=findFileEntry(s); s.fileInfo=ff?{level:ff.level,key:ff.key,renamed:!!ff.renamed}:null;
+  if(ff&&(ff.level==='exact'||ff.level==='similar'||s.secForce)) c.push({src:'file',breaks:ff.e.breaks,names:ff.e.names,updated:ff.e.updated||0});
   c.sort((a,b)=>b.updated-a.updated);
-  if(c.length){ const x=c[0]; s.sec={sig,breaks:new Set(x.breaks),names:Object.assign({},x.names||{}),updated:x.updated,src:(x.src==='local'&&x.updated===0)?'auto':x.src}; return s.sec; }
-  s.sec={sig,breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,false); return s.sec;
+  const n=s.lines.length;
+  if(c.length){ const x=c[0]; s.sec={sig,lh:lineHashes(s),breaks:new Set((x.breaks||[]).filter(i=>i>0&&i<n)),names:Object.assign({},x.names||{}),updated:x.updated,src:(x.src==='local'&&x.updated===0)?'auto':x.src}; return s.sec; }
+  s.sec={sig,lh:lineHashes(s),breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,false); return s.sec;
 }
 function computeGroups(){
   const s=songs[playIdx]; if(!s||!L.length) return []; const sec=getSec(s);
@@ -794,7 +821,7 @@ function renameSection(st,nmEl){
   inp.addEventListener('keydown',e=>{ if(e.key==='Enter') done(true); else if(e.key==='Escape') done(false); });
   inp.addEventListener('blur',()=>done(true));
 }
-function resetSections(){ const s=songs[playIdx]; s.sec={sig:textSig(s),breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,true); secSel=new Set(); renderRangePanel(); renderSeekTicks(); toast('已重設為自動分段'); }
+function resetSections(){ const s=songs[playIdx]; s.sec={sig:sigNewOf(s),lh:lineHashes(s),breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,true); secSel=new Set(); renderRangePanel(); renderSeekTicks(); toast('已重設為自動分段'); }
 function updateSecBtn(){ const starts=new Set(computeGroups().map(g=>g[0])); [...secSel].forEach(x=>{ if(!starts.has(x)) secSel.delete(x); }); $('rpSecs').textContent='▶ 重複勾選的段落（'+secSel.size+'）'; $('rpSecs').disabled=!secSel.size; }
 
 function advanceRange(){ rIdx=(rIdx+1)%ranges.length; syncRange(); computeSnap(); renderSeekRanges(); }
@@ -821,7 +848,7 @@ function paintPanel(){
   const cur=lastStarted(), inR=i=>rangeOn&&ranges.some(r=>i>=r[0]&&i<=r[1]);
   [...$('rpList').querySelectorAll('.rpr')].forEach(r=>{ const i=+r.dataset.i; r.classList.toggle('cur',i===cur); r.classList.toggle('inr',inR(i)); r.classList.toggle('pick',i===pick); });
   $('rpHint').textContent=pick==null?'點第一句＝起點，再點一句＝終點（起點、終點可以在不同段落）；同一句點兩次＝只重複這一句。勾選多個段落可輪流重複；用 ✂ 自己分段。':'已選第 '+(pick+1)+' 句為起點 — 再點一句當終點（可以跨段落；點同一句＝只重複這一句）。';
-  paintAdjRows(); updateSecBtn(); const st=$('secStatus'); if(st){ st.textContent=secStatusText(); st.className=st.textContent.startsWith('⚠')?'':'ok'; }
+  paintAdjRows(); updateSecBtn(); const st=$('secStatus'); if(st){ st.textContent=secStatusText(); st.className=st.textContent.startsWith('⚠')?'':'ok'; const cs=songs[playIdx]; $('secForce').hidden=!(cs&&cs.fileInfo&&cs.fileInfo.level==='name-only'&&!cs.secForce); }
 }
 function renderRangePanel(){
   const box=$('rpList'); box.innerHTML=''; if(!L.length||playIdx<0) return; const groups=computeGroups(), sec=getSec(songs[playIdx]);
@@ -912,7 +939,8 @@ $('adjList').addEventListener('click',e=>{ const b=e.target.closest('button'); i
   if(act==='nudge') nudgeLine(i,parseFloat(b.dataset.d)); else if(act==='now') setStartNow(i); else if(act==='reset') resetLine(i); else if(act==='play') applyRange(i,i); });
 $('adjAll').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.sh) shiftAll(parseFloat(b.dataset.sh)); else if(b.id==='adjResetAll') resetAll(); });
 $('dlSrtFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.srt',srtText(s),true); toast('已下載 '+s.name+'.srt（修正版）'); });
-$('dlLrcFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.lrc',lrcTextOf(s),false); toast('已下載 '+s.name+'.lrc（修正版）'); }); $('rpClose').addEventListener('click',closePanel); $('rpCur').addEventListener('click',()=>quickLine(0)); $('rpCur2').addEventListener('click',()=>quickLine(1)); $('secDl').addEventListener('click',downloadSections); $('secLoad').addEventListener('click',()=>$('secFileInput').click());
+$('dlLrcFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.lrc',lrcTextOf(s),false); toast('已下載 '+s.name+'.lrc（修正版）'); }); $('rpClose').addEventListener('click',closePanel); $('rpCur').addEventListener('click',()=>quickLine(0)); $('rpCur2').addEventListener('click',()=>quickLine(1)); $('secForce').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; s.secForce=true; s.sec=null; renderRangePanel(); renderSeekTicks(); renderList(); toast('已套用設定檔的分段'); });
+$('secDl').addEventListener('click',downloadSections); $('secLoad').addEventListener('click',()=>$('secFileInput').click());
 $('secFileInput').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; const n=ingestSections(await readText(f),'你載入的檔案 '+f.name); toast('已讀取 '+n+' 首歌的分段設定'); renderRangePanel(); renderSeekTicks(); e.target.value=''; });
 $('rpSecs').addEventListener('click',()=>{ const sel=computeGroups().filter(g=>secSel.has(g[0])); if(sel.length) setRanges(sel.map(g=>[g[0],g[1]])); });
 $('rpResetSec').addEventListener('click',resetSections);
@@ -984,13 +1012,14 @@ function frame(){
 requestAnimationFrame(frame);
 
 /* ---------- help page ---------- */
-const BUILD_DATE='2026-12-06'; let helpOpenFlag=false, helpWasPlaying=false;
+const BUILD_DATE='2026-12-06 · 修訂 2'; let helpOpenFlag=false, helpWasPlaying=false;
 function statusRows(){
   const ok=songs.filter(playable).length, dirty=songs.filter(secDirty).map(s=>s.title), adj=songs.filter(s=>s.adjCount).length; let ls='可用'; try{ localStorage.setItem('ct_test','1'); localStorage.removeItem('ct_test'); }catch(e){ ls='被瀏覽器擋住（分段與微調無法保存）'; }
   const rows=[
     ['資料來源',PRELOAD?'單曲版（歌詞與時間已內建）':(dataSource||'尚未載入歌單')],
     ['歌曲',songs.length?(ok+' 首可播放（共 '+songs.length+' 首）'):'0 首'],
-    ['分段設定檔',Object.keys(fileSec).length?('已讀取，含 '+Object.keys(fileSec).length+' 首歌（'+fileSecLabel+'）'):'沒有找到 sections.json（目前用自動分段或本機分段）'],
+    ['分段設定檔',Object.keys(fileSec).length?('已讀取，含 '+Object.keys(fileSec).length+' 首歌（'+fileSecLabel+'）'):(secLoadMsg||'還沒有載入歌單，或沒有 sections.json（目前用自動分段或本機分段）')],
+    ['各首歌的分段來源',songs.filter(s=>s.lines).map(s=>{ const x=getSec(s); const fi=s.fileInfo; return s.title+'：'+(x.src==='file'?'設定檔'+(fi&&fi.renamed?'（歌名「'+fi.key+'」）':''):x.src==='local'?'這個瀏覽器':'自動')+(fi&&fi.level==='name-only'&&x.src!=='file'?'　<span class="wn">設定檔有同名記錄但歌詞不一致，未套用</span>':''); }).join('<br>')||'—'],
     ['尚未寫入設定檔的分段',dirty.length?('<span class="wn">'+dirty.length+' 首：'+dirty.join('、')+'。請在句子清單按「⬇ 下載分段設定檔」，放進 mus 資料夾</span>'):'<span class="st">沒有</span>'],
     ['已微調歌詞時間的歌',adj?(adj+' 首（存在這個瀏覽器；要永久保存請下載修正版字幕）'):'沒有'],
     ['瀏覽器儲存',ls],
