@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChorusTap Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+<style>
+  html, body { height:100%; margin:0; background:#000; color:#fff; font-family:'Iansui','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; overflow:hidden; }
+  [hidden] { display:none !important; }
+  button, select { font:inherit; cursor:pointer; }
+  #start { position:fixed; inset:0; overflow:auto; display:flex; flex-direction:column; align-items:center; gap:14px; padding:28px 20px 40px; text-align:center; font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; }
+  #start h1 { font-family:'Iansui','Noto Sans TC',sans-serif; font-size:clamp(28px,4.5vw,54px); margin:6px 0 0; }
+  #start .sub { color:#8a8a8a; font-size:14px; margin-top:-6px; }
+  #goBtn { font-size:clamp(20px,2.6vw,30px); padding:14px 40px; border-radius:14px; border:0; background:#4fd1a5; color:#06281e; font-weight:700; font-family:inherit; }
+  #goBtn:disabled { background:#333; color:#777; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; }
+  .row button.sec, .tools button { background:#222; color:#fff; border:1px solid #555; border-radius:8px; padding:7px 14px; font-size:14px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; color:#ccc; font-size:15px; }
+  .opts select { background:#222; color:#fff; border:1px solid #555; border-radius:6px; padding:2px 6px; }
+  #listBox { width:min(780px,96vw); text-align:left; }
+  #start.single .tools, #start.single #pickBtn, #start.single #reloadBtn, #start.single .multi, #start.single .gh { display:none; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; color:#888; font-size:13px; }
+  .tools .tip { flex:1 1 260px; }
+  #songList { list-style:none; margin:0; padding:0; border:1px solid #333; border-radius:10px; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  #songList li { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid #222; font-size:17px; cursor:default; }
+  #songList li:last-child { border-bottom:0; }
+  #songList li.start .no { color:#4fd1a5; font-weight:700; }
+  #songList li.start { box-shadow:inset 4px 0 0 #4fd1a5; }
+  #songList li.sel { background:#16324a; }
+  #songList li.off .tt { opacity:.45; }
+  #songList li.drag { opacity:.35; }
+  #songList .hd { color:#888; font-size:20px; cursor:grab; touch-action:none; padding:0 4px; line-height:1; }
+  #songList .hd:active { cursor:grabbing; }
+  #songList .no { color:#777; width:26px; text-align:right; font-variant-numeric:tabular-nums; }
+  #songList .tt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #songList .meta { color:#888; font-size:13px; white-space:nowrap; }
+  #songList .tag { font-size:12px; color:#ffd54f; border:1px solid #6b5a1a; border-radius:4px; padding:0 5px; margin-right:6px; white-space:nowrap; }
+  #songList .meta.warnm { color:#ffb74d; white-space:normal; text-align:right; max-width:38%; }
+  #songList .subsel { background:#222; color:#ddd; border:1px solid #555; border-radius:6px; max-width:190px; font-size:13px; padding:2px 4px; }
+  #songList .meta.err { color:#ff9a94; white-space:normal; text-align:right; max-width:42%; }
+  #dropLine { position:fixed; height:3px; background:#4fd1a5; border-radius:2px; z-index:50; pointer-events:none; }
+  #ghost { position:fixed; z-index:60; pointer-events:none; background:#16324a; border:1px solid #4fd1a5; border-radius:8px; padding:6px 12px; font-size:15px; box-shadow:0 4px 14px #000a; }
+  #sMsg { color:#9bd; font-size:15px; min-height:22px; max-width:780px; line-height:1.6; }
+  #sMsg.warn { color:#ff9a94; }
+  #sHint { max-width:780px; font-size:14px; line-height:1.8; color:#999; }
+  #sHint kbd { border:1px solid #555; border-radius:4px; padding:0 6px; font-size:12px; color:#ddd; }
+  #sing { position:fixed; inset:0; z-index:10; background:#000; color:#fff; overflow:hidden; text-align:center; cursor:none; font-family:'Iansui','Noto Sans TC',sans-serif; }
+  #sing.show { cursor:default; }
+  #singTitle { position:absolute; top:14px; left:0; right:0; font-size:18px; opacity:.5; z-index:3; padding:0 120px; }
+  #singTag { position:absolute; top:14px; left:18px; font-size:16px; color:#ffd54f; opacity:.85; font-family:'Noto Sans TC',sans-serif; z-index:3; }
+  #singToast { position:absolute; top:56px; left:50%; transform:translateX(-50%); background:#222; color:#fff; border:1px solid #555; border-radius:8px; padding:8px 16px; font-size:18px; font-family:'Noto Sans TC',sans-serif; opacity:0; transition:opacity .25s; pointer-events:none; z-index:6; }
+  #singToast.on { opacity:1; }
+  #singStage { position:absolute; inset:0; overflow:hidden; }
+  .singLine { position:absolute; left:50%; top:50%; width:max-content; max-width:none; text-align:center; white-space:pre-line; line-height:1.3; transform-origin:50% 50%; text-shadow:0 0 10px #000; will-change:transform,opacity; transition:transform .75s cubic-bezier(.25,.8,.25,1), opacity .75s ease; }
+  #singStage.nt .singLine { transition:none; }
+  #singCount { position:absolute; top:9%; left:0; right:0; text-align:center; opacity:.45; z-index:2; }
+  #singCount.count { color:#ffd54f; opacity:1; }
+  #singInter { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh; z-index:4; background:#000; }
+  #singInter .lab { font-size:clamp(18px,2.4vw,30px); color:#aaa; font-family:'Noto Sans TC',sans-serif; }
+  #singInter .tt { font-size:clamp(30px,6vw,84px); padding:0 6vw; line-height:1.25; }
+  #singInter .num { font-size:clamp(50px,12vw,160px); color:#ffd54f; line-height:1; }
+  #rangePanel { position:absolute; top:0; right:0; bottom:0; width:min(440px,92vw); background:rgba(8,8,8,.94); border-left:1px solid #444; z-index:8; display:flex; flex-direction:column; text-align:left; font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; cursor:default; }
+  #rangePanel .rph { padding:12px 14px 6px; display:flex; align-items:center; gap:10px; }
+  #rangePanel .rph b { flex:1; font-size:17px; }
+  #rangePanel button { background:#222; color:#fff; border:1px solid #555; border-radius:6px; padding:6px 12px; font-size:14px; }
+  #rpHint { padding:0 14px 8px; font-size:13px; color:#9bd; }
+  #rpQuick { display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 10px; }
+  #rpList { flex:1; overflow:auto; padding:0 8px 16px; }
+  #rpList .rpg { margin:12px 6px 4px; font-size:12px; color:#ffd54f; cursor:pointer; text-decoration:underline; }
+  #rpList .rpr { display:flex; gap:10px; padding:9px 10px; border-radius:8px; font-size:16px; cursor:pointer; line-height:1.35; }
+  #rpList .rpr:hover { background:#1c1c1c; }
+  #rpList .rpr .n { color:#777; width:28px; text-align:right; flex:none; font-variant-numeric:tabular-nums; }
+  #rpList .rpr.cur { box-shadow:inset 4px 0 0 #4fd1a5; }
+  #rpList .rpr.inr { background:#16324a; }
+  #rpList .rpr.pick { outline:2px solid #ffd54f; background:#3a3210; }
+  #rangePanel .rtab { display:flex; flex-direction:column; flex:1; min-height:0; }
+  #rangePanel .tabs { display:inline-flex; border:1px solid #555; border-radius:8px; overflow:hidden; }
+  #rangePanel .tabs button { border:0; border-radius:0; background:#1a1a1a; }
+  #rangePanel .tabs button.on { background:#4fd1a5; color:#06281e; font-weight:700; }
+  #adjHint, #adjNote { padding:0 14px 6px; font-size:13px; color:#9bd; line-height:1.55; }
+  #adjNote { color:#ffb74d; }
+  #adjHint kbd { border:1px solid #555; border-radius:4px; padding:0 5px; font-size:12px; color:#ddd; }
+  #adjOpts, #adjAll, #adjDl { padding:2px 14px 8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; }
+  #adjAll b { min-width:48px; text-align:center; font-variant-numeric:tabular-nums; }
+  #adjList { flex:1; overflow:auto; padding:0 8px 16px; }
+  #adjList .adr { padding:8px 10px; border-radius:8px; border-bottom:1px solid #1d1d1d; }
+  #adjList .adr.cur { box-shadow:inset 4px 0 0 #4fd1a5; background:#101a16; }
+  #adjList .adr.chg .tm { color:#ffb74d; }
+  #adjList .l1 { display:flex; gap:10px; font-size:16px; line-height:1.35; }
+  #adjList .l1 .n { color:#777; width:28px; text-align:right; flex:none; }
+  #adjList .l2 { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin:6px 0 0 38px; }
+  #adjList .l2 button { padding:3px 8px; font-size:13px; }
+  #adjList .tm { font-variant-numeric:tabular-nums; font-size:13px; color:#aaa; min-width:104px; }
+  #songList .tag.adj { color:#ffb74d; border-color:#6b4a1a; }
+  #secFile { padding:0 14px 8px; }
+  #secStatus { font-size:13px; color:#ffb74d; line-height:1.5; margin-bottom:6px; }
+  #secStatus.ok { color:#8fd4b2; }
+  #secBtns { display:flex; gap:6px; flex-wrap:wrap; }
+  #helpOpen.new { background:#4fd1a5; color:#06281e; border-color:#4fd1a5; font-weight:700; }
+  #help { position:fixed; inset:0; z-index:100; background:#e9dcc0; overflow:auto; color:#3d2a17; font-family:'Iansui','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; text-align:left; }
+  #help .hp-wrap { max-width:1120px; margin:0 auto; background:#fdf6e6; min-height:100%; padding:0 36px 70px; box-shadow:0 0 30px #0003; }
+  #help .hp-top { position:sticky; top:0; z-index:3; background:#fdf6e6; padding:16px 0 12px; border-bottom:3px solid #ead9b0; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  #help .hp-top h1 { font-size:36px; color:#7c4a03; margin:0; flex:1 1 420px; line-height:1.25; }
+  #help .hp-top button, #help .hp-top input { font:inherit; font-size:21px; border:2px solid #d9b777; border-radius:12px; background:#fff8e8; color:#7c4a03; padding:6px 16px; cursor:pointer; }
+  #help .hp-top input { cursor:text; width:min(380px,100%); }
+  #help .hp-nav { display:flex; flex-wrap:wrap; gap:8px; padding:14px 0 4px; }
+  #help .hp-nav button { font:inherit; font-size:20px; border:2px solid #e4c88e; border-radius:999px; background:#fff3d6; color:#8a4b00; padding:4px 16px; cursor:pointer; }
+  #help section h2 { font-size:35px; color:#7c4a03; margin:38px 0 8px; }
+  #help .row { display:grid; grid-template-columns:240px 1fr; gap:6px 26px; padding:16px 0; border-top:1px solid #ecdcb8; align-items:start; }
+  #help .k { font-size:26px; font-weight:700; color:#e2733a; line-height:1.4; }
+  #help .v { font-size:23px; line-height:1.75; }
+  #help .v b { color:#5b3406; }
+  #help .v small { display:block; margin-top:6px; font-size:19px; color:#8a6a45; line-height:1.6; }
+  #help kbd { display:inline-block; border:2px solid #d9b777; border-radius:9px; background:#fff; padding:0 9px; font-size:21px; margin:1px 2px; font-family:inherit; color:#5b3406; }
+  #help .st { color:#2f7d5b; font-weight:700; } #help .wn { color:#c4561d; font-weight:700; }
+  @media (max-width:820px){ #help .row { grid-template-columns:1fr; } #help .hp-wrap { padding:0 18px 60px; } }
+  @media print { html, body { height:auto; overflow:visible; background:#fff; } #start, #sing { display:none !important; } #help { position:static; overflow:visible; background:#fff; } #help .hp-top, #help .hp-nav { display:none; } #help .hp-wrap { box-shadow:none; max-width:none; padding:0; } #help .row { break-inside:avoid; } }
+  #singBar { position:absolute; bottom:18px; left:0; right:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; opacity:0; transition:opacity .25s; font-family:'Noto Sans TC',sans-serif; z-index:7; }
+  #sing.show #singBar { opacity:1; }
+  #singBar button { background:#222; color:#fff; border:1px solid #555; border-radius:6px; padding:8px 14px; font-size:16px; }
+  #singSeek { position:absolute; left:0; right:0; bottom:0; height:30px; z-index:9; cursor:pointer; touch-action:none; }
+  #singProg { position:absolute; left:0; right:0; bottom:0; height:6px; background:#222; transition:height .12s; }
+  #singSeek:hover #singProg, #singSeek.drag #singProg { height:15px; }
+  #singProg i { display:block; height:100%; width:0; background:#4fd1a5; position:relative; z-index:2; }
+  #seekRange span { position:absolute; top:0; height:100%; background:rgba(255,213,79,.38); z-index:1; }
+  #seekRange span.on { background:rgba(255,213,79,.7); }
+  #seekTicks span { position:absolute; top:0; width:2px; height:100%; background:#ffffff99; z-index:3; }
+  #seekTip { position:absolute; bottom:22px; transform:translateX(-50%); background:#222; color:#fff; border:1px solid #555; border-radius:6px; padding:2px 8px; font-size:13px; pointer-events:none; white-space:nowrap; font-family:'Noto Sans TC',sans-serif; }
+  #rpList .rpg { margin:14px 4px 4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:#ffd54f; }
+  #rpList .rpg .nm { font-weight:700; margin-right:4px; }
+  #rpList .rpg button { padding:2px 8px; font-size:12px; }
+  #rpList .rpr .cut { margin-left:auto; flex:none; opacity:.45; padding:1px 7px; font-size:12px; }
+  #rpList .rpr:hover .cut { opacity:1; }
+</style>
+</head>
+<body>
+<audio id="audio" preload="auto"></audio>
+<input type="file" id="dirInput" webkitdirectory multiple hidden>
+
+<div id="start">
+  <h1>ChorusTap Player</h1>
+  <div class="sub">tap · sync · sing　歌單輪播</div>
+  <div id="listBox">
+    <div class="tools">
+      <button id="selAll">全選</button><button id="selNone">清除選取</button><button id="mvUp">↑ 上移</button><button id="mvDn">↓ 下移</button>
+      <span class="tip">點一下選取；<b>Ctrl／⌘</b> 點選多首、<b>Shift</b> 點選連續一段；拖曳左邊的 <b>⠿</b> 可移動（多選會一起移）；連點兩下＝從這首開始。</span>
+    </div>
+    <ol id="songList"></ol>
+  </div>
+  <div class="row">
+    <button id="goBtn" disabled>▶ 開始合唱</button>
+    <button id="pickBtn" class="sec">📂 選擇資料夾</button>
+    <button id="reloadBtn" class="sec">↻ 重新讀取</button>
+    <button id="helpOpen" class="sec new">？使用說明</button>
+  </div>
+  <div class="opts">
+    <label>重複方式 <select id="optRepeat"><option value="off">關（依序播完就停）</option><option value="list" selected>全部（歌單循環）</option><option value="one">單曲（一直重複同一首）</option></select></label>
+    <label><input type="checkbox" id="optFade" checked> 區段重複時淡出淡入（接得比較順）</label>
+    <label class="multi"><input type="checkbox" id="optNext" checked> 播完自動接下一首</label>
+    <label class="multi">歌與歌之間停 <select id="optGap"><option value="0">0</option><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option></select> 秒</label>
+  </div>
+  <div id="sMsg"></div>
+  <div id="sHint">
+    <span class="gh"><b>歌單從哪裡來</b>：放在 GitHub Pages 時，會自動讀取網頁旁邊的 <b id="dirName">mus</b> 資料夾；也可以按「選擇資料夾」讀取電腦上的資料夾。每首歌放兩個檔案：<b>歌名.mp3</b> 和<b>同名的 歌名.srt</b>（或 .lrc；<b>歌名.mp3.lrc</b> 也可以）。檔名前面加 01_、02_ 可以決定預設順序。<br></span>
+    <kbd>空白鍵</kbd> 暫停／繼續　<kbd>←</kbd> <kbd>→</kbd> 快退／快進 3 秒（加 Shift＝10 秒），也可以直接<b>拖曳畫面最底下的綠色進度條</b>　<kbd>N</kbd> 下一首　<kbd>P</kbd> 上一首　<kbd>+</kbd> <kbd>−</kbd> 字級　<kbd>Esc</kbd> 離開<br>
+    <b>調整沒對準的歌詞</b>：唱到那一句時按 <kbd>,</kbd> 提早、<kbd>.</kbd> 延後（0.1 秒，加 Shift＝0.5 秒），<kbd>T</kbd> 把這句開始設成「現在」，<kbd>Z</kbd> 還原；<kbd>D</kbd> 打開「調時間」清單，可逐句調整、整首平移，並下載修正版字幕。<br><kbd>L</kbd> 切換重複：關 → 全部 → 單曲 → 區段。<b>快速重複</b>：<kbd>R</kbd> 重複目前這一句；<kbd>S</kbd> 打開句子清單，直接點歌詞選起點和終點，不用等；<kbd>[</kbd> <kbd>]</kbd> 把範圍往前／往後多包一句（<kbd>{</kbd> <kbd>}</kbd> 縮小）。也可以邊聽邊按 <kbd>A</kbd> 起點、<kbd>B</kbd> 終點。點一下畫面，底部會出現按鈕。芫荽字體需要連網才會顯示。
+  </div>
+</div>
+
+<div id="sing" hidden>
+  <div id="singTitle"></div>
+  <div id="singTag"></div>
+  <div id="singToast"></div>
+  <div id="singStage"></div>
+  <div id="singCount"></div>
+  <div id="singInter" hidden><div class="lab">下一首</div><div class="tt" id="interTitle"></div><div class="num" id="interNum"></div></div>
+  <div id="singBar"><button id="sgRestart">⟲ 重頭</button><button id="sgPrev">⏮ 上一首</button><button id="sgPlay">⏸ 暫停</button><button id="sgNext">下一首 ⏭</button><button id="sgLoop">🔁 重複：關</button><button id="sgRange" title="句子清單：選重複範圍／調整歌詞時間（S 鍵、D 鍵）">☰ 句子清單</button><button id="sgA">A 起點</button><button id="sgB">B 終點</button><button id="sgMinus">A−</button><button id="sgPlus">A+</button><button id="sgHelp" title="使用說明（H 鍵）">？說明</button><button id="sgExit">✕ 離開</button></div>
+  <div id="singSeek"><div id="seekTip" hidden></div><div id="singProg"><i></i><div id="seekRange"></div><div id="seekTicks"></div></div></div>
+  <div id="rangePanel" hidden>
+    <div class="rph"><b>句子清單</b><span class="tabs"><button id="tabRange" class="on">選範圍</button><button id="tabAdj">調時間</button></span><button id="rpClose">✕ 關閉</button></div>
+    <div id="rangeTab" class="rtab">
+      <div id="rpHint">點第一句＝起點，再點一句＝終點（同一句點兩次＝只重複這一句）。也可以點「段落」標題，重複整段。</div>
+      <div id="rpQuick"><button id="rpCur">這一句</button><button id="rpCur2">這一句＋下一句</button><button id="rpSecs" disabled>▶ 重複勾選的段落（0）</button><button id="rpClear">取消區段重複</button><button id="rpResetSec">重設為自動分段</button></div>
+      <div id="secFile"><div id="secStatus"></div><div id="secBtns"><button id="secDl">⬇ 下載分段設定檔</button><button id="secLoad">📂 載入分段設定檔</button><input type="file" id="secFileInput" accept=".json,application/json" hidden></div></div>
+      <div id="rpList"></div>
+    </div>
+    <div id="adjTab" class="rtab" hidden>
+      <div id="adjHint">邊聽邊調：<kbd>,</kbd> 提早 0.1 秒、<kbd>.</kbd> 延後 0.1 秒（加 Shift＝0.5 秒）、<kbd>T</kbd> 把這句的開始設成「現在」、<kbd>Z</kbd> 還原這句。調整的是「目前唱到（或剛要唱）的這句」。</div>
+      <div id="adjOpts"><label><input type="checkbox" id="optFollow"> 連同後面的句子一起調整</label></div>
+      <div id="adjAll">整首平移 <button data-sh="-0.5">−0.5</button><button data-sh="-0.1">−0.1</button><b id="shiftVal">0.00</b><button data-sh="0.1">+0.1</button><button data-sh="0.5">+0.5</button><button id="adjResetAll">全部還原</button></div>
+      <div id="adjDl"><button id="dlSrtFix">⬇ 下載修正版 SRT</button><button id="dlLrcFix">⬇ 下載修正版 LRC</button></div>
+      <div id="adjNote"></div>
+      <div id="adjList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="help" hidden>
+ <div class="hp-wrap">
+  <div class="hp-top">
+    <h1>🎵 ChorusTap Player 使用說明</h1>
+    <input id="helpSearch" type="text" placeholder="找功能：重複、分段、字幕、全螢幕…">
+    <button id="helpPrint">🖨 列印</button>
+    <button id="helpBack">← 返回</button>
+  </div>
+  <div class="hp-nav" id="helpNav"></div>
+
+  <section data-nav="快速上手">
+    <h2>快速上手</h2>
+    <div class="row"><div class="k">第 1 步　準備檔案</div><div class="v">每首歌放兩個檔案到 <b>mus</b> 資料夾：<b>歌名.mp3</b> 和<b>同名的 歌名.srt</b>（或 .lrc）。ChorusTap 工具下載的字幕，檔名預設就和你選的音樂檔同名。檔名前面加 <b>01_、02_</b> 可以決定預設順序。</div></div>
+    <div class="row"><div class="k">第 2 步　打開歌單</div><div class="v">放在 <b>GitHub Pages</b>：網頁會自動讀取旁邊的 mus 資料夾。<br>在電腦或 Chromebook 本機開啟：按「📂 選擇資料夾」，選你的 mus。</div></div>
+    <div class="row"><div class="k">第 3 步　開始合唱</div><div class="v">按「▶ 開始合唱」（或空白鍵、Enter），會進入全螢幕，從頭播放。</div></div>
+    <div class="row"><div class="k">單曲版</div><div class="v">從 ChorusTap 匯出的單曲網頁，歌詞和時間已經包在裡面，不需要資料夾。其餘功能和歌單播放頁完全一樣。</div></div>
+  </section>
+
+  <section data-nav="歌單與檔案">
+    <h2>歌單與檔案</h2>
+    <div class="row"><div class="k">字幕配對</div><div class="v">先找<b>同名</b>的檔案（不分大小寫；<b>歌名.mp3.lrc</b> 也可以）。名稱不同時，會依檔名相似度自動找，並標示「<b>推測配對</b>」；配錯可用右邊的選單改選，選擇會記住。字幕最後一句比音樂還長很多時，會出現橘色警告。</div></div>
+    <div class="row"><div class="k">支援的檔案</div><div class="v">音樂：mp3、m4a、wav、ogg、aac、flac。<br>字幕：srt、lrc（自動辨識 UTF-8、Big5、GBK、UTF-16；逐字標記與 offset 也能讀）。SRT 裡的換行會原樣保留。</div></div>
+    <div class="row"><div class="k">選取與排序</div><div class="v">點一下選取；<kbd>Ctrl</kbd>／<kbd>⌘</kbd> 點選多首；<kbd>Shift</kbd> 點選連續一段。拖曳左邊的 <b>⠿</b> 移動（多選會一起移），也可用「↑ 上移」「↓ 下移」。勾選框＝要不要播；<b>連點兩下＝從這首開始</b>。順序與勾選會記在這個瀏覽器。</div></div>
+    <div class="row"><div class="k">播放設定</div><div class="v">重複方式：<b>關</b>（依序播完就停）、<b>全部</b>（歌單循環）、<b>單曲</b>。可設「播完自動接下一首」，以及歌與歌之間停 0–8 秒（畫面顯示下一首的歌名和倒數）。</div></div>
+    <div class="row"><div class="k">list.json</div><div class="v">想固定順序，或 GitHub 讀取次數用完時，在 mus 放一個 <b>list.json</b>，內容像 <b>["01_歌名","02_歌名"]</b>。</div></div>
+    <div class="row"><div class="k">sections.json</div><div class="v">放在 mus 裡的「段落設定檔」，換瀏覽器也讀得到。見下面「句子清單與段落」。</div></div>
+  </section>
+
+  <section data-nav="合唱畫面">
+    <h2>合唱畫面</h2>
+    <div class="row"><div class="k">歌詞</div><div class="v">目前這句在中間最亮；唱完往上移並淡出；下一句淡色預告。間奏最後 3 秒顯示倒數。全曲字級一致，只有太長的句子才會縮小。</div></div>
+    <div class="row"><div class="k">進度條</div><div class="v">最底下的<b>綠色進度條</b>，可以<b>點</b>或<b>拖曳</b>來前後移動，滑過會顯示時間。<br><b>黃色</b>＝目前重複的範圍；<b>白色小直線</b>＝每個段落的開頭（包含第一段）。拖到範圍外會自動離開區段重複，按 <kbd>L</kbd> 可回來。</div></div>
+    <div class="row"><div class="k">按鈕</div><div class="v">滑鼠或手指點一下畫面，底部會出現按鈕，幾秒後自動隱藏。</div></div>
+    <div class="row"><div class="k">字級</div><div class="v"><kbd>+</kbd> <kbd>−</kbd> 或 A+、A−。設定會記住。</div></div>
+    <div class="row"><div class="k">暫停與跳轉</div><div class="v"><kbd>空白鍵</kbd> 暫停／繼續　<kbd>←</kbd> <kbd>→</kbd> 快退／快進 3 秒（加 <kbd>Shift</kbd>＝10 秒）　<kbd>Home</kbd> 回到開頭<br><kbd>N</kbd> 下一首　<kbd>P</kbd> 上一首</div></div>
+    <div class="row"><div class="k">離開</div><div class="v"><kbd>Esc</kbd>：先關閉句子清單或說明，再按一次離開合唱。</div></div>
+  </section>
+
+  <section data-nav="重複與練習">
+    <h2>重複與練習</h2>
+    <div class="row"><div class="k">重複方式</div><div class="v">按 <kbd>L</kbd> 或底部「🔁 重複」：<b>關 → 全部 → 單曲 → 區段</b>（設好範圍才會出現「區段」）。</div></div>
+    <div class="row"><div class="k">重複這一句</div><div class="v">按 <kbd>R</kbd>，立刻循環目前唱到的這一句。</div></div>
+    <div class="row"><div class="k">選範圍</div><div class="v">按 <kbd>S</kbd> 打開「句子清單」：<b>點第一句＝起點，再點一句＝終點</b>（可以跨段落）；同一句點兩次＝只重複這一句。選完清單<b>不會自動關閉</b>，要關再按「✕ 關閉」。</div></div>
+    <div class="row"><div class="k">邊聽邊設</div><div class="v"><kbd>A</kbd> 起點、<kbd>B</kbd> 終點（設好 B 就自動開始重複）。</div></div>
+    <div class="row"><div class="k">微調範圍</div><div class="v"><kbd>[</kbd> 起點往前多包一句、<kbd>]</kbd> 終點往後多包一句；<kbd>{</kbd> <kbd>}</kbd> 縮小一句。</div></div>
+    <div class="row"><div class="k">多段落輪流</div><div class="v">在清單裡勾選好幾個段落，按「▶ 重複勾選的段落」：會依序輪流重複，最後回到第一個。相鄰的段落會合併成一段，中間不會有接縫。</div></div>
+    <div class="row"><div class="k">接得順</div><div class="v">區段接回起點時，最後約 0.45 秒淡出、起點淡入（可在開始畫面關閉）。起點和終點也會自動挑附近最安靜的位置，不容易切在聲音中間。<small>「音樂放同資料夾」的單曲版在本機直接開啟時，瀏覽器可能不讓網頁分析音樂，這時只有淡出淡入。</small></div></div>
+  </section>
+
+  <section data-nav="句子清單與段落">
+    <h2>句子清單與段落</h2>
+    <div class="row"><div class="k">兩個分頁</div><div class="v">「選範圍」和「調時間」。<kbd>S</kbd> 開選範圍，<kbd>D</kbd> 開調時間。</div></div>
+    <div class="row"><div class="k">段落是怎麼來的</div><div class="v">第一次是依字幕<b>原始</b>的停頓自動分段，分好就固定，<b>不會因為你調整歌詞時間而改變</b>。想自己分：每一句右邊的 <b>✂</b>＝從這句開始新段落；段落標題上的 <b>✕ 合併上段</b>、<b>✎ 改名</b>（直接輸入，按 Enter）、<b>▶ 只重複這段</b>。「重設為自動分段」可回到最初。</div></div>
+    <div class="row"><div class="k">分段設定檔</div><div class="v">段落預設只存在<b>這個瀏覽器</b>。要換瀏覽器、換電腦也一樣：按「<b>⬇ 下載分段設定檔</b>」，把 <b>sections.json</b> 放進 mus 資料夾（覆蓋舊的）並上傳到 GitHub。之後開啟播放頁時，會<b>自動讀取</b>（放在 GitHub Pages）或在你「選擇資料夾」時讀取。也可以用「📂 載入分段設定檔」手動載入。</div></div>
+    <div class="row"><div class="k">新舊不同怎麼辦</div><div class="v">設定檔和這個瀏覽器的分段不一樣時，以<b>比較新的</b>為準。如果本機的比較新，清單會提醒你「尚未寫入設定檔」，記得下載並上傳。歌詞文字被改過的歌，舊的分段會自動略過，重新用自動分段。</div></div>
+    <div class="row"><div class="k">sections.json 內容</div><div class="v">每首歌一筆：分段開頭是第幾句（breaks）、段落名稱（names），以及用來比對歌詞有沒有改過的記號（sig）。檔案是純文字，可以用記事本開啟。</div></div>
+  </section>
+
+  <section data-nav="調整歌詞時間">
+    <h2>調整沒對準的歌詞</h2>
+    <div class="row"><div class="k">邊聽邊調</div><div class="v">唱到那一句時：<kbd>,</kbd> 提早 0.1 秒、<kbd>.</kbd> 延後 0.1 秒（加 <kbd>Shift</kbd>＝0.5 秒）；<kbd>T</kbd>＝把這句的開始設成「現在」；<kbd>Z</kbd>＝還原這句。<small>調整的是「目前唱到（或剛要唱）的那一句」。</small></div></div>
+    <div class="row"><div class="k">調時間清單</div><div class="v"><kbd>D</kbd> 打開：每一句可以 −0.5／−0.1／+0.1／+0.5、「此刻」、「↺ 還原」、「▶ 試聽」。可勾「連同後面的句子一起調整」，也有「整首平移」和「全部還原」。</div></div>
+    <div class="row"><div class="k">保存</div><div class="v">自動存在這個瀏覽器，歌單裡會標「已微調」。要永久保存：按「⬇ 下載修正版 SRT／LRC」，覆蓋 mus 裡原本的字幕檔（檔名會和音樂配對）。字幕檔更新後，舊的微調會自動略過，避免錯位。</div></div>
+  </section>
+
+  <section data-nav="快速鍵總表">
+    <h2>快速鍵總表（合唱畫面）</h2>
+    <div class="row"><div class="k">播放</div><div class="v"><kbd>空白鍵</kbd> 暫停／繼續　<kbd>←</kbd> <kbd>→</kbd> 快退／快進 3 秒（<kbd>Shift</kbd> 10 秒）　<kbd>Home</kbd> 回開頭　<kbd>N</kbd> <kbd>P</kbd> 下一首／上一首</div></div>
+    <div class="row"><div class="k">畫面</div><div class="v"><kbd>+</kbd> <kbd>−</kbd> 字級　<kbd>H</kbd> 或 <kbd>?</kbd> 說明　<kbd>Esc</kbd> 離開</div></div>
+    <div class="row"><div class="k">重複</div><div class="v"><kbd>L</kbd> 切換重複方式　<kbd>R</kbd> 重複這一句　<kbd>S</kbd> 句子清單　<kbd>A</kbd> 起點　<kbd>B</kbd> 終點　<kbd>[</kbd> <kbd>]</kbd> <kbd>{</kbd> <kbd>}</kbd> 調整範圍</div></div>
+    <div class="row"><div class="k">調歌詞時間</div><div class="v"><kbd>D</kbd> 調時間清單　<kbd>,</kbd> 提早　<kbd>.</kbd> 延後（<kbd>Shift</kbd> ×5）　<kbd>T</kbd> 設為現在　<kbd>Z</kbd> 還原</div></div>
+  </section>
+
+  <section data-nav="GitHub 與 Chromebook">
+    <h2>GitHub Pages 與 Chromebook</h2>
+    <div class="row"><div class="k">放上 GitHub</div><div class="v">儲存庫裡放 <b>ChorusTap_Player.html</b> 和 <b>mus</b> 資料夾（歌曲、字幕、sections.json）。到 Settings → Pages → Deploy from a branch → main／root。網址像 <b>https://帳號.github.io/儲存庫名/ChorusTap_Player.html</b>。</div></div>
+    <div class="row"><div class="k">自動讀取</div><div class="v">靠 GitHub 的公開介面列出 mus 資料夾，所以儲存庫要是<b>公開</b>的。沒登入時每小時的讀取次數有限，用完時改放 <b>list.json</b>，或按「選擇資料夾」。新增歌曲後，網站要等一兩分鐘才更新，可以按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> 強制重新整理。</div></div>
+    <div class="row"><div class="k">Chromebook</div><div class="v">在「檔案」app 按兩下網頁檔，會用 Chrome 開啟。接大屏：設定 → 裝置 → 螢幕，選「鏡像內建螢幕」，或把視窗拖到大屏上，再按「開始合唱」。</div></div>
+    <div class="row"><div class="k">字體</div><div class="v">芫荽（Iansui）字體需要<b>連網</b>（Google Fonts）才會顯示。沒網路時字體會退回一般字體，版面不受影響。</div></div>
+    <div class="row"><div class="k">公開網址</div><div class="v">GitHub Pages 的網址通常是公開的，知道網址的人也能下載 mus 裡的檔案。</div></div>
+  </section>
+
+  <section data-nav="疑難排解">
+    <h2>疑難排解</h2>
+    <div class="row"><div class="k">讀不到字幕</div><div class="v">看歌單右邊標的原因。檢查：和音樂檔同名嗎？副檔名是 .srt 或 .lrc 嗎？LRC 的時間要像 [00:12.50]。也可以用右邊的選單手動指定字幕。</div></div>
+    <div class="row"><div class="k">字幕配錯</div><div class="v">看「推測配對」標籤和橘色警告，用右邊的選單改選正確的字幕檔。</div></div>
+    <div class="row"><div class="k">沒有聲音／讀取失敗</div><div class="v">確認音樂檔存在、檔名沒改。「音樂放同資料夾」的單曲版，音樂檔必須和網頁放在同一個資料夾。</div></div>
+    <div class="row"><div class="k">全螢幕被退出</div><div class="v">瀏覽器跳出對話框時會強制退出全螢幕，本頁已避免使用對話框。若不小心退出，再按「開始合唱」即可。</div></div>
+    <div class="row"><div class="k">分段或微調不見了</div><div class="v">它們存在瀏覽器裡；換瀏覽器或清除網站資料就會消失。分段請下載 sections.json，歌詞時間請下載修正版字幕。</div></div>
+  </section>
+
+  <section data-nav="目前狀態">
+    <h2>目前狀態</h2>
+    <div id="helpStatus"></div>
+  </section>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+const DIR=(new URLSearchParams(location.search).get('dir')||'mus').replace(/^\/+|\/+$/g,'');
+$('dirName').textContent=DIR;
+const PRELOAD=null;
+function limits(){ return (PRELOAD&&PRELOAD.limits)?PRELOAD.limits:{cjk:9,lat:26}; }
+function isCjk(c){ return /[\u2E80-\u9FFF\uFF00-\uFFEF]/.test(c); }
+function wid(t){ let n=0; for(const c of t) n+=isCjk(c)?2:1; return n; }
+function brk(t){
+  t=t.trim();
+  if(t.indexOf('\n')>=0){ const parts=t.split('\n').map(x=>x.trim()).filter(Boolean); if(parts.length) return parts; }
+  if(/[\/／|｜]/.test(t)){ const parts=t.split(/\s*[\/／|｜]\s*/).map(s=>s.trim()).filter(Boolean); if(parts.length) return parts; }
+  const lim=limits(), hasCjk=[...t].some(isCjk), max=hasCjk?lim.cjk*2:lim.lat, total=wid(t);
+  if(total<=max) return [t];
+  return splitInto(t,Math.ceil(total/max));
+}
+function splitInto(t,k){
+  t=t.trim(); if(k<=1) return [t];
+  const total=wid(t), target=total/k; let acc=0, best=-1, bestScore=1e9, bestCut=-1, hard=-1;
+  for(let i=0;i<t.length-1;i++){
+    acc+=isCjk(t[i])?2:1; if(hard<0 && acc>=target) hard=i+1;
+    const nextSp=/\s/.test(t[i+1]||''); const punct=/[,，、;；。！？!?]/.test(t[i]) || (t[i]==='.' && nextSp); const space=/\s/.test(t[i]);
+    if(!punct && !space) continue;
+    const score=Math.abs(acc-target)+(punct?0:5); if(score<bestScore){ bestScore=score; best=i; bestCut=punct? i+1 : i; }
+  }
+  const cut = best>=0 ? bestCut : (hard>0?hard:Math.floor(t.length/2));
+  const first=t.slice(0,cut).trim(), rest=t.slice(cut).trim(); if(!first||!rest) return [t];
+  return [first].concat(splitInto(rest,k-1));
+}
+
+/* ===== scrolling lyric list (shared by the tool and the exported player) ===== */
+function createLyricList(container, brkFn, baseFn){
+  let items=[], hs=[], lastFocus=-99;
+  function build(texts){
+    container.innerHTML=''; items=[]; hs=[]; lastFocus=-99;
+    const base=baseFn(), maxW=innerWidth*0.94, maxH=innerHeight*0.55;
+    texts.concat(['']).forEach(t=>{ const d=document.createElement('div'); d.className='singLine'; d.textContent=t?brkFn(t).join('\n'):''; d.style.fontSize=base+'px'; d.style.opacity='0'; container.appendChild(d); items.push(d); });
+    items.forEach((d,i)=>{ if(!d.textContent){ hs[i]=0; return; } const w=d.scrollWidth||1, h=d.offsetHeight||1; const f=Math.min(1,maxW/w,maxH/h); if(f<1) d.style.fontSize=(base*f)+'px'; hs[i]=d.offsetHeight; });
+  }
+  /* f = index of the focus line (items.length-1 = the empty sentinel after the last line); active = that line is being sung */
+  function layout(f,active){
+    if(!items.length) return; f=Math.max(0,Math.min(items.length-1,f));
+    const base=baseFn(), gap=base*0.35, S=i=>(i===f?1:0.5), y=new Array(items.length), shift=-innerHeight*0.04;
+    y[f]=0; for(let i=f+1;i<items.length;i++) y[i]=y[i-1]+hs[i-1]*S(i-1)/2+gap+hs[i]*S(i)/2;
+    for(let i=f-1;i>=0;i--) y[i]=y[i+1]-hs[i+1]*S(i+1)/2-gap-hs[i]*S(i)/2;
+    const instant=(lastFocus===-99)||Math.abs(f-lastFocus)>2;
+    if(instant) container.classList.add('nt');
+    items.forEach((d,i)=>{
+      const dd=i-f; let op=0; if(dd===0) op=active?1:0.5; else if(dd===1) op=0.5; else if(dd===2) op=0.22; else if(dd===-1) op=(f===items.length-1)?0:0.14;
+      d.style.transform='translate(-50%,'+(y[i]+shift-hs[i]/2)+'px) scale('+S(i)+')'; d.style.opacity=op;
+    });
+    if(instant){ void container.offsetWidth; requestAnimationFrame(()=>container.classList.remove('nt')); }
+    lastFocus=f;
+  }
+  return {build,layout};
+}
+/* which line should be in focus at time t. returns {f,active,count} ; f===items.length means "after the last line" */
+function focusAt(items,t){
+  let cur=-1, up=-1;
+  for(let p=0;p<items.length;p++){ if(items[p].s<=t && t<=items[p].e) cur=p; }
+  if(cur>=0) return {f:cur,active:true,count:0};
+  for(let p=0;p<items.length;p++){ if(items[p].s>t){ up=p; break; } }
+  if(up<0) return {f:items.length,active:false,count:0};
+  const rem=items[up].s-t; return {f:up,active:false,count:rem<=3.5?Math.ceil(rem):0};
+}
+
+function parseSRT(txt,keepNL){
+  const out=[]; const blocks=txt.replace(/\r/g,'').replace(/^\uFEFF/,'').split(/\n\s*\n/);
+  for(const b of blocks){
+    const ls=b.split('\n').filter(l=>l.trim()!==''); const k=ls.findIndex(l=>l.includes('-->')); if(k<0) continue;
+    const m=ls[k].match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/); if(!m) continue;
+    const toS=(h,mi,s,ms)=>(+h)*3600+(+mi)*60+(+s)+(+('0.'+ms));
+    const t=ls.slice(k+1).map(l=>l.replace(/<[^>]+>|\{[^}]*\}/g,'').replace(/\s+/g,' ').trim()).filter(Boolean).join(keepNL?'\n':' '); if(!t) continue;
+    out.push({t,s:+toS(m[1],m[2],m[3],m[4]).toFixed(2),e:+toS(m[5],m[6],m[7],m[8]).toFixed(2)});
+  }
+  return out;
+}
+function parseLRC(txt){
+  const items=[]; let offset=0;
+  for(const raw of txt.replace(/\r/g,'').replace(/^\uFEFF/,'').split('\n')){
+    const line=raw.trim(); const om=line.match(/^\[offset:\s*([+-]?\d+)\s*\]/i); if(om){ offset=(+om[1])/1000; continue; }
+    const m=line.match(/^((?:\[\d{1,3}(?::\d{1,2}){1,2}(?:[.:,]\d{1,3})?\])+)\s*(.*)$/); if(!m) continue;
+    const text=m[2].replace(/<\d+:\d+(?:[.:,]\d+)?>/g,'').replace(/\s+/g,' ').trim();
+    for(const tm of m[1].match(/\[[^\]]+\]/g)){
+      const mm=tm.match(/\[(\d+):(\d+)(?::(\d+))?(?:[.:,](\d+))?\]/); let sec;
+      if(mm[3]!==undefined){ sec=(+mm[1])*3600+(+mm[2])*60+(+mm[3]); } else { sec=(+mm[1])*60+(+mm[2]); }
+      if(mm[4]) sec+=+('0.'+mm[4]);
+      items.push({s:+Math.max(0,sec-offset).toFixed(2),t:text});
+    }
+  }
+  items.sort((a,b)=>a.s-b.s); const out=[];
+  items.forEach(it=>{ if(it.t) out.push({t:it.t,s:it.s,e:null}); else if(out.length && out[out.length-1].e==null) out[out.length-1].e=it.s; });
+  return out;
+}
+
+/* ---------- small per-line timing adjustments (saved in this browser; can be downloaded as a corrected subtitle) ---------- */
+const AK='ct_adj_v1'; let adjStore={}; try{ adjStore=JSON.parse(localStorage.getItem(AK)||'{}'); }catch(e){}
+const persistAdj=()=>{ try{ localStorage.setItem(AK,JSON.stringify(adjStore)); }catch(e){} };
+const adjKey=s=>(PRELOAD?'single:':'list:')+s.name;
+function hashLines(ls){ let h=5381; const str=ls.map(l=>l.t+'|'+l.s0+'|'+l.e0).join('\n'); for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0; return String(h); }
+function applyAdj(s){ s.lines.forEach((l,k)=>{ const d=(s.adj.shift||0)+(s.adj.d[k]||0); l.s=Math.max(0,+(l.s0+d).toFixed(2)); l.e=Math.max(+(l.s+0.2).toFixed(2),+(l.e0+d).toFixed(2)); }); s.adjCount=Object.keys(s.adj.d).length+(s.adj.shift?1:0); }
+function initAdj(s){
+  if(!s.lines||!s.lines.length) return;
+  s.lines.forEach(l=>{ if(l.s0===undefined){ l.s0=l.s; l.e0=l.e; } }); s.sig=hashLines(s.lines); s.adj={shift:0,d:{}}; s.adjNote='';
+  const sv=adjStore[adjKey(s)];
+  if(sv){ if(sv.sig===s.sig){ s.adj={shift:sv.shift||0,d:Object.assign({},sv.d||{})}; } else { s.adjNote='字幕檔已經更新過，先前在這裡做的微調已略過（避免錯位）。'; delete adjStore[adjKey(s)]; persistAdj(); } }
+  applyAdj(s);
+}
+function saveAdjFor(s){ const k=adjKey(s); if(!s.adjCount) delete adjStore[k]; else adjStore[k]={sig:s.sig,shift:s.adj.shift||0,d:s.adj.d}; persistAdj(); }
+const fmtTime=t=>{ const m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'')+s.toFixed(2); };
+const padN=(n,w)=>String(n).padStart(w,'0');
+function tsSrt(t){ let ms=Math.round(t*1000); const h=Math.floor(ms/3600000); ms%=3600000; const m=Math.floor(ms/60000); ms%=60000; const s=Math.floor(ms/1000); ms%=1000; return padN(h,2)+':'+padN(m,2)+':'+padN(s,2)+','+padN(ms,3); }
+function tsLrc(t){ const cs=Math.round(t*100); return '['+padN(Math.floor(cs/6000),2)+':'+padN(Math.floor(cs%6000/100),2)+'.'+padN(cs%100,2)+']'; }
+function srtText(s){ return s.lines.map((l,i)=>(i+1)+'\r\n'+tsSrt(l.s)+' --> '+tsSrt(l.e)+'\r\n'+l.t.split('\n').join('\r\n')+'\r\n').join('\r\n'); }
+function lrcTextOf(s){ const out=['[by:ChorusTap Player]']; s.lines.forEach((l,i)=>{ out.push(tsLrc(l.s)+l.t.replace(/\n/g,' ')); const nx=s.lines[i+1]; if(!nx||nx.s-l.e>=1.0) out.push(tsLrc(l.e)); }); return out.join('\n')+'\n'; }
+function dlText(name,text,bom){ const b=new Blob([(bom?'\uFEFF':'')+text],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+let adjTarget=null, adjTime=0, curFocus=0;
+function getTarget(){ if(adjTarget!=null&&performance.now()-adjTime<4000&&adjTarget<L.length) return adjTarget; return Math.max(0,Math.min(curFocus,L.length-1)); }
+function reapply(s){
+  applyAdj(s); saveAdjFor(s); items=L.map(x=>({s:x.s,e:x.e})); lastFocusKey=''; snapCache={}; if(rangeOn&&rangeOK()) computeSnap(); renderSeekTicks(); renderSeekRanges();
+  if(panelOpen){ renderAdj(); paintPanel(); }
+}
+function addDelta(i,delta,follow){ const s=songs[playIdx]; for(let k=i;k<(follow?L.length:i+1);k++){ const v=+(((s.adj.d[k]||0)+delta)).toFixed(2); if(Math.abs(v)<0.005) delete s.adj.d[k]; else s.adj.d[k]=v; } }
+function nudgeLine(i,delta){
+  if(!L.length||playIdx<0) return; const s=songs[playIdx], follow=$('optFollow').checked; adjTarget=i; adjTime=performance.now(); addDelta(i,delta,follow); reapply(s);
+  const d=L[i].s-L[i].s0; toast('第 '+(i+1)+' 句 '+(d>=0?'+':'')+d.toFixed(2)+' 秒（開始於 '+fmtTime(L[i].s)+'）'+(follow?'；後面也一起調整':''));
+}
+function setStartNow(i){
+  if(!L.length||playIdx<0) return; const s=songs[playIdx], follow=$('optFollow').checked; adjTarget=i; adjTime=performance.now();
+  const desired=Math.max(0,audio.currentTime-0.15), want=desired-(L[i].s0+(s.adj.shift||0)); addDelta(i,want-(s.adj.d[i]||0),follow); reapply(s);
+  toast('第 '+(i+1)+' 句的開始設為 '+fmtTime(L[i].s));
+}
+function resetLine(i){ if(!L.length||playIdx<0) return; const s=songs[playIdx]; adjTarget=i; adjTime=performance.now(); delete s.adj.d[i]; reapply(s); toast('第 '+(i+1)+' 句已還原'); }
+function shiftAll(d){ const s=songs[playIdx]; s.adj.shift=+(((s.adj.shift||0)+d)).toFixed(2); if(Math.abs(s.adj.shift)<0.005) s.adj.shift=0; reapply(s); toast('整首平移 '+(s.adj.shift>=0?'+':'')+s.adj.shift.toFixed(2)+' 秒'); }
+function resetAll(){ const s=songs[playIdx]; s.adj={shift:0,d:{}}; reapply(s); toast('已全部還原'); }
+function renderAdj(){
+  if(playIdx<0) return; const s=songs[playIdx], box=$('adjList'); box.innerHTML='';
+  $('shiftVal').textContent=((s.adj.shift||0)>=0?'+':'')+(s.adj.shift||0).toFixed(2);
+  $('adjNote').textContent=s.adjNote||(s.adjCount?('已調整 '+s.adjCount+' 處，自動存在這個瀏覽器。要讓所有電腦都準，請下載修正版字幕，覆蓋原本的字幕檔。'):'');
+  L.forEach((l,i)=>{
+    const d=l.s-l.s0, r=document.createElement('div'); r.className='adr'+(Math.abs(d)>0.004?' chg':''); r.dataset.i=i;
+    const l1=document.createElement('div'); l1.className='l1'; const n=document.createElement('span'); n.className='n'; n.textContent=String(i+1); const t=document.createElement('span'); t.textContent=l.t.replace(/\n/g,' '); l1.append(n,t);
+    const l2=document.createElement('div'); l2.className='l2'; const tm=document.createElement('span'); tm.className='tm'; tm.textContent=fmtTime(l.s)+(Math.abs(d)>0.004?'（'+(d>=0?'+':'')+d.toFixed(2)+'）':''); l2.append(tm);
+    [['-0.5','−0.5'],['-0.1','−0.1'],['0.1','+0.1'],['0.5','+0.5']].forEach(([v,lab])=>{ const b=document.createElement('button'); b.textContent=lab; b.dataset.act='nudge'; b.dataset.d=v; l2.append(b); });
+    [['now','此刻'],['reset','↺ 還原'],['play','▶ 試聽']].forEach(([v,lab])=>{ const b=document.createElement('button'); b.textContent=lab; b.dataset.act=v; l2.append(b); });
+    r.append(l1,l2); box.append(r);
+  });
+  paintAdjRows();
+}
+function paintAdjRows(){ const cur=Math.max(0,Math.min(curFocus,L.length-1)); [...$('adjList').querySelectorAll('.adr')].forEach(r=>r.classList.toggle('cur',+r.dataset.i===cur)); }
+const AUDIO_EXT=['mp3','m4a','wav','ogg','aac','flac'];
+const PK=PRELOAD?'ct_player_single_v1':'ct_player_v1';
+let prefs={order:[],off:[],autoNext:true,repeat:PRELOAD?'off':'list',gap:3,scale:(PRELOAD&&PRELOAD.scale)||1,pairs:{},fade:true};
+try{ const sv=JSON.parse(localStorage.getItem(PK)||'{}'); Object.assign(prefs,sv); if(sv.loop===false&&!sv.repeat) prefs.repeat='off'; }catch(e){}
+let subPool=[], songs=[], startSong=null, playIdx=-1, L=[], items=[], active=false, inter=null;
+let selected=new Set(), anchor=null;
+let ranges=[], rIdx=0, secSel=new Set(), fileSec={}, fileSecLabel='', dataSource='';
+let singScale=prefs.scale||1, repeat=['off','list','one'].includes(prefs.repeat)?prefs.repeat:'list', rangeOn=false, loopA=null, loopB=null, barTimer=null, toastTimer=null, fontTick=0, sig='', lastFocusKey='', rebuild=true;
+const playable=s=>!!(s&&s.on&&s.lines&&s.lines.length&&s.audio);
+function savePrefs(){ prefs.order=songs.map(s=>s.name); prefs.off=songs.filter(s=>!s.on&&!s.err).map(s=>s.name); prefs.autoNext=$('optNext').checked; prefs.repeat=repeat; prefs.fade=$('optFade').checked; prefs.gap=+$('optGap').value; prefs.scale=singScale; try{ localStorage.setItem(PK,JSON.stringify(prefs)); }catch(e){} }
+$('optFade').checked=prefs.fade!==false; $('optFade').addEventListener('change',()=>{ savePrefs(); });
+$('optNext').checked=!!prefs.autoNext; $('optRepeat').value=repeat; $('optGap').value=String(prefs.gap);
+$('optNext').addEventListener('change',savePrefs); $('optGap').addEventListener('change',savePrefs);
+$('optRepeat').addEventListener('change',()=>{ setRepeat($('optRepeat').value); });
+function say(m,warn){ const el=$('sMsg'); el.textContent=m; el.className=warn?'warn':''; }
+
+/* ---------- reading files (UTF-8 / UTF-16 / Big5 / GBK) ---------- */
+async function readText(src){
+  const buf=await src.arrayBuffer(), b=new Uint8Array(buf);
+  if(b[0]===0xFF&&b[1]===0xFE) return new TextDecoder('utf-16le').decode(buf);
+  if(b[0]===0xFE&&b[1]===0xFF) return new TextDecoder('utf-16be').decode(buf);
+  try{ return new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^\uFEFF/,''); }catch(e){}
+  for(const enc of ['big5','gb18030']){ try{ return new TextDecoder(enc).decode(buf); }catch(e){} }
+  return new TextDecoder('utf-8').decode(buf);
+}
+/* "歌名.mp3.lrc" is treated as "歌名"; matching ignores case and unicode form */
+function splitName(n){
+  const m=n.match(/^(.*)\.([A-Za-z0-9]+)$/); if(!m) return null; let base=m[1]; const ext=m[2].toLowerCase();
+  if(ext==='srt'||ext==='lrc'){ const m2=base.match(/^(.*)\.([A-Za-z0-9]+)$/); if(m2&&AUDIO_EXT.includes(m2[2].toLowerCase())) base=m2[1]; }
+  return {base,ext,key:base.normalize('NFC').trim().toLowerCase()};
+}
+/* ---- fuzzy name matching: used only for files whose names don't match exactly ---- */
+function nameInfo(raw){
+  const s=raw.normalize('NFC').toLowerCase().replace(/[（(【\[][^）)】\]]*[）)】\]]/g,' ').replace(/^\s*\d+\s*[_\-\s.、]+/,'');
+  const cmp=s.replace(/[^a-z0-9\u3400-\u9fff]/g,''), toks=new Set();
+  (s.match(/[a-z0-9]+/g)||[]).forEach(w=>{ if(w.length>=2||/\d/.test(w)) toks.add(w); });
+  const cjk=(s.match(/[\u3400-\u9fff]+/g)||[]).join(''); for(let i=0;i<cjk.length-1;i++) toks.add(cjk.slice(i,i+2)); if(cjk.length===1) toks.add(cjk);
+  return {cmp,toks};
+}
+function nameScore(a,b){
+  const A=nameInfo(a), B=nameInfo(b); if(!A.cmp||!B.cmp) return 0; if(A.cmp===B.cmp) return 1;
+  const sh=A.cmp.length<=B.cmp.length?A.cmp:B.cmp, lg=sh===A.cmp?B.cmp:A.cmp;
+  if((sh.length>=3||(/[\u3400-\u9fff]/.test(sh)&&sh.length>=2)) && lg.includes(sh)) return 0.9;
+  let inter=0; A.toks.forEach(t=>{ if(B.toks.has(t)) inter++; }); const uni=A.toks.size+B.toks.size-inter; return uni?inter/uni:0;
+}
+function fuzzyPair(as,ss){
+  const cand=[]; as.forEach((a,i)=>ss.forEach((s,j)=>{ const sc=nameScore(a.name,s.name); if(sc>=0.5) cand.push({i,j,sc}); }));
+  cand.sort((x,y)=>y.sc-x.sc); const ua=new Set(), us=new Set(), pairs=[];
+  for(const c of cand){ if(ua.has(c.i)||us.has(c.j)) continue; ua.add(c.i); us.add(c.j); pairs.push([c.i,c.j]); }
+  const la=as.map((_,i)=>i).filter(i=>!ua.has(i)), ls=ss.map((_,j)=>j).filter(j=>!us.has(j));
+  if(la.length===1&&ls.length===1) pairs.push([la[0],ls[0]]);          /* the only ones left over */
+  return pairs;
+}
+function groupNames(list,getName){
+  const groups=new Map(); let na=0, ns=0; const pool=[];
+  for(const it of list){
+    const nm=getName(it), p=splitName(nm); if(!p) continue; const isA=AUDIO_EXT.includes(p.ext), isS=(p.ext==='srt'||p.ext==='lrc'); if(!isA&&!isS) continue;
+    const g=groups.get(p.key)||{name:p.base,audio:null,sub:null,subExt:'',audioName:'',subName:'',guess:false};
+    if(isA){ na++; if(!g.audio){ g.audio=it; g.name=p.base; g.audioName=nm; } }
+    else { ns++; pool.push({name:nm,item:it}); if(!g.sub||(p.ext==='srt'&&g.subExt!=='srt')){ g.sub=it; g.subExt=p.ext; g.subName=nm; if(!g.audio) g.name=p.base; } }
+    groups.set(p.key,g);
+  }
+  let arr=[...groups.values()];
+  const aOnly=arr.filter(g=>g.audio&&!g.sub), sOnly=arr.filter(g=>g.sub&&!g.audio);
+  const drop=new Set();
+  fuzzyPair(aOnly,sOnly).forEach(([i,j])=>{ const a=aOnly[i], s=sOnly[j]; a.sub=s.sub; a.subExt=s.subExt; a.subName=s.subName; a.guess=true; drop.add(s); });
+  arr=arr.filter(g=>!drop.has(g)).sort((a,b)=>byName(a.name,b.name));
+  return {groups:arr,na,ns,pool};
+}
+
+/* ---------- build songs ---------- */
+function toLines(txt,ext){
+  const it=(ext==='lrc'?parseLRC(txt):parseSRT(txt,true)).sort((a,b)=>a.s-b.s);
+  it.forEach((x,i)=>{ if(x.e==null||x.e<=x.s){ const n=it[i+1]; x.e=n?Math.min(+(n.s-0.1).toFixed(2),x.s+8):x.s+6; } });
+  return it;
+}
+function addSong(name,audioUrl,txt,ext,err,meta){
+  const t=name.replace(/^\d+[_\-\s.]+/,'').replace(/_/g,' ').trim()||name;
+  const s=Object.assign({name,title:t,audio:audioUrl||'',lines:null,on:true,err:err||'',audioName:'',subName:'',guess:false,warn:'',manual:false},meta||{});
+  if(txt!=null){ try{ s.lines=toLines(txt,ext); if(!s.lines.length) s.err='字幕裡讀不到歌詞（'+ext.toUpperCase()+' 格式不符？）'; else initAdj(s); }catch(e){ s.err='字幕格式讀取失敗'; } }
+  return s;
+}
+function applyPrefs(){
+  const ord=prefs.order||[], idx=n=>{ const k=ord.indexOf(n); return k<0?1e9:k; };
+  songs=songs.map((s,i)=>({s,i})).sort((a,b)=>(idx(a.s.name)-idx(b.s.name))||(a.i-b.i)).map(x=>x.s);
+  songs.forEach(s=>{ s.on=!s.err && !(prefs.off||[]).includes(s.name); });
+  selected=new Set(); anchor=null; startSong=songs.find(playable)||null;
+}
+const byName=(a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true});
+async function fromFolder(files){
+  const {groups,na,ns,pool}=groupNames(files,f=>f.name); subPool=pool; const out=[];
+  for(const g of groups){
+    const meta={audioName:g.audioName,subName:g.subName,guess:g.guess};
+    if(!g.audio){ out.push(addSong(g.name,'',null,'','找到字幕，但沒有同名的音樂檔',meta)); continue; }
+    if(!g.sub){ out.push(addSong(g.name,URL.createObjectURL(g.audio),null,'','缺少同名字幕檔（.srt 或 .lrc）',meta)); continue; }
+    out.push(addSong(g.name,URL.createObjectURL(g.audio),await readText(g.sub),g.subExt,'',meta));
+  }
+  return {out,na,ns};
+}
+$('pickBtn').addEventListener('click',()=>$('dirInput').click());
+$('dirInput').addEventListener('change',async e=>{
+  const files=[...e.target.files]; if(!files.length) return; say('讀取資料夾中…');
+  fileSec={}; fileSecLabel=''; dataSource='你選的資料夾'; const {out,na,ns}=await fromFolder(files); songs=out; const sf=files.find(f=>/^sections\.json$/i.test(f.name)); if(sf) ingestSections(await readText(sf),'你選的資料夾'); await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
+  const ok=songs.filter(playable).length, ng=songs.filter(s=>s.guess&&playable(s)).length;
+  say(ok?('已讀到 '+ok+' 首可播放的歌（你選的資料夾裡有 '+na+' 個音樂檔、'+ns+' 個字幕檔）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':'')):'沒有找到可播放的歌（找到 '+na+' 個音樂檔、'+ns+' 個字幕檔）。每首歌需要「歌名.mp3 ＋ 同名的 歌名.srt／.lrc」，原因已標在右邊。',!ok);
+  e.target.value='';
+});
+const fileUrl=n=>DIR.split('/').map(encodeURIComponent).join('/')+'/'+n.split('/').map(encodeURIComponent).join('/');
+async function githubList(){
+  const h=location.hostname; if(!/\.github\.io$/i.test(h)) return null;
+  const owner=h.split('.')[0]; const segs=location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if(segs.length&&/\.[A-Za-z0-9]+$/.test(segs[segs.length-1])) segs.pop();
+  const cands=[]; if(segs.length) cands.push({repo:segs[0],dirs:segs.slice(1)}); cands.push({repo:owner+'.github.io',dirs:segs});
+  for(const c of cands){
+    const path=[...c.dirs,...DIR.split('/')].map(encodeURIComponent).join('/');
+    try{
+      const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(c.repo)+'/contents/'+path); if(!r.ok) continue;
+      const arr=await r.json(); if(!Array.isArray(arr)) continue;
+      const {groups,na,ns,pool}=groupNames(arr.filter(x=>x.type==='file').map(x=>x.name),n=>n);
+      const sn=arr.find(x=>x.type==='file'&&/^sections\.json$/i.test(x.name));
+      return {na,ns,pool,secName:sn?sn.name:null,ents:groups.map(g=>({base:g.name,audio:g.audio,sub:g.sub,guess:g.guess,fromApi:true}))};
+    }catch(e){}
+  }
+  return null;
+}
+async function webList(){
+  try{ const r=await fetch(fileUrl('list.json'),{cache:'no-store'}); if(r.ok){ const j=await r.json(); const arr=Array.isArray(j)?j:(j.songs||[]); const ents=arr.map(x=>typeof x==='string'?{base:x}:x).filter(x=>x&&x.base); if(ents.length) return {how:fileUrl('list.json'),ents}; } }catch(e){}
+  const g=await githubList(); if(g&&g.ents.length){ subPool=g.pool; return {how:'GitHub 上的 '+DIR+' 資料夾',ents:g.ents,na:g.na,ns:g.ns,secName:g.secName}; }
+  return null;
+}
+async function head(u){ try{ const r=await fetch(u,{method:'HEAD'}); return r.ok; }catch(e){ return false; } }
+async function resolveEntry(e){
+  if(e.fromApi) return e;
+  let audio=e.audio||null, sub=e.sub||null;
+  if(!audio){ for(const x of AUDIO_EXT){ if(await head(fileUrl(e.base+'.'+x))){ audio=e.base+'.'+x; break; } } }
+  if(!sub){ for(const x of ['srt','lrc',...AUDIO_EXT.map(a=>a+'.srt'),...AUDIO_EXT.map(a=>a+'.lrc')]){ if(await head(fileUrl(e.base+'.'+x))){ sub=e.base+'.'+x; break; } } }
+  return {base:e.base,audio,sub};
+}
+async function songsFromEntries(ents){
+  return Promise.all(ents.map(async e=>{
+    const r=await resolveEntry(e); let txt=null, ext='', err='';
+    if(!r.audio) err='找到字幕，但沒有同名的音樂檔';
+    if(r.sub&&r.audio){ try{ const rr=await fetch(fileUrl(r.sub),{cache:'no-store'}); if(!rr.ok) throw 0; txt=await readText(rr); ext=r.sub.split('.').pop().toLowerCase(); }catch(_){ err=err||'讀不到字幕檔'; } }
+    else if(!r.sub) err=err||'缺少同名字幕檔（.srt 或 .lrc）';
+    return addSong(e.base,r.audio?fileUrl(r.audio):'',txt,ext,err,{audioName:r.audio||'',subName:r.sub||'',guess:!!e.guess});
+  }));
+}
+async function loadWeb(){
+  say('讀取歌單中…');
+  const r=await webList();
+  if(!r){ say('讀不到歌單。放在 GitHub Pages 時，請確認儲存庫是公開的、旁邊有 '+DIR+' 資料夾；也可以在 '+DIR+' 資料夾放一個 list.json（內容像 ["01_歌名","02_歌名"]），或按「選擇資料夾」。',true); renderList(); return; }
+  fileSec={}; fileSecLabel=''; dataSource=r.how; songs=await songsFromEntries(r.ents); await loadSectionsWeb(r.secName); await applyManualPairs(); applyPrefs(); renderList(); checkDurations();
+  const ok=songs.filter(playable).length, ng=songs.filter(s=>s.guess&&playable(s)).length;
+  say('已讀到 '+ok+' 首可播放的歌（來源：'+r.how+(r.na!=null?'；共 '+r.na+' 個音樂檔、'+r.ns+' 個字幕檔':'')+'）。'+(ng?' 其中 '+ng+' 首的字幕是依檔名相似度自動找的（標示「推測配對」），請確認；配錯可用右邊的選單更換。':'')+(songs.some(s=>s.err)?' 有些歌缺檔案或讀不到字幕，原因已標在右邊。':''),!ok);
+}
+$('reloadBtn').addEventListener('click',()=>{ if(/^https?:$/.test(location.protocol)) loadWeb(); else say('請按「📂 選擇資料夾」選你的 '+DIR+' 資料夾。'); });
+
+/* ---------- sections.json: portable section settings (lives next to the songs, e.g. on GitHub) ---------- */
+function ingestSections(txt,label){
+  let j; try{ j=JSON.parse(txt); }catch(e){ say('分段設定檔讀取失敗（不是有效的 JSON 檔）。',true); return 0; }
+  const so=(j&&j.songs)||{}; let n=0;
+  Object.keys(so).forEach(k=>{ const v=so[k]; if(v&&Array.isArray(v.breaks)){ fileSec[k]={sig:String(v.sig),lines:v.lines||0,breaks:v.breaks.map(Number).filter(x=>x>0),names:v.names||{},updated:+v.updated||1}; n++; } });
+  fileSecLabel=label; songs.forEach(s=>{ s.sec=null; }); return n;
+}
+function secDirty(s){ if(!s.lines) return false; const x=getSec(s), f=fileSec[s.name]; return x.src==='local'&&x.updated>0&&!(f&&f.sig===x.sig&&f.updated>=x.updated); }
+function secStatusText(){
+  const s=songs[playIdx]; if(!s||!L.length) return ''; const x=getSec(s);
+  if(secDirty(s)) return '⚠ 這首歌的分段目前只存在這個瀏覽器。請按「⬇ 下載分段設定檔」，把 sections.json 放進 mus 資料夾（覆蓋舊的），其他瀏覽器才讀得到。';
+  if(x.src==='file') return '✔ 這首歌的分段來自設定檔 sections.json'+(fileSecLabel?'（'+fileSecLabel+'）':'')+'。';
+  if(x.src==='local') return '✔ 分段已寫入設定檔，和這個瀏覽器一致。';
+  return '目前是自動分段（還沒自訂過）。自訂後請下載分段設定檔，放進 mus 資料夾。';
+}
+function buildSectionsFile(){
+  const out={app:'ChorusTap',version:1,note:'ChorusTap Player 的段落設定。請放在 mus 資料夾（和歌曲、字幕同一層），檔名固定為 sections.json。',songs:{}};
+  Object.keys(fileSec).forEach(k=>{ out.songs[k]=fileSec[k]; });
+  songs.forEach(s=>{ if(!s.lines) return; const x=getSec(s); if(x.src==='local'&&x.updated>0) out.songs[s.name]={sig:x.sig,lines:s.lines.length,breaks:[...x.breaks].sort((a,b)=>a-b),names:x.names,updated:x.updated}; });
+  return JSON.stringify(out,null,1);
+}
+function downloadSections(){ dlText('sections.json',buildSectionsFile(),false); toast('已下載 sections.json — 請放進 mus 資料夾（覆蓋舊的）'); renderRangePanel(); }
+async function loadSectionsWeb(secName){
+  try{ const r=await fetch(fileUrl(secName||'sections.json'),{cache:'no-store'}); if(r.ok){ const n=ingestSections(await readText(r),'mus/sections.json'); return n; } }catch(e){} return 0;
+}
+/* ---------- manual subtitle choice (remembered) + sanity check ---------- */
+async function attachSub(s,name){
+  if(!name){ Object.assign(s,{lines:null,err:'缺少同名字幕檔（.srt 或 .lrc）',subName:'',guess:false,warn:'',manual:true,on:false}); return false; }
+  const pl=subPool.find(x=>x.name===name); if(!pl) return false; let txt;
+  try{ txt=(typeof pl.item==='string')?await readText(await fetch(fileUrl(pl.item),{cache:'no-store'})):await readText(pl.item); }catch(e){ s.err='讀不到字幕檔'; return false; }
+  const t=addSong(s.name,s.audio,txt,name.split('.').pop().toLowerCase(),'');
+  Object.assign(s,{lines:t.lines,err:t.err,subName:name,guess:false,warn:'',manual:true,adj:t.adj,sig:t.sig,adjCount:t.adjCount,adjNote:t.adjNote}); s.on=!s.err; return !s.err;
+}
+async function applyManualPairs(){
+  const pr=prefs.pairs||{};
+  for(const s of songs){ const want=pr[s.audioName]; if(want&&want!==s.subName&&subPool.some(x=>x.name===want)) await attachSub(s,want); }
+}
+function checkDurations(){
+  songs.forEach(s=>{
+    if(!playable(s)&&!(s.lines&&s.audio)) return; const a=new Audio(); a.preload='metadata';
+    a.addEventListener('loadedmetadata',()=>{ const last=Math.max(...s.lines.map(l=>l.e)), d=a.duration; s.warn=(isFinite(d)&&last>d+3)?('字幕最後一句在 '+Math.round(last)+' 秒，但音樂只有 '+Math.round(d)+' 秒，可能配錯字幕'):''; renderList(); },{once:true});
+    a.src=s.audio;
+  });
+}
+
+/* ---------- list UI: select (click / ctrl / shift) + drag to reorder ---------- */
+function renderList(){
+  const ol=$('songList'); ol.innerHTML='';
+  songs.forEach((s,i)=>{
+    const li=document.createElement('li'); li.dataset.i=i;
+    if(s===startSong&&playable(s)) li.classList.add('start'); if(selected.has(s)) li.classList.add('sel'); if(!s.on) li.classList.add('off');
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=s.on; cb.disabled=!!s.err; cb.title='勾選＝要播這一首';
+    cb.addEventListener('click',ev=>ev.stopPropagation());
+    cb.addEventListener('change',()=>{ const tg=selected.has(s)?[...selected]:[s]; tg.forEach(t=>{ if(!t.err) t.on=cb.checked; }); if(!playable(startSong)) startSong=songs.find(playable)||null; savePrefs(); renderList(); });
+    const hd=document.createElement('span'); hd.className='hd'; hd.textContent='⠿'; hd.title='拖曳可移動'; hd.addEventListener('pointerdown',e=>startDrag(e,i));
+    const no=document.createElement('span'); no.className='no'; no.textContent=String(i+1);
+    const tt=document.createElement('span'); tt.className='tt'; tt.textContent=s.title;
+    const meta=document.createElement('span'); meta.className='meta'+(s.err?' err':(s.warn?' warnm':'')); meta.textContent=s.err||s.warn||((s.lines?s.lines.length:0)+' 句');
+    li.append(cb,hd,no,tt);
+    if(s.guess){ const tg=document.createElement('span'); tg.className='tag'; tg.textContent='推測配對'; tg.title='名稱不完全相同，依相似度找到的字幕：'+s.subName; li.append(tg); }
+    if(s.lines&&secDirty(s)){ const tw=document.createElement('span'); tw.className='tag adj'; tw.textContent='分段未上傳'; tw.title='這首歌的分段只存在這個瀏覽器，請在句子清單下載 sections.json 並放進 mus'; li.append(tw); }
+    if(s.adjCount){ const ta=document.createElement('span'); ta.className='tag adj'; ta.textContent='已微調'; ta.title='這首歌有調整過歌詞時間（存在這個瀏覽器）'; li.append(ta); }
+    li.append(meta);
+    if(subPool.length&&(s.err||s.guess||s.warn||s.manual)&&s.audio){
+      const sel=document.createElement('select'); sel.className='subsel'; sel.title='更換這首歌的字幕檔';
+      const o0=document.createElement('option'); o0.value=''; o0.textContent=s.subName?'（不使用字幕）':'選擇字幕檔…'; sel.appendChild(o0);
+      subPool.forEach(pl=>{ const o=document.createElement('option'); o.value=pl.name; o.textContent=pl.name; sel.appendChild(o); }); sel.value=s.subName||'';
+      sel.addEventListener('click',ev=>ev.stopPropagation());
+      sel.addEventListener('change',async()=>{ const v=sel.value; const ok=await attachSub(s,v); prefs.pairs=prefs.pairs||{}; if(v) prefs.pairs[s.audioName]=v; else delete prefs.pairs[s.audioName]; if(ok&&!(prefs.off||[]).includes(s.name)) s.on=true; if(!playable(startSong)) startSong=songs.find(playable)||null; savePrefs(); renderList(); checkDurations(); });
+      li.append(sel);
+    }
+    li.addEventListener('click',e=>rowClick(e,s,i));
+    li.addEventListener('dblclick',()=>{ if(playable(s)){ startSong=s; renderList(); } });
+    ol.append(li);
+  });
+  const n=songs.filter(playable).length; $('goBtn').disabled=!n;
+  $('goBtn').textContent=n?('▶ 開始合唱'+(n>1&&startSong?'（從第 '+(songs.indexOf(startSong)+1)+' 首）':'')):'▶ 開始合唱';
+}
+function rowClick(e,s,i){
+  if(e.shiftKey&&anchor!=null){ const a=Math.min(anchor,i), b=Math.max(anchor,i); selected=new Set(songs.slice(a,b+1)); }
+  else if(e.ctrlKey||e.metaKey){ if(selected.has(s)) selected.delete(s); else selected.add(s); anchor=i; }
+  else { selected=new Set([s]); anchor=i; }
+  renderList();
+}
+function moveSelectedTo(toIndex){
+  const moving=songs.filter(s=>selected.has(s)); if(!moving.length) return;
+  const rest=songs.filter(s=>!selected.has(s)); const pos=songs.slice(0,toIndex).filter(s=>!selected.has(s)).length;
+  songs=[...rest.slice(0,pos),...moving,...rest.slice(pos)]; savePrefs(); renderList();
+}
+function nudgeSel(dir){
+  if(!selected.size) return; const a=songs.slice();
+  if(dir<0){ for(let i=1;i<a.length;i++) if(selected.has(a[i])&&!selected.has(a[i-1])) [a[i-1],a[i]]=[a[i],a[i-1]]; }
+  else { for(let i=a.length-2;i>=0;i--) if(selected.has(a[i])&&!selected.has(a[i+1])) [a[i+1],a[i]]=[a[i],a[i+1]]; }
+  songs=a; savePrefs(); renderList();
+}
+$('selAll').addEventListener('click',()=>{ selected=new Set(songs); renderList(); });
+$('selNone').addEventListener('click',()=>{ selected=new Set(); renderList(); });
+$('mvUp').addEventListener('click',()=>nudgeSel(-1)); $('mvDn').addEventListener('click',()=>nudgeSel(1));
+function startDrag(e,i){
+  if(e.button!==undefined&&e.button!==0) return; e.preventDefault(); e.stopPropagation();
+  const s=songs[i]; if(!selected.has(s)){ selected=new Set([s]); anchor=i; renderList(); }
+  const lis=[...$('songList').children]; lis.forEach((li,k)=>{ if(selected.has(songs[k])) li.classList.add('drag'); });
+  const ghost=document.createElement('div'); ghost.id='ghost'; ghost.textContent=selected.size>1?('移動 '+selected.size+' 首'):s.title; document.body.appendChild(ghost);
+  const line=document.createElement('div'); line.id='dropLine'; document.body.appendChild(line);
+  let drop=i, py=e.clientY;
+  const place=()=>{
+    const rects=lis.map(li=>li.getBoundingClientRect()); let d=lis.length;
+    for(let k=0;k<rects.length;k++){ if(py<rects[k].top+rects[k].height/2){ d=k; break; } }
+    drop=d; const r0=rects[0], y=d<lis.length?rects[d].top:rects[lis.length-1].bottom;
+    line.style.left=r0.left+'px'; line.style.width=r0.width+'px'; line.style.top=(y-1)+'px';
+  };
+  const move=ev=>{ py=ev.clientY; ghost.style.left=(ev.clientX+14)+'px'; ghost.style.top=(ev.clientY+8)+'px'; place(); };
+  const scroller=setInterval(()=>{ const sc=$('start'); if(py<70) sc.scrollTop-=14; else if(py>innerHeight-70) sc.scrollTop+=14; place(); },30);
+  const up=()=>{ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); clearInterval(scroller); ghost.remove(); line.remove(); moveSelectedTo(drop); };
+  window.addEventListener('pointermove',move); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+  move(e);
+}
+
+/* ---------- playback ---------- */
+const dur=()=>isFinite(audio.duration)?audio.duration:0;
+function showBar(){ const el=$('sing'); el.classList.add('show'); clearTimeout(barTimer); barTimer=setTimeout(()=>el.classList.remove('show'),2600); }
+function toast(m){ const el=$('singToast'); el.textContent=m; el.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('on'),2400); showBar(); }
+const rangeOK=()=>loopA!=null&&loopB!=null&&L.length>0;
+let snapCache={};
+function rawBounds(){ const a=Math.min(loopA,loopB), b=Math.max(loopA,loopB); return [Math.max(0,L[a].s-1.5), Math.min(dur()||1e9,L[b].e+0.8), a, b]; }
+function rangeBounds(){ const [s0,e0,a,b]=rawBounds(); const c=snapCache[playIdx+':'+a+'-'+b]; if(c) return [c.s0,c.e0]; return [s0,e0]; }
+/* loop points are nudged to the quietest moment nearby (a breath between phrases), so the cut is less audible */
+async function ensureEnv(s){
+  if(s.env!==undefined) return s.env; s.env=null;
+  try{
+    const buf=await (await fetch(s.audio)).arrayBuffer(); const AC=window.AudioContext||window.webkitAudioContext; const ctx=new AC(); const ab=await ctx.decodeAudioData(buf); if(ctx.close) ctx.close();
+    const per=Math.max(1,Math.floor(ab.sampleRate/100)), n=Math.ceil(ab.length/per), env=new Float32Array(n);
+    for(let c=0;c<ab.numberOfChannels;c++){ const d=ab.getChannelData(c); for(let i=0;i<n;i++){ let sum=0, cnt=0; const a0=i*per, a1=Math.min(ab.length,a0+per); for(let k=a0;k<a1;k+=4){ sum+=d[k]*d[k]; cnt++; } const v=cnt?Math.sqrt(sum/cnt):0; if(v>env[i]) env[i]=v; } }
+    s.env=env;
+  }catch(e){ s.env=null; }
+  return s.env;
+}
+function quietest(env,lo,hi,fallback){
+  if(!(hi>lo)) return fallback; const i0=Math.max(1,Math.floor(lo*100)), i1=Math.min(env.length-2,Math.floor(hi*100)); if(i1<=i0) return fallback;
+  let best=i0, bv=1e9; for(let i=i0;i<=i1;i++){ const v=env[i-1]+env[i]+env[i+1]; if(v<bv){ bv=v; best=i; } } return best/100;
+}
+async function computeSnap(){
+  if(!rangeOK()||playIdx<0) return; const [s0,e0,a,b]=rawBounds(), key=playIdx+':'+a+'-'+b, s=songs[playIdx]; const env=await ensureEnv(s); if(!env) return;
+  const prevEnd=a>0?L[a-1].e:0, nextStart=b<L.length-1?L[b+1].s:1e9;
+  const ns=quietest(env,Math.max(prevEnd+0.05,L[a].s-2.0),L[a].s-0.3,s0), ne=quietest(env,L[b].e+0.1,Math.min(nextStart-0.2,L[b].e+1.6),e0);
+  const cur=rawBounds(); if(key!==playIdx+':'+cur[2]+'-'+cur[3]) return; if(ne>ns+1) snapCache[key]={s0:ns,e0:ne};
+}
+let lastVol=1; function setVol(v){ v=Math.max(0,Math.min(1,v)); if(Math.abs(v-lastVol)>0.004||v===1||v===0){ lastVol=v; audio.volume=v; } }
+const curMode=()=>(rangeOn&&rangeOK())?'range':repeat;
+function syncRange(){ if(ranges.length){ loopA=ranges[rIdx][0]; loopB=ranges[rIdx][1]; } else { loopA=loopB=null; } }
+function clearRanges(){ ranges=[]; rIdx=0; loopA=loopB=null; rangeOn=false; renderSeekRanges(); }
+function rangeLabel(r){ return (r[0]+1)+(r[1]>r[0]?'–'+(r[1]+1):''); }
+function setRanges(list){
+  if(!L.length||!list.length) return;
+  const norm=list.map(([a,b])=>[Math.max(0,Math.min(L.length-1,Math.min(a,b))),Math.max(0,Math.min(L.length-1,Math.max(a,b)))]).sort((x,y)=>x[0]-y[0]);
+  const merged=[]; norm.forEach(r=>{ const last=merged[merged.length-1]; if(last&&r[0]<=last[1]+1) last[1]=Math.max(last[1],r[1]); else merged.push([r[0],r[1]]); });
+  ranges=merged; rIdx=0; syncRange(); pick=null; rangeOn=true; updateLoopUI(); computeSnap();
+  audio.currentTime=rangeBounds()[0]; if(audio.paused) audio.play();
+  toast(merged.length>1?('輪流重複 '+merged.length+' 個範圍：第 '+merged.map(rangeLabel).join('、')+' 句'):('重複第 '+rangeLabel(merged[0])+' 句'));
+}
+function applyRange(a,b){ setRanges([[a,b]]); }
+const SECK='ct_sec_v1'; let secStore={}; try{ secStore=JSON.parse(localStorage.getItem(SECK)||'{}'); }catch(e){}
+const persistSec=()=>{ try{ localStorage.setItem(SECK,JSON.stringify(secStore)); }catch(e){} };
+function textSig(s){ let h=5381; const str=s.lines.map(l=>l.t).join('\n'); for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))|0; return String(h); }
+/* default sections come from the ORIGINAL line times (not the adjusted ones) and are saved, so they never change by themselves */
+function autoBreaks(s){
+  const ls=s.lines; if(ls.length<2) return []; const gaps=[]; for(let i=0;i<ls.length-1;i++) gaps.push(ls[i+1].s0-ls[i].e0);
+  const sorted=gaps.slice().sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)]||0, thr=Math.max(1.5,med*2.2); const br=[]; for(let i=0;i<ls.length-1;i++) if(gaps[i]>=thr) br.push(i+1); return br;
+}
+function saveSec(s,touch){ if(touch) s.sec.updated=Date.now(); secStore[adjKey(s)]={sig:s.sec.sig,breaks:[...s.sec.breaks].sort((a,b)=>a-b),names:s.sec.names,updated:s.sec.updated||0}; persistSec(); if(touch) s.sec.src='local'; }
+function getSec(s){
+  const sig=textSig(s); if(s.sec&&s.sec.sig===sig) return s.sec;
+  const loc=secStore[adjKey(s)], fil=fileSec[s.name], c=[];
+  if(loc&&loc.sig===sig) c.push({src:'local',sig,breaks:loc.breaks,names:loc.names,updated:loc.updated||0});
+  if(fil&&fil.sig===sig) c.push({src:'file',sig,breaks:fil.breaks,names:fil.names,updated:fil.updated||0});
+  c.sort((a,b)=>b.updated-a.updated);
+  if(c.length){ const x=c[0]; s.sec={sig,breaks:new Set(x.breaks),names:Object.assign({},x.names||{}),updated:x.updated,src:(x.src==='local'&&x.updated===0)?'auto':x.src}; return s.sec; }
+  s.sec={sig,breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,false); return s.sec;
+}
+function computeGroups(){
+  const s=songs[playIdx]; if(!s||!L.length) return []; const sec=getSec(s);
+  const br=[0,...[...sec.breaks].filter(i=>i>0&&i<L.length).sort((a,b)=>a-b)]; return br.map((st,k)=>[st,(k+1<br.length?br[k+1]:L.length)-1]);
+}
+function toggleBreak(i){ const s=songs[playIdx], sec=getSec(s); if(i<=0) return; if(sec.breaks.has(i)){ sec.breaks.delete(i); delete sec.names[i]; secSel.delete(i); } else sec.breaks.add(i); saveSec(s,true); renderRangePanel(); renderSeekTicks(); }
+function renameSection(st,nmEl){
+  const s=songs[playIdx], sec=getSec(s); const inp=document.createElement('input'); inp.type='text'; inp.value=sec.names[st]||''; inp.placeholder='例如：主歌、副歌';
+  inp.style.cssText='background:#111;color:#fff;border:1px solid #4fd1a5;border-radius:6px;padding:2px 6px;font-size:14px;width:150px'; nmEl.replaceWith(inp); inp.focus(); inp.select(); let fin=false;
+  const done=ok=>{ if(fin) return; fin=true; if(ok){ const v=inp.value.trim(); if(v) sec.names[st]=v; else delete sec.names[st]; saveSec(s,true); } renderRangePanel(); };
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') done(true); else if(e.key==='Escape') done(false); });
+  inp.addEventListener('blur',()=>done(true));
+}
+function resetSections(){ const s=songs[playIdx]; s.sec={sig:textSig(s),breaks:new Set(autoBreaks(s)),names:{},updated:0,src:'auto'}; saveSec(s,true); secSel=new Set(); renderRangePanel(); renderSeekTicks(); toast('已重設為自動分段'); }
+function updateSecBtn(){ const starts=new Set(computeGroups().map(g=>g[0])); [...secSel].forEach(x=>{ if(!starts.has(x)) secSel.delete(x); }); $('rpSecs').textContent='▶ 重複勾選的段落（'+secSel.size+'）'; $('rpSecs').disabled=!secSel.size; }
+
+function advanceRange(){ rIdx=(rIdx+1)%ranges.length; syncRange(); computeSnap(); renderSeekRanges(); }
+function loopText(){
+  const m=curMode(); if(m==='range'){ return ranges.length>1?('🔁 重複：'+ranges.length+' 個範圍'):('🔁 重複：第 '+(Math.min(loopA,loopB)+1)+'–'+(Math.max(loopA,loopB)+1)+' 句'); }
+  if(m==='list') return '🔁 重複：全部'; if(m==='one') return '🔁 重複：單曲'; return '🔁 重複：關';
+}
+function updateLoopUI(){ renderSeekRanges(); if(curMode()!=='range') setVol(1); audio.loop=(curMode()==='one'); $('sgLoop').textContent=loopText(); $('singTag').textContent=(curMode()==='off'?'':loopText()); $('optRepeat').value=repeat; }
+function setRepeat(m){
+  if(m==='range'){ if(!rangeOK()){ toast('區段還沒設好：請先按 A 設起點、B 設終點。'); } else { rangeOn=true; computeSnap(); } }
+  else { rangeOn=false; repeat=m; savePrefs(); }
+  updateLoopUI(); if(curMode()==='range'&&!audio.paused) audio.currentTime=rangeBounds()[0];
+}
+function cycleRepeat(){ const m=curMode(); setRepeat(m==='off'?'list':m==='list'?'one':m==='one'?(rangeOK()?'range':'off'):'off'); toast(loopText()); }
+function lastStarted(){ const t=audio.currentTime; let c=-1; for(let i=0;i<L.length;i++) if(L[i].s<=t+0.05) c=i; return c>=0?c:0; }
+function setA(){ if(!L.length) return; ranges=[]; rIdx=0; loopA=lastStarted(); loopB=null; rangeOn=false; updateLoopUI(); toast('A 起點：第 '+(loopA+1)+' 句。這一段唱完時按 B。'); }
+function setB(){ if(loopA==null){ toast('請先按 A 設定起點。'); return; } const b=lastStarted(); setRanges([[loopA,b]]); }
+/* ---------- quick range selection: pick lines instead of waiting for A / B ---------- */
+let pick=null, panelOpen=false, panelCur=-1, panelKey='';
+
+
+let panelTab='range';
+function paintPanel(){
+  const cur=lastStarted(), inR=i=>rangeOn&&ranges.some(r=>i>=r[0]&&i<=r[1]);
+  [...$('rpList').querySelectorAll('.rpr')].forEach(r=>{ const i=+r.dataset.i; r.classList.toggle('cur',i===cur); r.classList.toggle('inr',inR(i)); r.classList.toggle('pick',i===pick); });
+  $('rpHint').textContent=pick==null?'點第一句＝起點，再點一句＝終點（起點、終點可以在不同段落）；同一句點兩次＝只重複這一句。勾選多個段落可輪流重複；用 ✂ 自己分段。':'已選第 '+(pick+1)+' 句為起點 — 再點一句當終點（可以跨段落；點同一句＝只重複這一句）。';
+  paintAdjRows(); updateSecBtn(); const st=$('secStatus'); if(st){ st.textContent=secStatusText(); st.className=st.textContent.startsWith('⚠')?'':'ok'; }
+}
+function renderRangePanel(){
+  const box=$('rpList'); box.innerHTML=''; if(!L.length||playIdx<0) return; const groups=computeGroups(), sec=getSec(songs[playIdx]);
+  const mk=(label,fn,title)=>{ const b=document.createElement('button'); b.textContent=label; if(title) b.title=title; b.addEventListener('click',e=>{ e.stopPropagation(); fn(); }); return b; };
+  groups.forEach((g,gi)=>{
+    const h=document.createElement('div'); h.className='rpg';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=secSel.has(g[0]); cb.title='勾選＝加入「多段落輪流重複」'; cb.addEventListener('change',()=>{ if(cb.checked) secSel.add(g[0]); else secSel.delete(g[0]); updateSecBtn(); });
+    const nm=document.createElement('span'); nm.className='nm'; nm.textContent=(sec.names[g[0]]||('段落 '+(gi+1)))+'（第 '+rangeLabel(g)+' 句）';
+    h.append(cb,nm,mk('▶ 只重複這段',()=>applyRange(g[0],g[1])),mk('✎',()=>renameSection(g[0],nm),'重新命名（直接輸入後按 Enter）'));
+    if(g[0]>0) h.append(mk('✕ 合併上段',()=>toggleBreak(g[0]),'取消這個分段，併入上一段'));
+    box.appendChild(h);
+    for(let i=g[0];i<=g[1];i++){
+      const r=document.createElement('div'); r.className='rpr'; r.dataset.i=i;
+      const n=document.createElement('span'); n.className='n'; n.textContent=String(i+1); const t=document.createElement('span'); t.textContent=L[i].t.replace(/\n/g,' ');
+      r.append(n,t); if(i>g[0]) r.append(mk('✂',()=>toggleBreak(i),'從這一句開始新段落'));
+      r.querySelectorAll('.cut').forEach(()=>{}); const c=r.lastElementChild; if(c&&c.tagName==='BUTTON') c.classList.add('cut');
+      r.addEventListener('click',()=>{ if(pick==null){ pick=i; paintPanel(); } else applyRange(pick,i); }); box.appendChild(r);
+    }
+  });
+  paintPanel();
+}
+function setTab(t){
+  panelTab=t; $('rangeTab').hidden=(t!=='range'); $('adjTab').hidden=(t!=='adj'); $('tabRange').classList.toggle('on',t==='range'); $('tabAdj').classList.toggle('on',t==='adj');
+  if(t==='range') renderRangePanel(); else renderAdj();
+  const c=$(t==='range'?'rpList':'adjList').querySelector('.cur'); if(c) c.scrollIntoView({block:'center'});
+}
+function openPanel(tab){ if(!L.length) return; panelOpen=true; pick=null; $('rangePanel').hidden=false; showBar(); setTab(tab||'range'); }
+function closePanel(){ panelOpen=false; pick=null; $('rangePanel').hidden=true; }
+function togglePanel(tab){ tab=tab||'range'; if(panelOpen&&panelTab===tab) closePanel(); else openPanel(tab); }
+function quickLine(extra){ if(!L.length) return; const c=lastStarted(); applyRange(c,Math.min(L.length-1,c+(extra||0))); }
+function adjustRange(which,delta){
+  if(!(rangeOn&&rangeOK())){ toast('先用 R 或 S 選好範圍，才能調整。'); return; }
+  let a=Math.min(loopA,loopB), b=Math.max(loopA,loopB);
+  if(which==='a') a=Math.max(0,Math.min(b,a+delta)); else b=Math.min(L.length-1,Math.max(a,b+delta));
+  ranges[rIdx]=[a,b]; syncRange(); computeSnap(); updateLoopUI(); toast('重複第 '+rangeLabel([a,b])+' 句');
+}
+function scaleBy(d){ singScale=Math.max(0.4,Math.min(1.6,+(singScale+d).toFixed(2))); rebuild=true; savePrefs(); toast('字級 '+Math.round(singScale*100)+'%'); }
+function base(){ return Math.min(innerWidth*0.08,innerHeight*0.15)*singScale; }
+const list=createLyricList($('singStage'),brk,base);
+
+function nextIdx(i){ const n=songs.length; for(let j=i+1;j<n;j++) if(playable(songs[j])) return j; if(repeat==='list'){ for(let j=0;j<=i;j++) if(playable(songs[j])) return j; } return -1; }
+function prevIdx(i){ const n=songs.length; for(let j=i-1;j>=0;j--) if(playable(songs[j])) return j; for(let j=n-1;j>=i;j--) if(playable(songs[j])) return j; return -1; }
+function setTitleBar(){ const ps=songs.map((s,i)=>i).filter(i=>playable(songs[i])); $('singTitle').textContent=(ps.indexOf(playIdx)+1)+' / '+ps.length+' · '+songs[playIdx].title; }
+function loadSong(i,autoplay){
+  inter=null; $('singInter').hidden=true; $('singStage').style.visibility='visible'; playIdx=i; const s=songs[i];
+  L=s.lines; items=L.map(x=>({s:x.s,e:x.e})); closePanel(); clearRanges(); updateLoopUI(); rebuild=true; renderSeekTicks(); lastFocusKey='';
+  adjTarget=null; setVol(1); snapCache={}; audio.src=s.audio; audio.load(); setTitleBar();
+  if(autoplay){ const p=audio.play(); if(p&&p.catch) p.catch(()=>{}); }
+}
+function startInter(n){
+  const gap=+$('optGap').value||0; if(gap<=0){ loadSong(n,true); return; }
+  inter={n,end:performance.now()+gap*1000}; $('singStage').style.visibility='hidden'; $('singCount').textContent=''; $('interTitle').textContent=songs[n].title; $('singInter').hidden=false; showBar();
+}
+function gotoSong(n){ if(n<0){ toast('沒有其他可播放的歌。'); return; } loadSong(n,true); showBar(); }
+function openSing(){
+  if(!playable(startSong)){ startSong=songs.find(playable)||null; }
+  if(!playable(startSong)){ say('沒有可播放的歌，請先載入歌單並勾選歌曲。',true); return; }
+  active=true; $('start').hidden=true; const el=$('sing'); el.hidden=false; rebuild=true;
+  if(el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  loadSong(songs.indexOf(startSong),true); showBar();
+}
+function closeSing(msg){
+  if(!active) return; active=false; inter=null; closePanel(); $('sing').hidden=true; $('start').hidden=false; audio.pause(); renderList();
+  if(msg) say(msg); if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
+document.addEventListener('fullscreenchange',()=>{ if(active&&!document.fullscreenElement&&$('sing').dataset.wasfs==='1') closeSing(); $('sing').dataset.wasfs=document.fullscreenElement?'1':'0'; });
+if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>{ fontTick++; });
+audio.addEventListener('ended',()=>{
+  if(!active||inter) return;
+  if(!$('optNext').checked) return;
+  const n=nextIdx(playIdx); if(n<0){ closeSing('歌單播放完畢。'); return; } startInter(n);
+});
+audio.addEventListener('error',()=>{
+  if(!active||playIdx<0) return;
+  const s=songs[playIdx]; if(PRELOAD&&!PRELOAD.embedded){ closeSing('找不到音樂檔「'+(PRELOAD.audioName||'')+'」。請確認它和這個網頁放在同一個資料夾，而且檔名沒有改過。'); return; }
+  s.err='音樂檔讀取失敗'; s.on=false; toast('「'+s.title+'」的音樂檔讀取失敗，換下一首。');
+  const n=nextIdx(playIdx); if(n>=0&&n!==playIdx) setTimeout(()=>{ if(active) loadSong(n,true); },1200); else setTimeout(()=>closeSing('音樂檔讀取失敗。'),1500);
+});
+['play','pause','ended'].forEach(ev=>audio.addEventListener(ev,()=>{ $('sgPlay').textContent=(!audio.paused&&!audio.ended)?'⏸ 暫停':'▶ 繼續'; }));
+$('goBtn').addEventListener('click',openSing);
+$('sgExit').addEventListener('click',()=>closeSing());
+$('sgRestart').addEventListener('click',()=>{ inter=null; $('singInter').hidden=true; $('singStage').style.visibility='visible'; audio.currentTime=curMode()==='range'?rangeBounds()[0]:0; audio.play(); });
+$('sgPlay').addEventListener('click',()=>{ if(audio.paused) audio.play(); else audio.pause(); });
+$('sgPrev').addEventListener('click',()=>gotoSong(prevIdx(playIdx))); $('sgNext').addEventListener('click',()=>gotoSong(nextIdx(playIdx)));
+$('sgRange').addEventListener('click',()=>togglePanel(panelTab));
+$('tabRange').addEventListener('click',()=>setTab('range')); $('tabAdj').addEventListener('click',()=>setTab('adj'));
+$('adjList').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.closest('.adr').dataset.i, act=b.dataset.act;
+  if(act==='nudge') nudgeLine(i,parseFloat(b.dataset.d)); else if(act==='now') setStartNow(i); else if(act==='reset') resetLine(i); else if(act==='play') applyRange(i,i); });
+$('adjAll').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.sh) shiftAll(parseFloat(b.dataset.sh)); else if(b.id==='adjResetAll') resetAll(); });
+$('dlSrtFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.srt',srtText(s),true); toast('已下載 '+s.name+'.srt（修正版）'); });
+$('dlLrcFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.lrc',lrcTextOf(s),false); toast('已下載 '+s.name+'.lrc（修正版）'); }); $('rpClose').addEventListener('click',closePanel); $('rpCur').addEventListener('click',()=>quickLine(0)); $('rpCur2').addEventListener('click',()=>quickLine(1)); $('secDl').addEventListener('click',downloadSections); $('secLoad').addEventListener('click',()=>$('secFileInput').click());
+$('secFileInput').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; const n=ingestSections(await readText(f),'你載入的檔案 '+f.name); toast('已讀取 '+n+' 首歌的分段設定'); renderRangePanel(); renderSeekTicks(); e.target.value=''; });
+$('rpSecs').addEventListener('click',()=>{ const sel=computeGroups().filter(g=>secSel.has(g[0])); if(sel.length) setRanges(sel.map(g=>[g[0],g[1]])); });
+$('rpResetSec').addEventListener('click',resetSections);
+$('rpClear').addEventListener('click',()=>{ clearRanges(); pick=null; updateLoopUI(); paintPanel(); toast('已取消區段重複'); });
+$('rangePanel').addEventListener('pointerdown',e=>e.stopPropagation());
+$('sgLoop').addEventListener('click',cycleRepeat); $('sgA').addEventListener('click',setA); $('sgB').addEventListener('click',setB);
+$('sgMinus').addEventListener('click',()=>scaleBy(-0.1)); $('sgPlus').addEventListener('click',()=>scaleBy(0.1));
+$('sing').addEventListener('mousemove',showBar); $('sing').addEventListener('pointerdown',showBar);
+window.addEventListener('keydown',e=>{
+  const k=e.key, tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='textarea'||(tag==='input'&&e.target.type==='text')) return;
+  if(helpOpenFlag){ if(k==='Escape'||k==='h'||k==='H'||k==='?'){ e.preventDefault(); closeHelp(); } return; }
+  if(k==='h'||k==='H'||k==='?'){ e.preventDefault(); openHelp(); return; }
+  if(!active){ if((k===' '||k==='Enter')&&tag!=='select'&&tag!=='input'&&tag!=='button'&&!$('goBtn').disabled){ e.preventDefault(); openSing(); } return; }
+  e.preventDefault(); showBar();
+  if(k===' '||e.code==='Space'){ if(!e.repeat&&!inter){ if(audio.paused) audio.play(); else audio.pause(); } }
+  else if(k==='Escape'){ if(panelOpen) closePanel(); else closeSing(); }
+  else if(e.code==='Comma'||e.code==='Period'){ nudgeLine(getTarget(),(e.code==='Comma'?-1:1)*(e.shiftKey?0.5:0.1)); }
+  else if(k==='t'||k==='T') setStartNow(getTarget()); else if(k==='z'||k==='Z') resetLine(getTarget());
+  else if(k==='r'||k==='R') quickLine(0); else if(k==='s'||k==='S') togglePanel('range'); else if(k==='d'||k==='D') togglePanel('adj');
+  else if(k==='['||k===']'){ if(k==='[') adjustRange('a',-1); else adjustRange('b',1); }
+  else if(k==='{'||k==='}'){ if(k==='{') adjustRange('a',1); else adjustRange('b',-1); }
+  else if(k==='+'||k==='=') scaleBy(0.1); else if(k==='-'||k==='_') scaleBy(-0.1);
+  else if(k==='l'||k==='L') cycleRepeat(); else if(k==='a'||k==='A') setA(); else if(k==='b'||k==='B') setB();
+  else if(k==='n'||k==='N'||k==='PageDown') gotoSong(nextIdx(playIdx)); else if(k==='p'||k==='P'||k==='PageUp') gotoSong(prevIdx(playIdx));
+  else if(k==='ArrowLeft') seekBy(e.shiftKey?-10:-3); else if(k==='ArrowRight') seekBy(e.shiftKey?10:3);
+  else if(k==='Home') audio.currentTime=0;
+},true);
+
+const mmss=t=>Math.floor(t/60)+':'+padN(Math.floor(t%60),2);
+function renderSeekRanges(){ const box=$('seekRange'); box.innerHTML=''; const d=dur(); if(!d||!rangeOn||!ranges.length||!L.length) return; ranges.forEach(([a,b],k)=>{ const x=document.createElement('span'); x.style.left=(L[a].s/d*100)+'%'; x.style.width=Math.max(0.3,(L[b].e-L[a].s)/d*100)+'%'; if(k===rIdx) x.className='on'; box.appendChild(x); }); }
+function renderSeekTicks(){ const box=$('seekTicks'); box.innerHTML=''; const d=dur(); if(!d||!L.length||playIdx<0) return; computeGroups().forEach(g=>{ const t=document.createElement('span'); t.style.left=(L[g[0]].s/d*100)+'%'; box.appendChild(t); }); }
+function leaveRangeIfOutside(t){ if(curMode()==='range'){ const [s0,e0]=rangeBounds(); if(t<s0-0.3||t>e0){ rangeOn=false; updateLoopUI(); toast('已離開重複範圍；按 L 可再回到區段'); } } }
+function seekBy(d){ const t=Math.max(0,audio.currentTime+d); audio.currentTime=t; leaveRangeIfOutside(t); }
+const seekEl=$('singSeek'); let seeking=false;
+const seekFrac=e=>{ const r=seekEl.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); };
+function doSeek(e){ if(inter||!dur()) return; const t=seekFrac(e)*dur(); audio.currentTime=t; leaveRangeIfOutside(t); showBar(); }
+seekEl.addEventListener('pointerdown',e=>{ if(inter||!dur()) return; e.stopPropagation(); seeking=true; seekEl.setPointerCapture(e.pointerId); seekEl.classList.add('drag'); doSeek(e); });
+seekEl.addEventListener('pointermove',e=>{ if(!dur()) return; const f=seekFrac(e), tip=$('seekTip'); tip.hidden=false; tip.style.left=(f*100)+'%'; tip.textContent=mmss(f*dur())+' / '+mmss(dur()); if(seeking) doSeek(e); });
+const endSeek=()=>{ seeking=false; seekEl.classList.remove('drag'); };
+seekEl.addEventListener('pointerup',endSeek); seekEl.addEventListener('pointercancel',endSeek); seekEl.addEventListener('pointerleave',()=>{ if(!seeking) $('seekTip').hidden=true; });
+audio.addEventListener('loadedmetadata',()=>{ renderSeekTicks(); renderSeekRanges(); });
+function frame(){
+  const now=performance.now(), t=audio.currentTime||0, d=dur();
+  if(active){
+    if(inter){
+      const rem=Math.max(0,Math.ceil((inter.end-now)/1000)); const txt=rem>0?String(rem):''; if($('interNum').textContent!==txt) $('interNum').textContent=txt;
+      if(now>=inter.end){ const n=inter.n; loadSong(n,true); }
+    } else if(L.length){
+      if(curMode()==='range'&&!audio.paused){
+        const [s0,e0]=rangeBounds(), F=$('optFade').checked?0.45:0;
+        if(t>=e0&&ranges.length>1){ advanceRange(); audio.currentTime=rangeBounds()[0]; setVol(F?0:1); }
+        else if(t>=e0||t<s0-0.3){ audio.currentTime=s0; setVol(F?0:1); }
+        else if(F){ let m=1; if(t>e0-F) m=Math.cos(((t-(e0-F))/F)*Math.PI/2); else if(t<s0+F) m=Math.sin(Math.max(0,(t-s0)/F)*Math.PI/2); setVol(m); }
+        else setVol(1);
+      } else if(lastVol!==1) setVol(1);
+      const sg=singScale+'|'+innerWidth+'x'+innerHeight+'|'+fontTick;
+      if(rebuild||sg!==sig){ sig=sg; rebuild=false; list.build(L.map(x=>x.t)); lastFocusKey=''; }
+      const r=focusAt(items,t), fk=r.f+'|'+r.active; curFocus=Math.min(r.f,L.length-1);
+      if(fk!==lastFocusKey){ lastFocusKey=fk; list.layout(r.f,r.active); }
+      const c=$('singCount'), txt=r.active?'':(r.count>0?String(r.count):(audio.ended?'♪ 完':'♪'));
+      if(c.textContent!==txt) c.textContent=txt; c.classList.toggle('count',!r.active&&r.count>0); c.style.fontSize=base()*(r.count>0?1.0:0.55)+'px';
+    }
+    if(panelOpen){ const c=lastStarted(), pk=c+'|'+rangeOn+'|'+loopA+'|'+loopB+'|'+ranges.length+'|'+rIdx+'|'+pick; if(pk!==panelKey){ panelKey=pk; paintPanel(); } }
+    $('singProg').firstElementChild.style.width=(d&&!inter?Math.min(100,t/d*100):0)+'%';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- help page ---------- */
+const BUILD_DATE='2026-12-06'; let helpOpenFlag=false, helpWasPlaying=false;
+function statusRows(){
+  const ok=songs.filter(playable).length, dirty=songs.filter(secDirty).map(s=>s.title), adj=songs.filter(s=>s.adjCount).length; let ls='可用'; try{ localStorage.setItem('ct_test','1'); localStorage.removeItem('ct_test'); }catch(e){ ls='被瀏覽器擋住（分段與微調無法保存）'; }
+  const rows=[
+    ['資料來源',PRELOAD?'單曲版（歌詞與時間已內建）':(dataSource||'尚未載入歌單')],
+    ['歌曲',songs.length?(ok+' 首可播放（共 '+songs.length+' 首）'):'0 首'],
+    ['分段設定檔',Object.keys(fileSec).length?('已讀取，含 '+Object.keys(fileSec).length+' 首歌（'+fileSecLabel+'）'):'沒有找到 sections.json（目前用自動分段或本機分段）'],
+    ['尚未寫入設定檔的分段',dirty.length?('<span class="wn">'+dirty.length+' 首：'+dirty.join('、')+'。請在句子清單按「⬇ 下載分段設定檔」，放進 mus 資料夾</span>'):'<span class="st">沒有</span>'],
+    ['已微調歌詞時間的歌',adj?(adj+' 首（存在這個瀏覽器；要永久保存請下載修正版字幕）'):'沒有'],
+    ['瀏覽器儲存',ls],
+    ['版本',BUILD_DATE]
+  ];
+  return rows;
+}
+function renderStatus(){ $('helpStatus').innerHTML=statusRows().map(r=>'<div class="row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>').join(''); }
+function buildHelpNav(){ const nav=$('helpNav'); nav.innerHTML=''; document.querySelectorAll('#help section').forEach(sec=>{ const b=document.createElement('button'); b.textContent=sec.dataset.nav; b.addEventListener('click',()=>sec.scrollIntoView({behavior:'smooth',block:'start'})); nav.appendChild(b); }); }
+function filterHelp(q){
+  q=q.trim().toLowerCase();
+  document.querySelectorAll('#help section').forEach(sec=>{ let any=false; sec.querySelectorAll('.row').forEach(r=>{ const hit=!q||sec.dataset.nav.toLowerCase().includes(q)||r.textContent.toLowerCase().includes(q); r.hidden=!hit; if(hit) any=true; }); sec.hidden=!!q&&!any; });
+}
+function openHelp(){
+  if(helpOpenFlag) return; helpOpenFlag=true; helpWasPlaying=active&&!audio.paused; if(helpWasPlaying) audio.pause();
+  $('help').hidden=false; $('helpSearch').value=''; filterHelp(''); renderStatus(); $('help').scrollTop=0; $('helpOpen').classList.remove('new'); try{ localStorage.setItem('ct_help_seen','1'); }catch(e){}
+}
+function closeHelp(){ if(!helpOpenFlag) return; helpOpenFlag=false; $('help').hidden=true; if(helpWasPlaying&&active) audio.play(); helpWasPlaying=false; }
+buildHelpNav();
+try{ if(localStorage.getItem('ct_help_seen')) $('helpOpen').classList.remove('new'); }catch(e){}
+$('helpOpen').addEventListener('click',openHelp); $('sgHelp').addEventListener('click',openHelp); $('helpBack').addEventListener('click',closeHelp);
+$('helpSearch').addEventListener('input',()=>filterHelp($('helpSearch').value)); $('helpPrint').addEventListener('click',()=>window.print());
+/* ---------- start ---------- */
+function initPreload(){
+  $('start').classList.add('single'); document.title=(PRELOAD.title||'ChorusTap').replace(/_/g,' ');
+  $('start').querySelector('h1').textContent=(PRELOAD.title||'ChorusTap').replace(/_/g,' '); $('start').querySelector('.sub').textContent='ChorusTap · 合唱播放';
+  const s=addSong(PRELOAD.title||'歌曲',PRELOAD.audio,null,'','',{audioName:PRELOAD.audioName||''});
+  s.lines=PRELOAD.lines.map(x=>({t:x.t,s:x.s,e:x.e})); initAdj(s); songs=[s]; applyPrefs(); renderList();
+  say('按「開始合唱」就會全螢幕播放。');
+  if(!PRELOAD.embedded){ const pa=new Audio(); pa.addEventListener('error',()=>say('找不到音樂檔「'+(PRELOAD.audioName||'')+'」。請確認它和這個網頁放在同一個資料夾，而且檔名沒有改過。',true)); pa.src=PRELOAD.audio; }
+}
+updateLoopUI(); renderList();
+if(PRELOAD) initPreload();
+else if(/^https?:$/.test(location.protocol)) loadWeb();
+else say('請按「📂 選擇資料夾」，選你放歌的 '+DIR+' 資料夾（每首歌：歌名.mp3 ＋ 同名的 歌名.srt 或 .lrc）。');
+</script>
+</body>
+</html>

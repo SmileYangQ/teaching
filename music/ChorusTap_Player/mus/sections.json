@@ -1,0 +1,6 @@
+{
+ "app": "ChorusTap",
+ "version": 1,
+ "note": "ChorusTap Player 的段落設定。請放在 mus 資料夾（和歌曲、字幕同一層），檔名固定為 sections.json。",
+ "songs": {}
+}
