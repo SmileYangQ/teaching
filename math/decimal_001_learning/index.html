@@ -554,6 +554,55 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .dp .uw{display:inline-block;border-radius:8px}
 .dp .uw.flash{animation:uflash 1.5s ease-in-out both}
 @keyframes uflash{0%,100%{background:transparent;color:inherit;transform:none}30%,70%{background:#ffd54a;color:#d6361f;transform:scale(1.18)}}
+
+/* ===== 題號選題型練習（第五單元新版）===== */
+.qmode .q.figoff .qfig{display:none}
+.qmode .q.boff .lpick,.qmode .q.boff .lbwrap,.qmode .q.boff .qact{display:none}
+.qmode .qempty{font-size:38px;color:#7a4b00;text-align:center;padding:150px 24px;border:4px dashed #e7c9a0;border-radius:24px;background:#fffdf7;line-height:1.6}
+.qmode .qleft[hidden]{display:none}
+#gfloat.qm #gfl{position:fixed;top:10px;left:max(54px,calc(82px*var(--k)));width:calc(820px*var(--k));max-height:calc(100vh - 20px);overflow-y:auto}
+#gfl .gfd.gfq{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,11),auto);gap:calc(6px*var(--k)) calc(10px*var(--k))}
+#gfl .gq1{display:flex;align-items:center;gap:calc(8px*var(--k));font-size:max(13px,calc(24px*var(--k)));padding:calc(3px*var(--k)) calc(8px*var(--k));border-width:2px;border-radius:calc(12px*var(--k));white-space:nowrap;text-align:left}
+#gfl .gq1 i{font-style:normal;flex:none;width:calc(38px*var(--k));height:calc(38px*var(--k));min-width:22px;min-height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff7ec;border:2px solid #e7c9a0;font-weight:700;font-size:max(12px,calc(22px*var(--k)))}
+#gfl .gq1.cur{border-color:#e0442f;background:#fff0e6}
+#gfl .gq1.cur i{background:#e0442f;color:#fff;border-color:#e0442f}
+#gfl .gq1:disabled{opacity:.35;cursor:not-allowed}
+#qrail{position:fixed;right:6px;top:40%;z-index:44;display:none;flex-direction:column;gap:calc(10px*var(--k,1));--k:1;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+#qrail.on{display:flex}
+#qrail button{width:calc(72px*var(--k));min-width:46px;padding:calc(6px*var(--k)) 2px;border-radius:calc(14px*var(--k));border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,.2);line-height:1.15}
+#qrail button b{font-size:max(22px,calc(36px*var(--k)));font-weight:400;line-height:1.1}
+#qrail button span{font-size:max(11px,calc(17px*var(--k)));font-weight:700;white-space:nowrap}
+#qrail button.on{background:#f39a2b;border-color:#f39a2b;color:#fff}
+#qrail button:disabled{opacity:.3;cursor:default}
+#qrail button:focus-visible{outline:3px solid #1d4f8b;outline-offset:2px}
+
+/* ===== 目次頁（單元卡片）===== */
+.tocx{display:flex;flex-direction:column}
+.tocx .tbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 14px;flex:none}
+.tocx .tbar .sub{margin:0;font-size:26px}
+.tocx .tctl{display:flex;align-items:center;gap:16px;font-size:26px;color:#a88660;flex:none}
+.tocx .tctl button{font:inherit;font-size:26px;padding:4px 16px;border-radius:14px;border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer;min-height:48px;white-space:nowrap}
+.tocx .tctl button.on{background:#f39a2b;color:#fff;border-color:#f39a2b}
+.tocx .tctl button:disabled{opacity:.35;cursor:default}
+.tocx .tcg{display:flex;gap:calc(18px*var(--tz,1));align-items:flex-start;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:20px;touch-action:pan-y}
+.tocx .tcc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(14px*var(--tz,1))}
+.tocx .tcard{background:#fff;border-radius:24px;padding:calc(10px*var(--tz,1)) calc(16px*var(--tz,1)) calc(12px*var(--tz,1));box-shadow:0 4px 0 #e8d9b0}
+.tocx .tcard.off{opacity:.5}
+.tocx .tcard h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 calc(4px*var(--tz,1));font-size:calc(30px*var(--tz,1));color:#7a4b00;line-height:1.25}
+.tocx .tcard h3 .tt{font:inherit;font-weight:700;color:#7a4b00;border:none;background:transparent;text-align:left;padding:2px 6px;border-radius:12px;cursor:pointer}
+.tocx .tcard h3 .tt:hover,.tocx .tseg:hover{background:#FFF0C2}
+.tocx .tmv{display:flex;gap:calc(12px*var(--tz,1));flex:none;margin-left:calc(8px*var(--tz,1))}
+.tocx .tmv button{font-size:calc(17px*var(--tz,1));min-width:calc(34px*var(--tz,1));height:calc(30px*var(--tz,1));border-radius:10px;border:2px solid #1d4f8b;background:#fff;color:#1d4f8b;cursor:pointer;padding:0 4px;line-height:1}
+.tocx .tsub{font-size:calc(22px*var(--tz,1));color:#a88660;margin:0 0 4px 6px}
+.tocx .trows{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,1),auto);grid-template-columns:repeat(var(--k,1),minmax(0,1fr));column-gap:calc(26px*var(--tz,1))}
+.tocx .trow{display:flex;align-items:center;gap:calc(10px*var(--tz,1));min-height:calc(36px*var(--tz,1))}
+.tocx .tn{flex:none;width:calc(28px*var(--tz,1));height:calc(28px*var(--tz,1));border-radius:50%;background:#fff0c2;color:#E0762B;display:inline-flex;align-items:center;justify-content:center;font-size:calc(18px*var(--tz,1));font-weight:700}
+.tocx .tseg{flex:1;min-width:0;text-align:left;font:inherit;font-size:calc(22px*var(--tz,1));border:none;background:transparent;color:#2b2b2b;padding:calc(3px*var(--tz,1)) calc(8px*var(--tz,1));border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tocx .tpr{flex:none;font-size:calc(17px*var(--tz,1));width:calc(36px*var(--tz,1));height:calc(27px*var(--tz,1));border-radius:12px;border:2px solid #c96a0a;background:#fff7ec;cursor:pointer;padding:0;line-height:1}
+.tocx .tpr:hover{background:#FFE2B0}
+.tocx .tseg,.tocx .tpr,.tocx .tn{min-height:0;line-height:1.15;box-sizing:border-box}
+.tocx .trow{height:calc(36px*var(--tz,1))}
+.tocx .tpr:disabled{opacity:.3;cursor:default;border-color:#d8c9aa;background:#fff}
 </style><style id="wscss"></style></head><body>
 <div id="fr"><div id="st">
 <div data-id="toc" data-ch="0" class="slide"><section><h2>目次</h2></section></div><div data-id="p01" data-ch="0" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part1">
@@ -889,7 +938,7 @@ function isPrac(i){return i===c&&!!SL[i].querySelector('.vid[data-b] .pract:not(
 function stepSkip(d){if(EQ!=='line'||SL[c].dataset.anim!=='ci')return;const pl=ciPlan(JSON.parse(SL[c].dataset.j));
 if(d>0){while(s<pl.length&&pl[s-1].g&&!pl[s-1].last)s++}else{while(s>0&&pl[s-1].g&&!pl[s-1].last)s--}}
 function nx(){ov=null;if(window.__dpStep&&__dpStep(1))return;const pbs=[...SL[c].querySelectorAll('.prob')];if(pbs.length){if(pbs.some(q=>q.dataset.busy))return;const q=pbs.find(q=>+(q.dataset.st||0)<6);if(q){stepProb(q);return}}
-if(s<mx(c)){s++;stepSkip(1)}else if(isPrac(c)){window.xToast&&xToast('練習題的頁面不會自己換頁，要換頁請按 PageDown')}else{const j=nextVis(c);if(j>=0){c=j;s=0;resetProb(c)}}show()}
+if(s<mx(c)){s++;stepSkip(1)}else if(isPrac(c)){window.xToast&&xToast('練習題的頁面不會自己換頁，要換頁請按 N')}else{const j=nextVis(c);if(j>=0){c=j;s=0;resetProb(c)}}show()}
 function pv(){ov=null;if(window.__dpStep&&__dpStep(-1))return;const pbs=[...SL[c].querySelectorAll('.prob')];if(pbs.length){if(pbs.some(q=>q.dataset.busy))return;const q=[...pbs].reverse().find(q=>+(q.dataset.st||0)>0);if(q){backProb(q);return}}
 if(s>0){s--;stepSkip(-1)}else{const j=prevVis(c);if(j>=0){c=j;s=mx(c);SL[c].querySelectorAll('.prob').forEach(q=>{q.dataset.st=6;q.dataset.br=JSON.parse(q.dataset.j).cb;draw(q)})}}show()}
 document.getElementById('st').addEventListener('click',e=>{const bt=e.target.closest('.prob button');if(!bt)return;e.stopPropagation();const p=bt.closest('.prob'),j=JSON.parse(p.dataset.j);if(p.dataset.busy)return;if(bt.classList.contains('hole')){fly(p);return}const o=+bt.dataset.o,nb=(+(p.dataset.br||0)===o)?0:o;p.dataset.br=nb;p.dataset.fb='';if(nb===j.cb)p.dataset.st=5;else if(nb!==0)p.dataset.fb=1;draw(p)});
@@ -1265,7 +1314,7 @@ class Player{
   <div class="vbox"><div class="vq" hidden></div><div class="cap" aria-live="polite"></div><div class="stagebox"><svg class="stage" viewBox="0 0 800 450" role="img" aria-label="教學動畫"></svg><button class="bigplay" type="button" aria-label="播放影片">${PLAY}</button></div><div class="endcard" hidden><span class="endmsg">這一段播完了！</span><button class="btn warm rep" type="button">重播這段</button><button class="btn nx" type="button">下一段</button></div>
   <div class="ctrl"><button class="btn ghost pv" type="button" title="上一句" aria-label="上一句">⏮️</button><button class="btn pl" type="button" title="播放／暫停" aria-label="播放／暫停">▶️</button><button class="btn ghost nt" type="button" title="下一句" aria-label="下一句">⏭️</button><button class="btn ghost rp" type="button" title="重播這一句" aria-label="重播這一句">🔁</button><button class="btn ghost hc" type="button" title="隱藏字幕（先猜再看答案）" aria-label="隱藏字幕">🙈</button><button class="btn ghost all" type="button" title="連續播放：從目前這一句一路播到最後一段（動手練習之前）" aria-label="連續播放">🎬</button><button class="btn ghost mute" type="button" title="點一下靜音" aria-label="靜音">🔊</button><div class="bar"><i></i></div><span class="cnt"></span></div></div>
   <div class="pract" hidden></div>`;
-  if(qs)qs.remove();$('.pract',root).appendChild(gameBox(+root.dataset.b));
+  if(qs)qs.remove();$('.pract',root).appendChild((+root.dataset.b===4&&window.__qBox)?window.__qBox(4):gameBox(+root.dataset.b));
   $('.segs .pr',root).onclick=()=>this.practice();
   this.svg=$('.stage',root);this.cap=$('.cap',root);
   $$('.segs button[data-i]',root).forEach(b=>b.onclick=()=>this.go(+b.dataset.i,0,true));
@@ -1529,7 +1578,7 @@ function lenCard(sp,opt={}){const el=document.createElement('div');el.className=
   if(vals.some(v=>v==='')){ding(false);fb.className='fb no';fb.textContent='還有空格沒有填喔！（空格要補 0）';return}
   const okD=vals.every((v,i)=>v===sp.cells[i]),okP=JSON.stringify(pts)===JSON.stringify(sp.pts);
   ins.forEach((inp,i)=>{inp.classList.remove('bad','good');if(vals[i]===sp.cells[i])inp.classList.add('good');else{void inp.offsetWidth;inp.classList.add('bad')}});
-  if(okD&&okP){gameWin(el,wrong,opt);fb.className='fb ok';fb.textContent=(wrong||el.dataset.hinted==='1')?'答對了！加 5 分':'答對了！加 10 分';const h=$('.hint',el);if(h)h.hidden=true;return}
+  if(okD&&okP){gameWin(el,wrong,opt);fb.className='fb ok';fb.textContent=opt.qmode?'答對了！按 Enter 再來一題':(wrong||el.dataset.hinted==='1')?'答對了！加 5 分':'答對了！加 10 分';const h=$('.hint',el);if(h)h.hidden=true;return}
   el.classList.remove('right');ding(false);fb.className='fb no';wrong++;
   fb.textContent=!okD?'數字再想想看！':'小數點的位置再想想看！題目問什麼單位，點就點在它的右下角。';if(wrong>=2)nextHint()};
  return el}
@@ -1614,7 +1663,7 @@ function fieldHTML(f,i){uid++;const id=`f${uid}`;
  return `<select class="ans" id="${id}" data-i="${i}"><option value="">請選擇</option>${f.o.map(o=>`<option>${o}</option>`).join('')}</select>`}
 const norm=v=>v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。]/g,'.').replace(/\s/g,'');
 function judge(v,f){if(f.t==='ch'||f.t==='sel')return v===''?null:v===f.a;v=norm(v);if(v==='')return null;if(f.t==='dig')return /^\d$/.test(v)&&+v===f.a;if(!/^(\d+\.?\d*|\.\d+)$/.test(v))return false;return Math.abs(parseFloat(v)-f.a)<1e-9}
-function gameWin(el,wrong,opt){stopSpeech();wrong=wrong||el.dataset.hinted==='1';win(el,null,0,wrong?5:10);const c=el.querySelector('.chk');if(c)c.disabled=true;const nb=document.createElement('button');nb.className='btn warm';nb.type='button';nb.textContent=opt.last?'看闖關結果':'下一題';nb.onclick=()=>opt.onWin(!wrong);el.querySelector('.qact').appendChild(nb);setTimeout(()=>nb.focus(),50)}
+function gameWin(el,wrong,opt){if(opt.qmode){stopSpeech();const c0=el.querySelector('.chk');if(c0)c0.disabled=true;el.classList.remove('was','right');void el.offsetWidth;el.classList.add('right');ding(true);if(opt.onWin)opt.onWin(true);return}stopSpeech();wrong=wrong||el.dataset.hinted==='1';win(el,null,0,wrong?5:10);const c=el.querySelector('.chk');if(c)c.disabled=true;const nb=document.createElement('button');nb.className='btn warm';nb.type='button';nb.textContent=opt.last?'看闖關結果':'下一題';nb.onclick=()=>opt.onWin(!wrong);el.querySelector('.qact').appendChild(nb);setTimeout(()=>nb.focus(),50)}
 function qCard(spec,blk,gen,opt={}){const el=document.createElement('div');el.className='q'+(spec.wide?' wide':'');
  el.innerHTML=`${spec.fig?`<div class="qfig">${spec.fig}</div>`:''}<div class="qbody">${spec.tag?`<span class="tag">${spec.tag}</span>`:''}<div class="qt">${spec.q.replace(/\{(\d+)\}/g,(m,i)=>fieldHTML(spec.f[i],+i))}</div><div class="qact"><button class="btn chk" type="button">檢查答案</button>${gen?'<button class="btn ghost new" type="button">再來一題</button>':''}<span class="fb" aria-live="polite"></span></div>${spec.hint?`<div class="hint" hidden>提示：${spec.hint}</div>`:''}</div>${TICK}`;
  if(spec.id&&solved.has(spec.id)){el.classList.add('was');$('.fb',el).textContent='之前已經答對過，可以再練習一次。'}
@@ -1628,7 +1677,7 @@ function qCard(spec,blk,gen,opt={}){const el=document.createElement('div');el.cl
    if(f.t==='ch'){const on=$(`.chs[data-i="${i}"] .ch.on`,el);v=on?on.dataset.v:''}else{node=$(`[data-i="${i}"]`,el);v=node.value}
    if(/\//.test(v))slash=true;const r=judge(v,f);if(r===null)empty=true;if(r!==true)all=false;
    if(node){node.classList.remove('bad','good');if(r===false){void node.offsetWidth;node.classList.add('bad')}if(r===true)node.classList.add('good')}});
-  if(all&&opt.game){gameWin(el,wrong,opt);fb.className='fb ok';fb.textContent=(wrong||el.dataset.hinted==='1')?'答對了！加 5 分':'答對了！加 10 分';const h=$('.hint',el);if(h)h.hidden=true;return}
+  if(all&&opt.game){gameWin(el,wrong,opt);fb.className='fb ok';fb.textContent=opt.qmode?'答對了！按 Enter 再來一題':(wrong||el.dataset.hinted==='1')?'答對了！加 5 分':'答對了！加 10 分';const h=$('.hint',el);if(h)h.hidden=true;return}
   if(all){const got=win(el,gen?null:spec.id,blk);fb.className='fb ok';fb.textContent=got?'答對了！加 10 分':'答對了！（這題之前加過分了）';const h=$('.hint',el);if(h)h.hidden=true;return}
   el.classList.remove('right');ding(false);fb.className='fb no';
   if(slash)fb.textContent='答案要用小數表示喔！';else if(empty)fb.textContent='還有空格沒有填喔！';else{wrong++;fb.textContent='再想想看！';if(wrong>=2){const h=$('.hint',el);if(h)h.hidden=false}}};
@@ -2031,6 +2080,67 @@ function gameBox(b){const box=document.createElement('div');box.className='game'
  const finish=()=>{round++;const rd=store.get('d01rounds',{});rd[b]=round;store.set('d01rounds',rd);updProg();const st=res.filter(x=>x).length;
   box.innerHTML=`<div class="gend"><h3>過關了！</h3><div class="gstars" aria-label="一次就答對 ${st} 題">${'★'.repeat(st)}<span style="color:var(--line)">${'★'.repeat(10-st)}</span></div><p>${st===10?'10 題都是一次就答對，太厲害了！':`有 ${st} 題一次就答對，其他題想一想也答對了，很棒！`}</p><button class="btn warm gbig" type="button">再挑戰 10 題（第 ${round+1} 關）</button></div>`;$('.gbig',box).onclick=start;ding(true)};
  intro();return box}
+/* ---------- 題號選題型練習（第五單元新版；不計分）---------- */
+const QPOOL={};window.__QPOOL=QPOOL;
+{const G4=GAME[4],LG=window.__lenGen||[];
+ const q4a=()=>{const n=R(1,9);return{fig:rulerFig,q:`${n}公分 ＝ {0} 公尺`,f:[{t:'num',a:n/100}],hint:'1公分平分成100小格，1小格是 0.01 公尺。'}};
+ const q4b=()=>{const n=nz(R(11,99));return{q:`${n}公分 ＝ {0} 公尺`,f:[{t:'num',a:n/100}],hint:`${n}公分是${n}個 0.01 公尺。`}};
+ QPOOL[4]=[[G4[0]],[G4[1],G4[4]],[G4[2],G4[3]],[q4a],[q4b],[G4[6],G4[10]],[G4[7],G4[8],G4[9],G4[11],G4[12]],null,...LG.map(g=>[g]),null]}
+const qbNum=a=>String(+(+a).toFixed(6));
+function qBox(b){
+ const pool=QPOOL[b],N=pool.length,box=document.createElement('div');box.className='game qmode';
+ let cur=-1,card=null,sp=null,solved=false,lastKey='';
+ const titleOf=i=>(SEGS[b]&&SEGS[b][i]&&SEGS[b][i].t)||'';
+ box.innerHTML=`<div class="ghead" data-q="1"><b class="gtt">練習題號</b><label class="gauto"><input type="checkbox" class="gar"${autoRead?' checked':''}>自動唸題目</label><div class="gdots"></div><span class="gsc"></span><button class="btn ghost spk" type="button">${SPK}唸題目</button></div><div class="gq"></div>`;
+ const dots=$('.gdots',box),gq=$('.gq',box);
+ const drawDots=()=>{dots.innerHTML=range(N).map(i=>`<span class="gd${pool[i]?'':' off'}${i===cur?' cur':''}" data-n="${i+1}" data-t="${titleOf(i)}">${i+1}</span>`).join('')};
+ const isLen=()=>!!(sp&&sp.custom==='len');
+ const readQ=()=>{if(card)say(toSay(isLen()?card.querySelector('.qt').textContent:qText(sp)))};
+ $('.gar',box).onchange=e=>{autoRead=e.target.checked;store.set('d01autoread',autoRead)};
+ $('.spk',box).onclick=readQ;
+ const empty=()=>{gq.innerHTML='<div class="qempty">請按左邊的 🎯，選一個題號。<br>題號和影片的段落一樣：第 3 段就按 3。</div>'};
+ const ask=i=>{if(!pool[i])return;cur=i;solved=false;stopSpeech();drawDots();
+  const gens=pool[i];let s0,key,tr=0;do{s0=gens[(Math.random()*gens.length)|0]();key=(s0.q||'')+JSON.stringify(s0.f||s0.cells||'')}while(key===lastKey&&++tr<8);lastKey=key;sp=s0;
+  const opt={game:true,qmode:true,onWin:()=>{solved=true}};
+  card=isLen()?lenCard(sp,opt):qCard(sp,b,null,opt);card.classList.add('wide');
+  gq.innerHTML='';gq.appendChild(card);
+  const hd=card.querySelector('.hint');if(hd&&hd.textContent.trim()){const hb=document.createElement('button');hb.className='btn ghost hintb';hb.type='button';hb.textContent='提示';hb.onclick=()=>{hd.hidden=false;card.dataset.hinted='1';say(toSay(spoken(hd.innerHTML)))};const qa=card.querySelector('.qact');qa.insertBefore(hb,qa.querySelector('.fb'))}
+  if(isLen())card.classList.add('boff');
+  else if(!card.querySelector('.pv')){const sc=document.createElement('div');sc.className='scratch';sc.innerHTML=`<div class="sct">定位板：可以先把數字寫在這裡想一想</div><div style="overflow-x:auto"><table class="pv"><tr><th class="pt">個位<small>(1)</small></th><th>十分位<small>(0.1)</small></th><th>百分位<small>(0.01)</small></th></tr>${range(sp.rows||1).map(()=>`<tr>${['個位','十分位','百分位'].map(n=>`<td><input class="sci" maxlength="3" inputmode="numeric" autocomplete="off" aria-label="草稿${n}"></td>`).join('')}</tr>`).join('')}</table></div><button class="btn ghost scclr" type="button">清除</button>`;sc.querySelector('.scclr').onclick=()=>sc.querySelectorAll('.sci').forEach(x=>x.value='');const left=document.createElement('div');left.className='qleft';left.hidden=true;left.appendChild(sc);card.prepend(left)}
+  if(card.querySelector('.qfig'))card.classList.add('figoff');
+  {const f=card.querySelector('.qt input,.qt select,.qt .ch');if(f&&!isLen())setTimeout(()=>f.focus({preventScroll:true}),60)}
+  if(autoRead)setTimeout(readQ,350)};
+ box._pick=i=>ask(i);
+ box._new=()=>{if(cur>=0)ask(cur)};
+ box._board=()=>{if(!card||solved)return;if(isLen())card.classList.toggle('boff');else{const l=card.querySelector('.qleft');if(l){l.hidden=!l.hidden;card.classList.toggle('hasleft',!l.hidden)}}};
+ box._fig=()=>{if(card&&card.querySelector('.qfig'))card.classList.toggle('figoff')};
+ box._peek=()=>{if(!card||solved)return;stopSpeech();card.dataset.hinted='1';card.dataset.peek='1';card.classList.remove('figoff');
+  if(isLen()){card.classList.remove('boff');const pw=sp.w==='M'?'m':sp.w,pb=card.querySelector('.lpb[data-w="'+pw+'"]');if(pb&&!pb.disabled)pb.click();card.querySelectorAll('input.lc').forEach((x,k)=>{x.value=sp.cells[k];x.classList.add('good')});card.querySelectorAll('.lpt').forEach(x=>x.classList.toggle('on',sp.pts.includes(+x.dataset.i)))}
+  else sp.f.forEach((f,i)=>{if(f.t==='frac'){const bx=card.querySelector('.fin[data-i="'+i+'"]');if(bx){bx.querySelector('.fd').value=f.d;bx.querySelector('.fn').value=f.n}return}
+   if(f.t==='ch'){card.querySelectorAll('.chs[data-i="'+i+'"] .ch').forEach(x=>x.classList.toggle('on',x.dataset.v===f.a));return}
+   const nd=card.querySelector('input.ans[data-i="'+i+'"],select.ans[data-i="'+i+'"]');if(nd){nd.value=f.t==='sel'?f.a:qbNum(f.a);nd.classList.add('good')}});
+  const fb=card.querySelector('.fb');if(fb){fb.className='fb';fb.textContent='這是答案。按 Enter 再來一題'}const c0=card.querySelector('.chk');if(c0)c0.disabled=true;solved=true};
+ box._enter=()=>{if(!card)return false;if(solved){ask(cur);return true}const c0=card.querySelector('.chk');if(c0&&!c0.disabled){c0.click();return true}return false};
+ box._state=()=>{const fg=card&&card.querySelector('.qfig');return{has:!!card,solved,fig:!!fg,figOn:!!(fg&&!card.classList.contains('figoff')),boardOn:!!card&&(isLen()?!card.classList.contains('boff'):!!card.querySelector('.qleft:not([hidden])'))}};
+ box.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(solved){e.preventDefault();e.stopPropagation();ask(cur);return}
+  if(card&&e.target.matches&&e.target.matches('input.lc')){e.preventDefault();const c0=card.querySelector('.chk');if(c0&&!c0.disabled)c0.click()}},true);
+ drawDots();empty();return box}
+window.__qBox=qBox;
+/* 舞台外右側：📋 定位板／🖼 圖示／🔀 換一題／👁 看答案 */
+{const RL=document.createElement('div');RL.id='qrail';
+ RL.innerHTML='<button type="button" id="qr-board" title="定位板"><b>📋</b><span>定位板</span></button><button type="button" id="qr-fig" title="圖示"><b>🖼</b><span>圖示</span></button><button type="button" id="qr-new" title="換一題（R）"><b>🔀</b><span>換一題</span></button><button type="button" id="qr-ans" title="看答案（老師用）"><b>👁</b><span>看答案</span></button>';
+ document.body.appendChild(RL);
+ const A=()=>{const sl=SL[c];return sl?sl.querySelector('.pract:not([hidden]) .game.qmode'):null},Q=id=>document.getElementById('qr-'+id);
+ const sync=()=>{const bx=A();RL.classList.toggle('on',!!bx);if(!bx)return;
+  RL.style.setProperty('--k',Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920));
+  const s=bx._state();Q('board').disabled=!s.has||s.solved;Q('board').classList.toggle('on',s.boardOn);Q('fig').disabled=!s.fig;Q('fig').classList.toggle('on',s.figOn);Q('new').disabled=!s.has;Q('ans').disabled=!s.has||s.solved;
+  if(!bx._opened&&!s.has){const g=document.getElementById('gfloat'),h=document.getElementById('gfh');if(g&&g.classList.contains('on')){bx._opened=1;if(!g.classList.contains('open'))h.click()}}};
+ RL.addEventListener('mousedown',e=>e.preventDefault());
+ const run=fn=>()=>{const bx=A();if(bx){bx[fn]();sync()}};
+ Q('board').onclick=run('_board');Q('fig').onclick=run('_fig');Q('new').onclick=run('_new');Q('ans').onclick=run('_peek');
+ window.__qEnter=()=>{const bx=A();return !!(bx&&bx._enter())};
+ window.__qNew=()=>{const bx=A();if(bx&&bx._state().has){bx._new();return true}return false};
+ setInterval(sync,300);window.addEventListener('resize',()=>setTimeout(sync,60))}
 makeSheet();
 /* ---------- 接上簡報（原本的分頁改由簡報換頁處理） ---------- */
 const players={};
@@ -2082,13 +2192,47 @@ const fwdStep=()=>nx(),backStep=()=>pv(),replay=()=>go(c);window.fwdStep=fwdStep
 const pageGo=d=>{const j=d>0?nextVis(c):prevVis(c);if(j>=0)go(j);else toast(d>0?'已經是最後一頁':'已經是第一頁')};
 const nextPage=()=>pageGo(1),prevPage=()=>pageGo(-1);
 const pgLabel=(P,i)=>{const e=SL[i],m=/^(示範|練習)\s*(\S+)/.exec(P.t||'');if(e.dataset.anim==='ci'&&m){let J;try{J=JSON.parse(e.dataset.j)}catch(_){J=null}const ex=J?J.L[0].join(' ').replace(/−/g,'－').replace(/\+/g,'＋'):'';const n=+(/\d+/.exec(m[2])||[1])[0],CN='一二三四五六七八九';return (m[1]==='練習'?`<em>練習 ${n}</em>`:`<em>${m[2]}</em>例題${CN[n-1]}`)+`<i class="ex">${ex}</i>`}return P.t};
-function tocHTML(){let h='<div class="tocx"><button class="rbtn" data-act="rules">操作說明</button><h2>目次　<small>小數：認識、比大小、加減與數線</small></h2><div class="sub">點一下頁面名稱，就會跳過去　·　J＝縮圖跳頁　G＝下方工具列</div><div class="grid">';
+/* ===== 目次：每個單元一張卡片，列出每一段，旁邊有 🎯 練習鈕；可調字級、可調順序 ===== */
+const TOCK=KEY+'-toc',TZS=[.85,1,1.2,1.4,1.6],TCOL=[4,4,3,2,2],TCAP=825,TRP=36,THD=96;
+let tocSt={z:3,ord:[]},tocEdit=false;
+try{const _t=JSON.parse(localStorage.getItem(TOCK)||'{}')||{};if(Number.isInteger(_t.z)&&_t.z>=0&&_t.z<TZS.length)tocSt.z=_t.z;if(Array.isArray(_t.ord))tocSt.ord=_t.ord.filter(x=>typeof x==='string')}catch(e){}
+const tocSave=()=>{try{localStorage.setItem(TOCK,JSON.stringify(tocSt))}catch(e){}};
+setTimeout(()=>{try{if(!CFGK.includes(TOCK))CFGK.push(TOCK)}catch(e){}},0);
+const tocSegs=P=>{const e=SL[PAGES.indexOf(P)],v=e&&e.querySelector('.vid[data-b]');return v?{b:v.dataset.b,s:(window.__dp.SEGS[v.dataset.b]||[])}:{b:null,s:[]}};
+const tocUnits=()=>{const ps=PAGES.filter(P=>P.oid!==TOCO),by={},out=[];ps.forEach(P=>by[P.id]=P);tocSt.ord.forEach(id=>{if(by[id]){out.push(by[id]);delete by[id]}});ps.forEach(P=>{if(by[P.id])out.push(P)});return out};
+const tocCard=(P,th,kk)=>{const {b,s}=tocSegs(P),pool=(window.__QPOOL||{})[b]||null,off=HID.has(P.id)?' off':'';
+ let h=`<div class="tcard${off}"><h3>`+(th?`<span>${P.t}</span>`:`<button type="button" class="tt" data-act="tocgo" data-i="${P.oid}">${P.t}</button>`);
+ if(tocEdit&&!th)h+=`<span class="tmv"><button type="button" data-tc="top" data-id="${P.id}" title="移到最前面">⤒</button><button type="button" data-tc="back" data-id="${P.id}" title="往前移一個">◀</button><button type="button" data-tc="fwd" data-id="${P.id}" title="往後移一個">▶</button></span>`;
+ h+='</h3>';
+ if(!s.length&&CHN[P.ch])h+=`<div class="tsub">${CHN[P.ch]}</div>`;
+ kk=kk||1;if(s.length)h+=`<div class="trows" style="--k:${kk};--r:${Math.ceil(s.length/kk)}">`;
+ s.forEach((g,k)=>{const ok=!!(pool&&pool[k]),why=ok?'做這一段的練習':(pool?'這一段是教學頁，沒有練習題':'這個單元的練習還沒改版');
+  h+=th?`<div class="trow"><b class="tn">${k+1}</b><span class="tseg">${g.t}</span><span class="tpr"${ok?'':' style="opacity:.3"'}>🎯</span></div>`
+   :`<div class="trow"><b class="tn">${k+1}</b><button type="button" class="tseg" data-tc="seg" data-o="${P.oid}" data-i="${k}" title="看這一段的影片">${g.t}</button><button type="button" class="tpr" data-tc="pr" data-o="${P.oid}" data-i="${k}" title="${why}"${ok?'':' disabled'}>🎯</button></div>`});
+if(s.length)h+='</div>';
+ return h+'</div>'};
+function tocHTMLnew(th){const z=tocSt.z,nc=TCOL[z],cols=Array.from({length:nc},()=>({h:0,c:[],w:1})),us=tocUnits();
+ us.forEach((P,ui)=>{const n=Math.max(1,tocSegs(P).s.length),zz=TZS[z];let kk=1;if(ui===0){while(kk<3&&(Math.ceil(n/kk)*TRP+THD)*zz>TCAP)kk++;cols[0].w=kk}
+  const est=(Math.ceil(n/kk)*TRP+THD)*zz;let j=ui===0?0:cols.findIndex(c=>c.h+est<=TCAP);if(j<0){j=0;cols.forEach((c,k)=>{if(c.h<cols[j].h)j=k})}cols[j].c.push(tocCard(P,th,kk));cols[j].h+=est});
+ return `<div class="tocx" style="--tz:${TZS[z]}">`+(th?'':'<button class="rbtn" data-act="rules">操作說明</button>')+`<h2>目次　<small>小數：認識、比大小、加減與數線</small></h2>`
+  +(th?'':`<div class="tbar"><div class="sub">點段落名稱＝看影片　🎯＝做那一段的練習　J＝縮圖跳頁　G＝下方工具列</div><div class="tctl"><span>字</span><button type="button" data-tc="zm"${z===0?' disabled':''}>A－</button><button type="button" data-tc="zp"${z===TZS.length-1?' disabled':''}>A＋</button><button type="button" data-tc="edit" class="${tocEdit?'on':''}">${tocEdit?'✔ 完成':'✎ 調整順序'}</button>${tocEdit?'<button type="button" data-tc="rst">↺ 還原順序</button>':''}</div></div>`)
+  +`<div class="tcg pscroll">${cols.map(c=>`<div class="tcc" style="flex:${c.w} 1 0">${c.c.join('')}</div>`).join('')}</div></div>`}
+function tocOpen(oid,si,mode){const i=idxOf(oid);if(i<0)return;go(i);
+ const run=n=>{const r=SL[i].querySelector('.vid[data-b]'),P=r&&window.__dp.players[r.dataset.b];if(!P){if(n<6)setTimeout(()=>run(n+1),120);return}
+  if(mode==='seg')P.go(si,0,true);else{P.practice();const bx=r.querySelector('.game.qmode');if(bx&&bx._pick)bx._pick(si)}};run(0)}
+function tocAct(q){const a=q.dataset.tc;if(a==='seg'||a==='pr'){tocOpen(+q.dataset.o,+q.dataset.i,a);return}
+ if(a==='zp'){if(tocSt.z<TZS.length-1)tocSt.z++}else if(a==='zm'){if(tocSt.z>0)tocSt.z--}
+ else if(a==='edit')tocEdit=!tocEdit;
+ else if(a==='rst')tocSt.ord=[];
+ else if(a==='top'||a==='back'||a==='fwd'){const ids=tocUnits().map(P=>P.id),k=ids.indexOf(q.dataset.id);if(k>=0){ids.splice(k,1);ids.splice(a==='top'?0:a==='back'?Math.max(0,k-1):Math.min(ids.length,k+1),0,q.dataset.id);tocSt.ord=ids}}
+ tocSave();buildToc()}
+function tocHTML(th){if(typeof tocHTMLnew==='function')return tocHTMLnew(th);let h='<div class="tocx"><button class="rbtn" data-act="rules">操作說明</button><h2>目次　<small>小數：認識、比大小、加減與數線</small></h2><div class="sub">點一下頁面名稱，就會跳過去　·　J＝縮圖跳頁　G＝下方工具列</div><div class="grid">';
  CH.forEach((c,ci)=>{h+=`<div class="ch"><h3>${c}</h3><div class="cn">${CHN[ci]}</div>`;PAGES.forEach((P,i)=>{if(P.ch===ci&&P.oid!==TOCO)h+=`<button class="${HID.has(P.id)?'off':''}" data-act="tocgo" data-i="${P.oid}"><b>${i+1}</b><span>${pgLabel(P,i)}</span></button>`});h+='</div>'});
  return h+'</div></div>'}
 const buildToc=()=>{const i=idxOf(TOCO);if(i<0)return;const sec=SL[i].querySelector('section');if(sec)sec.innerHTML=tocHTML()};
 FR.addEventListener('click',e=>{if(e.target.closest('#st,button,input,select,#vpanel,#segfloat,#gfloat'))return;e.stopImmediatePropagation();nextPage()},true);
 $('pgtap').addEventListener('click',e=>{e.stopPropagation();nextPage()});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act="tocgo"]');if(t){e.stopPropagation();go(idxOf(+t.dataset.i));return}const r=e.target.closest('[data-act="rules"]');if(r){e.stopPropagation();showRules()}},true);
+document.addEventListener('click',e=>{const q0=e.target.closest('[data-tc]');if(q0&&typeof tocAct==='function'){e.stopPropagation();tocAct(q0);return}const t=e.target.closest('[data-act="tocgo"]');if(t){e.stopPropagation();go(idxOf(+t.dataset.i));return}const r=e.target.closest('[data-act="rules"]');if(r){e.stopPropagation();showRules()}},true);
 const rad=a=>a*Math.PI/180,pt=(cx,cy,r,a)=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];
 const nm=a=>((a%360)+540)%360-180,m360=a=>((a%360)+360)%360;
 const IN='#D81B60',OUT='#37474F',BR='#8B5E3C',C=[960,650],R=540;
@@ -2096,7 +2240,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.className='';void e.offse
 window.xToast=toast;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 /* ---- 說明（原文）---- */
-function showRules(){$('rules').innerHTML='<div class="card"><h2>🖱 滑鼠與鍵盤怎麼用</h2><table><tr><td>下一步</td><td>滑鼠<b>左鍵</b>（點空白處）／ 鍵盤 → 、空白鍵、Enter<br><small>影片頁：下一步＝下一句，最後一句再按會進「動手練習」。最後一步再按一次會進下一頁；練習題的頁面不會自己換頁，要換頁請按 PageDown</small></td></tr><tr><td>上一步</td><td>滑鼠<b>右鍵</b> ／ 鍵盤 ← 、Backspace</td></tr><tr><td>換頁</td><td>PageDown（N）＝下一頁 ／ PageUp（P）＝上一頁</td></tr><tr><td>點擊</td><td>舞台<b>內</b>點一下＝下一步；舞台<b>外</b>（畫面空白處）點一下＝下一頁。黑屏、白屏時不翻頁</td></tr><tr><td>右下角按鈕</td><td><b>寶箱</b>＝打開／收起畫筆工具箱（和按 <b>T</b> 一樣）<br><b>小房子</b>＝回到目次頁（和按 <b>M</b>、<b>Home</b> 一樣）<br><small>小房子在目次頁和黑屏、白屏的時候不會顯示；寶箱一直都在</small></td></tr><tr><td>直尺</td><td>拖曳尺身移動；拖右端的 ↻ 轉方向</td></tr><tr><td>量角器</td><td>拖中間移動；拖邊緣旋轉；滾輪或下方滑桿放大縮小</td></tr><tr><td>三角板</td><td>拖曳移動；拖中間的 ↻ 旋轉</td></tr><tr><td>選擇題</td><td>鍵盤按 A、B、C 作答</td></tr><tr><td>其他</td><td>M 或 Home＝回目次 ／ J＝縮圖跳頁 ／ G 或 Esc＝下方工具列 ／ H 或 ?＝這份說明</td></tr><tr><td>教學工具</td><td>T 開關工具列　D 畫筆　E 橡皮擦　V 選取（框選後拖曳，Delete 刪除）<br>L 聚光燈　Z 放大鏡（滾輪調大小）　. 黑屏　, 白屏　Esc 結束工具<br><small>畫筆模式下右鍵＝復原上一筆；Ctrl+Z 也可復原</small></td></tr><tr><td>畫筆工具箱</td><td>工具列最上面的 <b>？</b>，或按 <b>K</b>，有專門一頁詳細說明<button class="rl" onclick="event.stopPropagation();showToolRules()">🖍 看畫筆工具箱說明</button></td></tr><tr><td>設定</td><td>下方工具列「匯入設定」旁邊的 <b>？</b>，有專門一頁說明<button class="rl" onclick="event.stopPropagation();showSetRules()">⚙ 看設定說明</button></td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
+function showRules(){$('rules').innerHTML='<div class="card"><h2>🖱 滑鼠與鍵盤怎麼用</h2><table><tr><td>下一步</td><td>滑鼠<b>左鍵</b>（點空白處）／ 鍵盤 → 、空白鍵、Enter<br><small>影片頁：下一步＝下一句，最後一句再按會進「動手練習」。最後一步再按一次會進下一頁；練習題的頁面不會自己換頁，要換頁請按 N</small></td></tr><tr><td>上一步</td><td>滑鼠<b>右鍵</b> ／ 鍵盤 ← 、Backspace</td></tr><tr><td>換頁</td><td><b>N</b>＝下一頁 ／ <b>P</b>＝上一頁<br><small>（Chromebook 沒有 PageDown、PageUp 鍵，按 N、P 就好）</small></td></tr><tr><td>點擊</td><td>舞台<b>內</b>點一下＝下一步；舞台<b>外</b>（畫面空白處）點一下＝下一頁。黑屏、白屏時不翻頁</td></tr><tr><td>右下角按鈕</td><td><b>寶箱</b>＝打開／收起畫筆工具箱（和按 <b>T</b> 一樣）<br><b>小房子</b>＝回到目次頁（和按 <b>M</b> 一樣）<br><small>小房子在目次頁和黑屏、白屏的時候不會顯示；寶箱一直都在</small></td></tr><tr><td>直尺</td><td>拖曳尺身移動；拖右端的 ↻ 轉方向</td></tr><tr><td>量角器</td><td>拖中間移動；拖邊緣旋轉；滾輪或下方滑桿放大縮小</td></tr><tr><td>三角板</td><td>拖曳移動；拖中間的 ↻ 旋轉</td></tr><tr><td>選擇題</td><td>鍵盤按 A、B、C 作答</td></tr><tr><td>動手練習</td><td><b>Enter</b>＝檢查答案；答對後再按 Enter＝再來一題 ／ <b>R</b>＝換一題<br>左邊 🎯＝選題號；右邊 📋 定位板、🖼 圖示、🔀 換一題、👁 看答案<br><small>目前先用在第五單元，其他單元還是舊的闖關練習</small></td></tr><tr><td>目次</td><td>點段落名稱＝看那一段的影片 ／ 點 🎯＝做那一段的練習（先開放第五單元）<br>右上 <b>A－ A＋</b>＝調字的大小 ／ <b>✎ 調整順序</b>＝把正在教的單元移到最前面</td></tr><tr><td>其他</td><td>M＝回目次 ／ J＝縮圖跳頁 ／ G 或 Esc＝下方工具列 ／ H 或 ?＝這份說明</td></tr><tr><td>教學工具</td><td>T 開關工具列　D 畫筆　E 橡皮擦　V 選取（框選後拖曳，Delete 刪除）<br>L 聚光燈　Z 放大鏡（滾輪調大小）　. 黑屏　, 白屏　Esc 結束工具<br><small>畫筆模式下右鍵＝復原上一筆；Ctrl+Z 也可復原</small></td></tr><tr><td>畫筆工具箱</td><td>工具列最上面的 <b>？</b>，或按 <b>K</b>，有專門一頁詳細說明<button class="rl" onclick="event.stopPropagation();showToolRules()">🖍 看畫筆工具箱說明</button></td></tr><tr><td>設定</td><td>下方工具列「匯入設定」旁邊的 <b>？</b>，有專門一頁說明<button class="rl" onclick="event.stopPropagation();showSetRules()">⚙ 看設定說明</button></td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function showToolRules(){$('rules').innerHTML='<div class="card tb"><h2>🖍 畫筆工具箱怎麼用</h2><table class="tb"><tr><td>工具列</td><td>按 <b>T</b>，或點右下角的<b>寶箱</b>，開關工具列。最上面的 ⠿ 按住拖曳，可以移到畫面任何位置（會記住位置）。旁邊的 <b>？</b> 可以再看這一頁。</td></tr><tr><td>✏️ 畫筆</td><td>按 <b>D</b>，直接在畫面上寫字、畫線。右鍵或 <b>Ctrl+Z</b>＝復原上一筆。</td></tr><tr><td>顏色</td><td>點顏色，或按數字鍵 <b>1～7</b>。同一個位置＝同一個用途（黑屏和白屏的顏色不同，但位置相同）：<br>1 一般書寫（黑屏白／白屏黑）　2 重點標示（黃）　3 補充說明（天藍／深藍）　4 分類區隔（桃紅／深橘）<br>5 解題・正確（綠）　6 訂正・錯誤（紅）　7 特殊標記（紫）</td></tr><tr><td>開關</td><td>🖍 螢光筆（又寬又透明）　◼ 實心（方框、橢圓、三角形填半透明色）　┅ 虛線<br><small>按一下開、再按一下關；開著的時候，畫出來的線和圖形都會套用。</small></td></tr><tr><td>粗細</td><td>按 ＋／－ 或轉滾輪，共 12 級，預設第 5 級。橡皮擦的大小、文字的大小也跟著變。</td></tr><tr><td>線條</td><td><b>直線</b>、<b>箭頭</b>、<b>雙箭頭</b>（量長度）：按住拖到終點再放開。按住 <b>Shift</b>＝每 45° 一格。</td></tr><tr><td>彎曲箭頭</td><td>拖曳時，手往想彎的那一邊帶一點弧度，就會往那邊彎。<br>畫完後中間有一個白點，拖它可以再調彎的方向和大小。按住 <b>Shift</b>＝反向。</td></tr><tr><td>形狀</td><td><b>方框</b>、<b>橢圓</b>、<b>三角形</b>、<b>直角三角形</b>、<b>座標軸</b>、<b>方格</b>：按住拖出範圍。座標軸、方格會自動畫刻度、格線。<br><b>Shift</b>＝正方形／正圓／正三角形。三角形往上拖就倒過來；直角三角形換拖曳方向，直角就換邊。</td></tr><tr><td>A 文字</td><td>點一下想放字的位置，打字，<b>Enter</b> 完成，<b>Esc</b> 取消。字的大小用 ＋／－ 調。<br>想改字：用 ⬚ 選取工具，在文字上連點兩下（觸控筆連點兩次），或點選文字後按左上角的 ✎。</td></tr><tr><td>✓ ✗ ★</td><td>點一下就蓋章，拖曳可以調大小。預設顏色：勾＝綠、叉＝紅、星＝黃。<br>想換顏色：先點蓋章工具，再點顏色，然後蓋。</td></tr><tr><td>🧽 橡皮擦</td><td>按 <b>E</b>。預設：碰到就整個圖形擦掉。<br>開啟 ✂️ 局部：只擦碰到的那一段（文字、蓋章、實心圖形也可以）。</td></tr><tr><td>⬚ 選取</td><td>按 <b>V</b>，點一下或框選圖形：拖曳＝移動；右下角方塊＝縮放；上方圓點＝旋轉（Shift＝每 15° 一格）。<br>選取後點顏色＝換色；按 <b>Delete</b>＝刪除。</td></tr><tr><td>📏 📐 ◠ 教具</td><td>工具列的直尺、三角板、量角器，可以拖到舞台外面。拖曳＝移動；↻＝轉方向；⤢（藍框圈）＝拖曳放大縮小，滑鼠滾輪放在教具上也能放大縮小；再按一次按鈕＝收起。<br><small>畫筆開著時，要拖曳教具請先關掉畫筆（用 ↻、⤢ 不用關）；這樣才能沿著尺邊畫線。</small></td></tr><tr><td>其他按鈕</td><td>🔦 聚光燈 <b>L</b>　🔍 放大鏡 <b>Z</b>（拖曳框出一塊，整塊放大；放大時點一下＝下一步、右鍵＝上一步；按「還原」或 Esc 回原樣）　⬛ 黑屏 <b>.</b>　⬜ 白屏 <b>,</b>　↶ 復原　🗑 清除此頁筆跡　✖ 收起工具　<b>Esc</b> 結束工具</td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function showSetRules(){$('rules').innerHTML='<div class="card tb"><h2>⚙ 設定（匯出／匯入）怎麼用</h2><table class="tb"><tr><td>這是做什麼的</td><td>老師調好的設定，存在<b>這台電腦的瀏覽器</b>裡。換電腦、換瀏覽器、或清除瀏覽器資料之後，設定就不見了。<br>先「匯出」存成一個檔案，之後「匯入」就能全部還原。</td></tr><tr><td>會存哪些</td><td>頁面順序（「頁面管理」排好的順序）／隱藏的頁面（「隱藏此頁」）／畫筆寫在各頁上的筆跡（含黑屏、白屏）／教學工具列放的位置。<br><small>教材本身不在裡面：教材就是這個網頁檔案，要一起帶走。</small></td></tr><tr><td>算式：一點一個數字／一點一條</td><td>課堂裡有算式時，預設<b>點一下只出現一個數字或符號</b>，讓孩子一步一步看。<br>按這顆鈕切換成「<b>一點一條</b>」，點一下就出現整條算式。設定會記住，也會一起匯出。</td></tr><tr><td>⬇ 匯出設定</td><td>按一下，瀏覽器會下載一個 <b>lesson_settings.json</b>（通常在「下載」資料夾）。<br><small>每次匯出的檔名都一樣；重複下載時，瀏覽器可能會把檔名加上 (1)、(2)，請留最新的那一個。</small></td></tr><tr><td>⬆ 匯入設定</td><td>按一下，選剛剛那個 <b>lesson_settings.json</b>，畫面會自動重新載入，設定就回來了。</td></tr><tr><td>換電腦的步驟</td><td>① 舊電腦：按 ⬇ 匯出設定<br>② 把 lesson_settings.json 和這個網頁檔案一起帶到新電腦（隨身碟、雲端都可以）<br>③ 新電腦：打開網頁，按 ⬆ 匯入設定，選那個 json 檔</td></tr><tr><td>要注意</td><td>匯入會<b>蓋掉</b>這台電腦目前的順序、隱藏頁面和筆跡。這台有想留的筆跡，請先匯出一份備份。<br>選到不對的檔案，會出現「檔案格式不對」，不會改動任何設定。</td></tr><tr><td>建議</td><td>排好順序、上完課之後，匯出一份存起來當備份；換電腦或清除瀏覽器資料之前，再匯出一次。</td></tr><tr><td>相關按鈕</td><td><b>頁面管理</b>＝調整頁面順序、挑要上的頁（設定裡存的就是這些）。<b>隱藏此頁</b>＝這頁先不上；<b>全部顯示</b>＝恢復。</td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function hideRules(){$('rules').classList.remove('show')}
@@ -2112,7 +2256,7 @@ function resetOrder(){const cur=SL[c].dataset.oid;applyOrderSL(SL.map((e,i)=>i).
 let PS=null;const thumbs={};
 const ciThumb=n=>{if(!n.dataset.j)return;let J;try{J=JSON.parse(n.dataset.j)}catch(_){return}
  if(n.dataset.anim==='ci'){const q=n.querySelector('.cq'),ci=n.querySelector('.ci');if(q)q.textContent=J.q;if(ci)ci.innerHTML=ciStatic(J)}};
-const thumb=o=>{if(thumbs[o])return thumbs[o];if(!PS)PS=[...new DOMParser().parseFromString(SRC0,'text/html').querySelectorAll('.slide')];const w=document.createElement('div');w.className='thi';const n=document.importNode(PS[o],true);n.classList.add('on');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));n.removeAttribute('id');ciThumb(n);if(o===TOCO){const sc=n.querySelector('section');if(sc)sc.innerHTML=tocHTML()}w.appendChild(n);return thumbs[o]=w};
+const thumb=o=>{if(thumbs[o])return thumbs[o];if(!PS)PS=[...new DOMParser().parseFromString(SRC0,'text/html').querySelectorAll('.slide')];const w=document.createElement('div');w.className='thi';const n=document.importNode(PS[o],true);n.classList.add('on');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));n.removeAttribute('id');ciThumb(n);if(o===TOCO){const sc=n.querySelector('section');if(sc)sc.innerHTML=tocHTML(true)}w.appendChild(n);return thumbs[o]=w};
 const cardH=P=>`<div class="cd" data-id="${P.id}"><div class="th" data-o="${P.oid}"></div><div class="tl"><b>${PAGES.indexOf(P)+1}</b> ${P.t}</div><div class="eye">👁</div></div>`;
 function fillThumbs(){const jl=$('jl');jl.querySelectorAll('.th[data-o]').forEach(t=>t.appendChild(thumb(+t.dataset.o)));const w=jl.querySelector('.th');if(w&&w.clientWidth)jl.style.setProperty('--k',w.clientWidth/1920)}
 /* ---- 縮圖跳頁／頁面管理（原文）---- */
@@ -2475,7 +2619,7 @@ addEventListener('keydown',e=>{if($('rules').classList.contains('show')){hideRul
  if(K=='h'||k=='?'||k=='？'){showRules();return}
  if(K=='k'){showToolRules();return}
  if(/^[abc]$/.test(K)){const bt=document.querySelectorAll('.slide.on .choice .pbtn')['abc'.indexOf(K)];if(bt){e.preventDefault();bt.click()}return}
- if(k=='ArrowRight'||k==' '||k=='Enter'){e.preventDefault();fwdStep()}
+ if(k=='Enter'&&window.__qEnter&&__qEnter(e)){e.preventDefault();return}if(K=='r'&&window.__qNew&&__qNew()){e.preventDefault();return}if(k=='ArrowRight'||k==' '||k=='Enter'){e.preventDefault();fwdStep()}
  else if(k=='ArrowLeft'||k=='Backspace'){e.preventDefault();backStep()}else if(k=='PageDown'||K=='n'){e.preventDefault();nextPage()}else if(k=='PageUp'||K=='p'){e.preventDefault();prevPage()}});
 stage.addEventListener('contextmenu',e=>{if($('blank').className){e.preventDefault();return}e.preventDefault();backStep()});
 let wheelT=0;FR.addEventListener('wheel',e=>{if($('blank').className||e.target.closest('input,select,#jp,#gbar,.pscroll,.pract,#vpanel'))return;e.preventDefault();
@@ -2612,11 +2756,11 @@ const G=document.createElement('div');G.id='gfloat';G.innerHTML='<button id="gfh
 const H=document.getElementById('gfh'),L=document.getElementById('gfl');
 const cur=()=>{const sl=SL[c];if(!sl)return null;const pr=sl.querySelector('.pract:not([hidden])');return pr?pr.querySelector('.ghead'):null};
 const sig=gh=>gh?gh.querySelector('.gtt').textContent+'|'+gh.querySelector('.gdots').innerHTML+'|'+gh.querySelector('.gsc').textContent:'';
-function build(){const gh=cur();L.innerHTML='';G._sig=sig(gh);if(!gh)return;
+function build(){const gh=cur();L.innerHTML='';G._sig=sig(gh);G.classList.toggle('qm',!!(gh&&gh.dataset.q));if(!gh)return;
  const top=document.createElement('div');top.className='gft';top.innerHTML='<b>'+gh.querySelector('.gtt').textContent+'</b><span>'+gh.querySelector('.gsc').textContent+'</span>';L.appendChild(top);
- const dots=document.createElement('div');dots.className='gfd';gh.querySelectorAll('.gd').forEach(d=>{const n=document.createElement('span');n.className=d.className;n.textContent=d.textContent;dots.appendChild(n)});L.appendChild(dots);
+ const dots=document.createElement('div');dots.className='gfd';if(gh.dataset.q){dots.className='gfd gfq';const ds=[...gh.querySelectorAll('.gd')];dots.style.setProperty('--r',ds.length>12?Math.ceil(ds.length/2):ds.length);ds.forEach(d=>{const n=document.createElement('button');n.type='button';n.className='gq1'+(d.classList.contains('cur')?' cur':'');n.disabled=d.classList.contains('off');n.innerHTML='<i>'+d.textContent+'</i><span>'+(d.dataset.t||'')+'</span>';n.addEventListener('click',()=>{const bx=gh.closest('.game');if(bx&&bx._pick)bx._pick(+d.dataset.n-1);G.classList.remove('open')});dots.appendChild(n)})}else gh.querySelectorAll('.gd').forEach(d=>{const n=document.createElement('span');n.className=d.className;n.textContent=d.textContent;dots.appendChild(n)});L.appendChild(dots);
  const lab=document.createElement('label');lab.className='gfa';const cb=document.createElement('input');cb.type='checkbox';cb.checked=gh.querySelector('.gar').checked;cb.addEventListener('change',()=>{const o=gh.querySelector('.gar');o.checked=cb.checked;o.dispatchEvent(new Event('change',{bubbles:true}))});lab.appendChild(cb);lab.append('自動唸題目');L.appendChild(lab);
- [['🔊 唸題目','.spk'],['🔀 換一題','.gskip']].forEach(([t,sel])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{const o=gh.querySelector(sel);if(o)o.click();G.classList.remove('open')});L.appendChild(b)})}
+ (gh.dataset.q?[['🔊 唸題目','.spk']]:[['🔊 唸題目','.spk'],['🔀 換一題','.gskip']]).forEach(([t,sel])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{const o=gh.querySelector(sel);if(o)o.click();G.classList.remove('open')});L.appendChild(b)})}
 window.__gfSync=()=>{const gh=cur(),on=!!gh;G.classList.toggle('on',on);if(!on)G.classList.remove('open');G.style.setProperty('--k',Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920));if(on&&G.classList.contains('open')&&G._sig!==sig(gh))build()};
 H.addEventListener('click',()=>{const o=G.classList.toggle('open');if(o)build()});
 document.addEventListener('click',e=>{if(!e.target.closest('#gfloat'))G.classList.remove('open')},true);
