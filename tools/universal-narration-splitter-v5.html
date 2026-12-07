@@ -1,0 +1,3898 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通用旁白長停生稿與秒切打包工坊 v5</title>
+  <style>
+    /* =========================================================================
+       馬卡龍粉彩黏土風 (Macaron Pastel Claymorphism) 設計系統 v5
+       100% 離線零外部依賴，支援深色外框模式 (卡片維持高對比亮粉彩)
+       ========================================================================= */
+    :root {
+      --font-scale: 1;
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-row-alt: #F7F9FF;
+      --bg-row-hover: #EDF3FF;
+      --text-main: #3D3A38;
+      --text-muted: #66615D;
+      --text-soft: #8A847F;
+
+      --macaron-pink: #FFE6E2;
+      --macaron-pink-deep: #FFB7B2;
+      --macaron-cream: #FFF2D4;
+      --macaron-cream-deep: #FFE5B4;
+      --macaron-mint: #E1F7EE;
+      --macaron-mint-deep: #B5EAD7;
+      --macaron-lavender: #E5E9FB;
+      --macaron-lavender-deep: #C7CEEA;
+      --macaron-sky: #D9EEFF;
+      --macaron-sky-deep: #BDE0FE;
+
+      --clay-radius-lg: 22px;
+      --clay-radius-md: 18px;
+      --clay-radius-sm: 14px;
+      --clay-shadow: 0 10px 24px rgba(145, 130, 120, 0.13),
+                     inset 0 2px 5px rgba(255, 255, 255, 0.94),
+                     inset 0 -3px 6px rgba(61, 58, 56, 0.05);
+      --clay-card-shadow: 0 8px 20px rgba(145, 130, 120, 0.14),
+                          inset 0 2px 5px rgba(255, 255, 255, 0.96),
+                          inset 0 -2px 5px rgba(61, 58, 56, 0.05);
+      --clay-btn-shadow: 0 4px 10px rgba(120, 110, 100, 0.15),
+                         inset 0 2px 4px rgba(255, 255, 255, 0.92),
+                         inset 0 -2px 4px rgba(61, 58, 56, 0.07);
+      --border-soft: rgba(61, 58, 56, 0.1);
+    }
+
+    /* 深色模式：僅調暗外層頁面背景 (#1E1E2E)，所有粉彩卡片維持高對比柔和亮彩 */
+    body.dark-mode {
+      --bg-page: #1E1E2E;
+      --clay-shadow: 0 12px 28px rgba(0, 0, 0, 0.36),
+                     inset 0 2px 5px rgba(255, 255, 255, 0.94),
+                     inset 0 -3px 6px rgba(61, 58, 56, 0.06);
+      --clay-card-shadow: 0 10px 22px rgba(0, 0, 0, 0.28),
+                          inset 0 2px 5px rgba(255, 255, 255, 0.96),
+                          inset 0 -2px 5px rgba(61, 58, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: calc(18px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Iansui', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.56;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    .num-font {
+      font-family: 'Fredoka', 'Iansui', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helper-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    /* =========================================================================
+       頂部標題列、小雞耳機剪刀吉祥物與雙分頁導覽列
+       ========================================================================= */
+    .top-bar {
+      max-width: 1260px;
+      margin: 16px auto 14px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, #FFF5DC 0%, #FFE8C2 55%, #FFDAD6 100%);
+      border-radius: var(--clay-radius-lg);
+      box-shadow: var(--clay-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .mascot-box {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--clay-btn-shadow);
+    }
+
+    .top-title-group h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-v5 {
+      font-size: 13.5px;
+      background: #FFFFFF;
+      color: #D97706;
+      padding: 2px 12px;
+      border-radius: 999px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(61, 58, 56, 0.08);
+    }
+
+    .top-title-group p {
+      margin: 4px 0 0;
+      font-size: 15px;
+      color: #59534E;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .font-size-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      box-shadow: inset 0 2px 4px rgba(61, 58, 56, 0.08);
+    }
+
+    .font-size-group button {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .font-size-group button.active {
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.14);
+    }
+
+    /* 頂部雙分頁切換列 */
+    .main-nav-wrapper {
+      max-width: 1260px;
+      margin: 0 auto 18px;
+      padding: 0 14px;
+    }
+
+    .main-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      gap: 8px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .nav-tab-btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab-btn:hover {
+      background: rgba(255, 242, 212, 0.5);
+      color: var(--text-main);
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, #FFDAD5 0%, var(--macaron-pink-deep) 100%);
+      color: var(--text-main);
+      box-shadow: var(--clay-btn-shadow);
+    }
+
+    .nav-tab-btn.active.guide-active {
+      background: linear-gradient(135deg, #D3F8EB 0%, var(--macaron-mint-deep) 100%);
+    }
+
+    .page-view {
+      max-width: 1260px;
+      margin: 0 auto 80px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-view.hidden { display: none; }
+
+    /* 黏土感膠囊按鈕 */
+    .clay-btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F5FA 100%);
+      box-shadow: var(--clay-btn-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .clay-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+    }
+
+    .clay-btn:active:not(:disabled) { transform: translateY(1px); }
+    .clay-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-pink { background: linear-gradient(135deg, #FFD8D4 0%, var(--macaron-pink-deep) 100%); }
+    .btn-cream { background: linear-gradient(135deg, #FFF5DB 0%, var(--macaron-cream-deep) 100%); }
+    .btn-mint { background: linear-gradient(135deg, #CCF5E7 0%, #B0EBD6 100%); }
+    .btn-lavender { background: linear-gradient(135deg, #E2E6FD 0%, var(--macaron-lavender-deep) 100%); }
+    .btn-sky { background: linear-gradient(135deg, #D9EEFF 0%, var(--macaron-sky-deep) 100%); }
+    .btn-sm { padding: 7px 14px; font-size: 14.5px; }
+    .btn-xs { padding: 5px 10px; font-size: 13.5px; }
+
+    /* 小問號白話跳轉膠囊 */
+    .help-q-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #FFF2D4 0%, var(--macaron-cream-deep) 100%);
+      color: #B45309;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(61, 58, 56, 0.16), inset 0 1px 3px rgba(255, 255, 255, 0.9);
+      transition: transform 0.15s ease;
+    }
+
+    .help-q-pill:hover { transform: scale(1.12); }
+
+    /* 四步驟馬卡龍粉彩黏土卡片 */
+    .step-card {
+      border-radius: var(--clay-radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .card-pink { background: linear-gradient(145deg, #FFECE9 0%, var(--macaron-pink) 100%); }
+    .card-cream { background: linear-gradient(145deg, #FFF6DF 0%, var(--macaron-cream) 100%); }
+    .card-mint { background: linear-gradient(145deg, #E9FAF3 0%, var(--macaron-mint) 100%); }
+    .card-lavender { background: linear-gradient(145deg, #EDF0FD 0%, var(--macaron-lavender) 100%); }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(61, 58, 56, 0.07);
+    }
+
+    /* =========================================================================
+       步驟 1：匯入或貼上任何旁白逐字稿
+       ========================================================================= */
+    .script-tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 10px 14px;
+      border-radius: var(--clay-radius-md);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .prefix-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .clay-text-input {
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .clay-text-input:focus {
+      border-color: #2A9D8F;
+      box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+    }
+
+    .script-drop-wrapper {
+      position: relative;
+      border-radius: var(--clay-radius-md);
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px;
+      box-shadow: inset 0 2px 6px rgba(61, 58, 56, 0.08);
+      border: 2.5px dashed transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .script-drop-wrapper.dragover {
+      border-color: #E11D48;
+      background: #FFF1F2;
+    }
+
+    .universal-script-textarea {
+      width: 100%;
+      min-height: 165px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: 'Iansui', 'Noto Sans TC', monospace;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text-main);
+      background: transparent;
+      resize: vertical;
+      outline: none;
+    }
+
+    .id-source-preview-bar {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       步驟 2：3,000～3,300 字自動防當機分段 + V1 精簡白卡設計
+       ========================================================================= */
+    .step2-control-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--clay-radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step2-control-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 999px;
+    }
+
+    .mode-pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .mode-pill-btn.active {
+      background: linear-gradient(135deg, #FFD8D4 0%, var(--macaron-pink-deep) 100%);
+      color: var(--text-main);
+      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.14);
+    }
+
+    .pause-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pause-choice-btn {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.06);
+      transition: all 0.15s ease;
+    }
+
+    .pause-choice-btn.active {
+      border-color: #E09132;
+      background: #FFFBEB;
+      color: #B45309;
+      box-shadow: 0 5px 12px rgba(224, 145, 50, 0.2);
+    }
+
+    .chunk-range-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .chunk-num-input {
+      width: 82px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-family: 'Fredoka', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    .chunk-status-banner {
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* V1 經典潔白圓角黏土卡片網格 */
+    .v1-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 420px) {
+      .v1-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .v1-white-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--clay-card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease;
+      border: 2px solid transparent;
+    }
+
+    .v1-white-card:hover { transform: translateY(-2px); }
+    .v1-white-card.has-audio { border-color: rgba(42, 157, 143, 0.38); }
+
+    .v1-card-title {
+      margin: 0;
+      font-size: 20.5px;
+      font-weight: 700;
+      color: #3D3A38;
+      line-height: 1.38;
+    }
+
+    .v1-card-meta {
+      margin-top: 6px;
+      font-size: 15.5px;
+      color: #66615D;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-tag-copied {
+      font-size: 13px;
+      font-weight: 700;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .status-tag-audio {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F766E;
+      background: #ECFDF5;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .v1-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v1-btn-row-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .v1-btn-copy {
+      flex: 1;
+      height: 45px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #D5F8EC 0%, #B3ECD8 100%);
+      box-shadow: 0 5px 12px rgba(120, 198, 163, 0.28),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.92),
+                  inset 0 -2px 4px rgba(42, 157, 143, 0.12);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #3D3A38;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .v1-btn-copy:hover { transform: translateY(-1px); filter: brightness(1.02); }
+    .v1-btn-copy:active { transform: translateY(1px); }
+
+    .v1-btn-copy.copied-done {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      box-shadow: 0 5px 12px rgba(217, 119, 6, 0.22),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.92);
+    }
+
+    .v1-btn-eye {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F9 100%);
+      box-shadow: 0 5px 12px rgba(130, 140, 160, 0.2),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.96),
+                  inset 0 -2px 4px rgba(61, 58, 56, 0.08);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .v1-btn-eye:hover { transform: scale(1.06); }
+    .v1-btn-eye:active { transform: scale(0.97); }
+
+    .v1-btn-upload {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #DCEFFF 0%, #B8DCFF 100%);
+      box-shadow: 0 5px 12px rgba(130, 180, 235, 0.28),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.92),
+                  inset 0 -2px 4px rgba(59, 130, 246, 0.12);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #3D3A38;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .v1-btn-upload:hover { transform: translateY(-1px); filter: brightness(1.02); }
+    .v1-btn-upload:active { transform: translateY(1px); }
+
+    .v1-btn-upload.uploaded-done {
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+      color: #0369A1;
+    }
+
+    /* =========================================================================
+       步驟 3：上傳音檔、DP 智慧切分與快速 mm:ss.cc 校準
+       ========================================================================= */
+    .batch-upload-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed rgba(42, 157, 143, 0.45);
+      border-radius: var(--clay-radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .batch-upload-bar:hover,
+    .batch-upload-bar.dragover {
+      background: #FFFFFF;
+      border-color: #2A9D8F;
+      transform: translateY(-1px);
+    }
+
+    .uploaded-files-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .uploaded-file-pill {
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.07);
+    }
+
+    .unit-map-select {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      padding: 2px 8px;
+      background: #F8FAFC;
+      color: var(--text-main);
+    }
+
+    .dp-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--clay-radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .waveform-box {
+      background: #FFFFFF;
+      border-radius: var(--clay-radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(61, 58, 56, 0.06);
+    }
+
+    .waveform-canvas-wrap {
+      width: 100%;
+      height: 118px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      overflow: hidden;
+      cursor: crosshair;
+      margin-top: 8px;
+    }
+
+    canvas#mainWaveformCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border-radius: var(--clay-radius-md);
+      box-shadow: 0 6px 16px rgba(61, 58, 56, 0.08);
+      overflow: hidden;
+    }
+
+    .timeline-toolbar {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    table.timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 16px;
+    }
+
+    table.timeline-table thead th {
+      background: linear-gradient(180deg, #EBF2FF 0%, #DCE8FF 100%);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 2px solid #CBD5E1;
+      font-size: 14px;
+    }
+
+    table.timeline-table tbody tr:nth-child(odd) { background-color: #FFFFFF; }
+    table.timeline-table tbody tr:nth-child(even) { background-color: var(--bg-row-alt); }
+    table.timeline-table tbody tr:hover { background-color: var(--bg-row-hover); }
+    table.timeline-table tbody tr.row-playing { background-color: #D1FAE5 !important; }
+    table.timeline-table tbody tr.row-locked { background-color: #FFFBEB; }
+
+    table.timeline-table td {
+      padding: 7px 5px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+      word-break: break-word;
+    }
+
+    .folder-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #E0E7FF;
+      color: #3730A3;
+      white-space: nowrap;
+    }
+
+    .folder-pill.b2 { background: #FCE7F3; color: #9D174D; }
+    .folder-pill.b3 { background: #FEF3C7; color: #92400E; }
+    .folder-pill.b4 { background: #CCFBF1; color: #0F766E; }
+
+    .inline-edit-id {
+      width: 100%;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      background: rgba(199, 206, 234, 0.42);
+      padding: 3px 5px;
+      font-family: 'Fredoka', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .inline-edit-id:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #6366F1;
+    }
+
+    .inline-edit-text {
+      width: 100%;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      padding: 3px 5px;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+
+    .inline-edit-text:hover,
+    .inline-edit-text:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+    }
+
+    .end-time-box {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .end-time-input {
+      width: 98px;
+      border: 2px solid #CBD5E1;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: 'Fredoka', ui-monospace, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      padding: 2px 2px;
+    }
+
+    .end-time-input:focus {
+      outline: none;
+      border-color: #2A9D8F;
+      box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.22);
+    }
+
+    .nudge-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-family: 'Fredoka', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .nudge-btn:hover { background: #E2E8F0; }
+
+    .state-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .state-badge.locked { background: #FDE68A; color: #92400E; }
+    .state-badge.auto { background: #E2E8F0; color: #475569; }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* =========================================================================
+       步驟 4：GitHub 分夾打包下載單一 ZIP
+       ========================================================================= */
+    .github-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .github-settings-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .github-settings-grid { grid-template-columns: 1fr; }
+    }
+
+    .setting-box {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--clay-radius-md);
+      padding: 12px 14px;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(61, 58, 56, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .setting-box label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .folder-preview-banner {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #818CF8;
+      border-radius: var(--clay-radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .github-tip-box {
+      background: #EEF2FF;
+      border-left: 5px solid #6366F1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 15px;
+      color: #312E81;
+      line-height: 1.5;
+    }
+
+    .export-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .zip-progress-track {
+      display: none;
+      width: 100%;
+      height: 13px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      box-shadow: inset 0 2px 4px rgba(61, 58, 56, 0.12);
+    }
+
+    .zip-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2A9D8F, #6366F1);
+      transition: width 0.1s linear;
+    }
+
+    /* =========================================================================
+       👁️ 生稿預覽彈窗（高亮顯示 [long pause] 標籤）
+       ========================================================================= */
+    .clay-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 30, 46, 0.55);
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .clay-modal-backdrop.open { display: flex; }
+
+    .clay-modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FFF7E6 100%);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32),
+                  inset 0 2px 6px rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-highlighted-box {
+      width: 100%;
+      max-height: 340px;
+      overflow-y: auto;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: 'Iansui', monospace;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background: #FFFFFF;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .pause-tag-highlight {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      border-radius: 6px;
+      padding: 0 6px;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       PAGE 2：📖 操作說明與名詞白話書
+       ========================================================================= */
+    .guide-hero {
+      background: linear-gradient(135deg, #D3F8EB 0%, var(--macaron-mint-deep) 55%, #BDE0FE 100%);
+      border-radius: var(--clay-radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--clay-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .guide-4steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .guide-4steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .guide-4steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .guide-step-tile {
+      background: #FFFFFF;
+      border-radius: var(--clay-radius-lg);
+      padding: 18px;
+      box-shadow: var(--clay-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .glossary-grid { grid-template-columns: 1fr; }
+    }
+
+    .glossary-card {
+      background: #FFFFFF;
+      border-radius: var(--clay-radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--clay-shadow);
+      border: 2.5px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glossary-card.highlight-focus {
+      border-color: #F59E0B;
+      background: #FFFDF5;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    .compare-box-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .compare-box-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-sub {
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .compare-sub.has-id { background: #ECFDF5; border: 1.5px solid #6EE7B7; }
+    .compare-sub.no-id { background: #FFFBEB; border: 1.5px solid #FCD34D; }
+
+    .code-mini-block {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-family: 'Iansui', monospace;
+      font-size: 14px;
+      color: #1E293B;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+
+    .tip-tile {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--clay-radius-md);
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(61, 58, 56, 0.06);
+    }
+
+    @media (max-width: 860px) {
+      table.timeline-table thead { display: none; }
+      table.timeline-table,
+      table.timeline-table tbody,
+      table.timeline-table tr,
+      table.timeline-table td {
+        display: block;
+        width: 100%;
+      }
+      table.timeline-table tr {
+        padding: 10px 12px;
+        border-bottom: 2px solid #E2E8F0;
+      }
+      table.timeline-table td {
+        border: none;
+        padding: 4px 0;
+      }
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 5000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F2FBF7 100%);
+      color: var(--text-main);
+      border-left: 6px solid #2A9D8F;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      max-width: 420px;
+    }
+
+    .toast-card.warn {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 100%);
+      border-left-color: #E09132;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- 👁️ 生稿預覽彈窗（高亮顯示 [long pause] 標籤） -->
+  <div id="scriptPreviewModal" class="clay-modal-backdrop">
+    <div class="clay-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 id="modalPreviewTitle" style="margin:0; font-size:1.12rem;">👁️ 生稿預覽</h3>
+        <button type="button" id="btnCloseModalTop" class="clay-btn btn-xs">✖ 關閉</button>
+      </div>
+      <div id="modalPreviewSubtitle" class="helper-text" style="font-size:14px;">
+        已自動去除 <code>[檔名代號]</code> 並插入長停標籤，可直接複製貼進 ElevenLabs：
+      </div>
+      <div id="modalHighlightedBox" class="modal-highlighted-box"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" id="btnCloseModalBottom" class="clay-btn btn-sm">關閉視窗</button>
+        <button type="button" id="btnCopyFromModal" class="clay-btn btn-mint btn-sm">📋 複製此段生稿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隱藏的檔案選擇器 -->
+  <input type="file" id="scriptFileInput" accept=".txt,.csv,.tsv,text/plain,text/csv" style="display:none;" />
+  <input type="file" id="batchAudioInput" accept="audio/*" multiple style="display:none;" />
+  <input type="file" id="singleCardAudioInput" accept="audio/*" style="display:none;" />
+
+  <!-- =========================================================================
+       頂部標題列、小雞戴薄荷耳機拿金色剪刀吉祥物
+       ========================================================================= -->
+  <header class="top-bar">
+    <div class="brand-left">
+      <div class="mascot-box" title="小雞剪刀切音小幫手">
+        <svg width="56" height="56" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 40C18 25 27 15 40 15C53 15 62 25 62 40" stroke="#78C6A3" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="40" cy="44" r="21" fill="#FFE680"/>
+          <ellipse cx="40" cy="48" rx="15" ry="13" fill="#FFF2B2"/>
+          <path d="M38 23C36 17 41 14 42 20C44 15 48 17 45 23" stroke="#F4A261" stroke-width="3" stroke-linecap="round"/>
+          <rect x="13" y="34" width="8" height="15" rx="4" fill="#95D5B2" stroke="#52B788" stroke-width="2"/>
+          <rect x="59" y="34" width="8" height="15" rx="4" fill="#95D5B2" stroke="#52B788" stroke-width="2"/>
+          <circle cx="33" cy="41" r="2.6" fill="#3D3A38"/>
+          <circle cx="47" cy="41" r="2.6" fill="#3D3A38"/>
+          <circle cx="28" cy="46" r="3.2" fill="#FFB7B2" opacity="0.85"/>
+          <circle cx="52" cy="46" r="3.2" fill="#FFB7B2" opacity="0.85"/>
+          <path d="M37 45L43 45L40 49.5Z" fill="#F4A261"/>
+          <g transform="translate(51, 47) rotate(-20)">
+            <line x1="5" y1="6" x2="18" y2="1" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="5" y1="6" x2="18" y2="11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="2.5" cy="3.2" r="3.1" stroke="#F59E0B" stroke-width="2.2" fill="#FEF3C7"/>
+            <circle cx="2.5" cy="9.2" r="3.1" stroke="#F59E0B" stroke-width="2.2" fill="#FEF3C7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="top-title-group">
+        <h1>
+          通用旁白長停生稿與秒切打包工坊
+          <span class="badge-v5">v5 防當機 3000-3300字分段版</span>
+        </h1>
+        <p>自動將超長逐字稿切成 <strong>3,000～3,300 字</strong> 安全段落（絕不截斷句子），貼進 ElevenLabs 順暢不當機！</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="font-size-group" title="調整介面字體大小">
+        <button type="button" id="btnFontDown">A−</button>
+        <button type="button" id="btnFontReset" class="active">A</button>
+        <button type="button" id="btnFontUp">A+</button>
+      </div>
+      <button type="button" id="btnToggleDark" class="clay-btn btn-lavender btn-xs">🌙 深色背景</button>
+      <button type="button" id="btnResetAll" class="clay-btn btn-pink btn-xs">🗑️ 重設全部</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       雙分頁頂部切換列
+       ========================================================================= -->
+  <nav class="main-nav-wrapper">
+    <div class="main-nav-bar">
+      <button type="button" id="tabBtnWorkspace" class="nav-tab-btn active">
+        ✂️ 切音打包工坊
+      </button>
+      <button type="button" id="tabBtnGuide" class="nav-tab-btn">
+        📖 操作說明與名詞白話書
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       PAGE 1：✂️ 切音打包工坊
+       ========================================================================= -->
+  <main id="pageWorkspace" class="page-view">
+
+    <!-- 步驟 1：匯入或貼上任何旁白逐字稿 -->
+    <section class="step-card card-pink">
+      <div class="step-header">
+        <h2 class="step-title">📝 步驟 1：匯入或貼上任何旁白逐字稿</h2>
+        <div class="summary-badges">
+          <span id="badgeUnitCount" class="summary-pill num-font">📚 0 個單元</span>
+          <span id="badgeSentenceCount" class="summary-pill num-font">💬 共 0 句</span>
+          <span id="badgeCharCount" class="summary-pill num-font">🔤 純字 0 字</span>
+          <span id="badgeFolderCount" class="summary-pill num-font">📁 預計分 0 夾</span>
+        </div>
+      </div>
+
+      <div class="script-tools-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" id="btnImportScript" class="clay-btn btn-mint btn-sm">📂 匯入文字檔 (.txt/.csv)</button>
+          <button type="button" id="btnLoadSample" class="clay-btn btn-cream btn-sm">✨ 載入範例稿</button>
+          <button type="button" id="btnClearScript" class="clay-btn btn-sm">🧹 清空</button>
+        </div>
+        <div class="prefix-input-wrap">
+          <label for="autoPrefixInput">純文字自動編號前綴（無 <code>[代號]</code> 時才用）：</label>
+          <input type="text" id="autoPrefixInput" class="clay-text-input num-font" value="clip_" style="width:105px;" />
+          <button type="button" id="btnExplainPrefix" class="help-q-pill" title="點我看白話說明">?</button>
+        </div>
+      </div>
+
+      <div id="scriptDropWrapper" class="script-drop-wrapper">
+        <textarea id="rawScriptTextarea" class="universal-script-textarea" placeholder="請直接貼上任何旁白文字，或將 .txt / .csv 檔案拖曳至此處！"></textarea>
+      </div>
+
+      <div class="id-source-preview-bar">
+        <span id="idSourceSummaryText" style="font-weight:700; color:var(--text-main);">
+          🏷️ 編號來源偵測：尚未輸入文字
+        </span>
+        <span class="helper-text" style="font-size:14px;">
+          ✨ 一字不改完整保留原文（包含「貳」等國字與標點）
+        </span>
+      </div>
+    </section>
+
+    <!-- 步驟 2：產生 Eleven v4 長停生稿（3,000～3,300 字防當機分段 + V1 白卡） -->
+    <section class="step-card card-cream">
+      <div class="step-header">
+        <h2 class="step-title">✨ 步驟 2：產生 Eleven v4 長停生稿</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnCopyAllScript" class="clay-btn btn-mint btn-sm">📋 複製全部生稿</button>
+          <button type="button" id="btnDownloadScriptTxt" class="clay-btn btn-lavender btn-sm">💾 下載分段生稿 (.txt)</button>
+        </div>
+      </div>
+
+      <div class="step2-control-panel">
+        <!-- 第一列：分段模式切換 + 防當機字數上限設定 -->
+        <div class="step2-control-row">
+          <div class="mode-switch-group" id="splitModeGroup">
+            <button type="button" class="mode-pill-btn active" data-split-mode="chunk">
+              ⚡ 防當機字數分段（3,000～3,300 字，推薦）
+            </button>
+            <button type="button" class="mode-pill-btn" data-split-mode="unit">
+              📚 依原始單元分卡
+            </button>
+          </div>
+
+          <div id="chunkRangeControls" class="chunk-range-box">
+            <span>每段目標字數（含長停標籤）：</span>
+            <input type="number" id="chunkMinInput" class="chunk-num-input" value="3000" min="500" max="9000" step="100" />
+            <span>～</span>
+            <input type="number" id="chunkMaxInput" class="chunk-num-input" value="3300" min="600" max="10000" step="100" />
+            <span>字</span>
+          </div>
+        </div>
+
+        <!-- 第二列：長停標籤強度 + 即時狀態徽章 -->
+        <div class="step2-control-row">
+          <div class="pause-pill-group" id="pauseSelectorBar">
+            <button type="button" class="pause-choice-btn active" data-pause="double">
+              ⏸️ 雙層超深長停（預設：[long pause] [long pause]）
+            </button>
+            <button type="button" class="pause-choice-btn" data-pause="single">
+              ✨ 標準長停（[long pause]）
+            </button>
+            <button type="button" class="pause-choice-btn" data-pause="ellipsis">
+              💬 語氣延宕（[long pause] ……）
+            </button>
+          </div>
+
+          <div id="chunkLiveBanner" class="chunk-status-banner">
+            已自動切成 0 段｜每段皆在完整句尾斷開，貼進 ElevenLabs 順暢不當機
+          </div>
+        </div>
+      </div>
+
+      <!-- V1 潔白圓角黏土卡片網格 -->
+      <div id="v1CardsGrid" class="v1-cards-grid"></div>
+    </section>
+
+    <!-- 步驟 3：上傳音檔、智慧切分與快速校準 -->
+    <section class="step-card card-mint">
+      <div class="step-header">
+        <h2 class="step-title">⚡ 步驟 3：上傳音檔、智慧切分與快速校準</h2>
+        <button type="button" id="btnClearAllAudio" class="clay-btn btn-xs" disabled>🗑️ 清空全部音檔</button>
+      </div>
+
+      <div id="batchAudioDropzone" class="batch-upload-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:24px;">📥</span>
+          <div>
+            <strong style="font-size:15.5px;">整批上傳備用區：一次拖曳上傳多段錄好的 MP3 / WAV（自動依檔名順序串接對齊）</strong>
+            <div class="helper-text" style="font-size:13.5px;">若您在步驟 2 已點卡片上的「📂 上傳此段錄好的音檔」，此處會同步顯示並自動對齊該段句子！</div>
+          </div>
+        </div>
+        <span class="clay-btn btn-sky btn-xs">📂 選取多個音檔</span>
+      </div>
+
+      <div id="uploadedFilesStrip" class="uploaded-files-strip"></div>
+
+      <div class="dp-toolbar-row">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="dpStatusPill" class="summary-pill num-font">⏳ 等待上傳音檔</span>
+          <label style="font-size:14.5px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+            靜音谷門檻：<span id="minSilenceLabel" class="num-font">500 ms</span>
+            <input type="range" id="minSilenceSlider" min="200" max="1600" step="25" value="500" style="width:110px; accent-color:#2A9D8F;" />
+          </label>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnRunDpAgain" class="clay-btn btn-cream btn-sm" disabled>🎯 重新自動校準對齊</button>
+          <button type="button" id="btnRecalcAfterLocked" class="clay-btn btn-lavender btn-sm" disabled>🔄 依已改時間重算後續各句</button>
+          <button type="button" id="btnUnlockAll" class="clay-btn btn-xs" disabled>🔓 全部解鎖</button>
+        </div>
+      </div>
+
+      <!-- 波形預覽抽屜 -->
+      <div id="waveformBox" class="waveform-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="waveHeaderLabel" style="font-size:15px;">🔍 音訊波形與切點抽屜（點擊波形可設定切點並試聽 ±1.5s）</strong>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="btnPlayBoundary" class="clay-btn btn-sky btn-xs" disabled>🎧 試聽選定切點 ±1.5s</button>
+          </div>
+        </div>
+        <div class="waveform-canvas-wrap">
+          <canvas id="mainWaveformCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 互動式逐句時間軸表格 -->
+      <div class="timeline-card">
+        <div class="timeline-toolbar">
+          <div id="unitFilterPills" class="unit-filter-pills"></div>
+          <div class="helper-text" style="font-size:14px;">
+            結束時間支援 <code>01:23.45</code> 或秒數，按 <code>Enter</code> 自動鎖定並試聽
+          </div>
+        </div>
+
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th style="width:36px;">#</th>
+              <th style="width:92px;">資料夾</th>
+              <th style="width:124px;">檔名代號</th>
+              <th>旁白文字（可直接微調）</th>
+              <th style="width:82px;">開始時間</th>
+              <th style="width:184px;">結束時間 & 微調</th>
+              <th style="width:68px;">鎖定</th>
+              <th style="width:225px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="timelineTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 步驟 4：GitHub 分夾打包下載單一 ZIP -->
+    <section class="step-card card-lavender">
+      <div class="step-header">
+        <h2 class="step-title">📦 步驟 4：GitHub 分夾打包下載單一 ZIP</h2>
+        <button type="button" id="btnCopyTimelineSummary" class="clay-btn btn-cream btn-sm" disabled>📋 複製時間軸摘要</button>
+      </div>
+
+      <div class="github-settings-grid">
+        <div class="setting-box">
+          <label for="folderLimitInput">單一資料夾檔案上限：</label>
+          <input type="number" id="folderLimitInput" class="clay-text-input num-font" value="98" min="0" max="9999" />
+          <div class="helper-text" style="font-size:13.5px;">GitHub 網頁版限制 100 檔，預設 <strong>98 檔</strong>留 2 檔緩衝最安全；設 <code>0</code> 則不分夾。</div>
+        </div>
+
+        <div class="setting-box">
+          <label for="folderPrefixInput">子資料夾命名規則：</label>
+          <input type="text" id="folderPrefixInput" class="clay-text-input num-font" value="batch" />
+          <div class="helper-text" style="font-size:13.5px;">ZIP 內自動建立 <code>batch_01/</code>、<code>batch_02/</code>…</div>
+        </div>
+
+        <div class="setting-box">
+          <label for="exportFormatSelect">輸出音訊格式：</label>
+          <select id="exportFormatSelect" class="clay-text-input" style="font-size:15px;">
+            <option value="mp3">無損原音 .mp3（預設推薦，幀級精準直切）</option>
+            <option value="wav">通用無壓縮 .wav（16-bit PCM）</option>
+          </select>
+          <div class="helper-text" style="font-size:13.5px;">MP3 直接擷取原始音訊幀，零重新編碼失真。</div>
+        </div>
+
+        <div class="setting-box">
+          <label for="zipFilenameInput">ZIP 壓縮檔名：</label>
+          <input type="text" id="zipFilenameInput" class="clay-text-input num-font" value="narration-clips-v5.zip" />
+          <div class="helper-text" style="font-size:13.5px;">所有分夾全部打包在同一個 ZIP 中下載。</div>
+        </div>
+      </div>
+
+      <div class="folder-preview-banner">
+        <div id="folderDistributionSummary" style="font-size:16px; font-weight:700; color:#312E81;">
+          📁 分夾預覽：尚未輸入旁白句子
+        </div>
+        <div class="github-tip-box">
+          💡 <strong>GitHub 網頁版上傳小撇步：</strong>解壓縮後，每次打開一個 <code>batch_0X</code> 資料夾全選拖進 GitHub <strong>同一個目標資料夾</strong>（例如 <code>audio/</code>）上傳，既不會超過 100 檔上限，又能讓所有音檔維持同一層路徑！
+        </div>
+      </div>
+
+      <div class="export-action-row">
+        <div class="helper-text" style="font-weight:700; color:var(--text-main);">
+          ✅ 100% 離線瀏覽器本機運算（支援 UTF-8 檔名與標準 CRC-32），音檔不會上傳至任何外部伺服器。
+        </div>
+        <button type="button" id="btnExportZip" class="clay-btn btn-pink" style="font-size:16.5px; padding:11px 24px;" disabled>
+          📦 一鍵打包下載單一 ZIP
+        </button>
+      </div>
+
+      <div id="zipProgressTrack" class="zip-progress-track">
+        <div id="zipProgressFill" class="zip-progress-fill"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       PAGE 2：📖 操作說明與名詞白話書
+       ========================================================================= -->
+  <section id="pageGuide" class="page-view hidden">
+
+    <div class="guide-hero">
+      <div>
+        <h2 style="margin:0; font-size:1.25rem;">📖 旁白切音工坊・操作說明與名詞白話書</h2>
+        <p style="margin:4px 0 0; font-size:15.5px; color:#2D3748;">
+          用最白話的方式把 4 個步驟、防當機 3,000～3,300 字分段與每個設定欄位一次講清楚！
+        </p>
+      </div>
+      <button type="button" id="btnBackToWorkspaceTop" class="clay-btn btn-pink">
+        ✂️ 回到切音打包工坊
+      </button>
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 12px 4px; font-size:1.12rem;">🚀 四步驟超白話懶人流程</h3>
+      <div class="guide-4steps-grid">
+        <div class="guide-step-tile">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="guide-step-num" style="background:var(--macaron-pink-deep);">1</span>
+            <strong>貼入逐字稿</strong>
+          </div>
+          <p class="helper-text" style="margin:0;">
+            把逐字稿（<code>.txt</code> 或 <code>.csv</code>）貼進步驟 1。有寫 <code>[p01_s1_q]</code> 就用它當檔名；沒寫的話，會用前綴自動編號。
+          </p>
+        </div>
+
+        <div class="guide-step-tile">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="guide-step-num" style="background:var(--macaron-cream-deep);">2</span>
+            <strong>複製防當機生稿</strong>
+          </div>
+          <p class="helper-text" style="margin:0;">
+            系統預設自動切成 <strong>3,000～3,300 字</strong> 一段（只在完整句尾斷開）。點 <strong>「📋 複製此段生稿」</strong> 貼進 ElevenLabs 念出音檔後，再點卡片下方上傳。
+          </p>
+        </div>
+
+        <div class="guide-step-tile">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="guide-step-num" style="background:var(--macaron-mint-deep);">3</span>
+            <strong>試聽與 mm:ss.cc 微調</strong>
+          </div>
+          <p class="helper-text" style="margin:0;">
+            系統自動找句間大空谷切開。點 <code>▶ 試聽</code> 抽查，有偏移就改結束時間（<code>01:23.45</code>）並按 <strong>「🔄 依已改時間重算後續各句」</strong>。
+          </p>
+        </div>
+
+        <div class="guide-step-tile">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="guide-step-num" style="background:var(--macaron-lavender-deep);">4</span>
+            <strong>下載 98 檔分夾 ZIP</strong>
+          </div>
+          <p class="helper-text" style="margin:0;">
+            按「一鍵打包下載單一 ZIP」，裡面已自動分好 <code>batch_01/</code>、<code>batch_02/</code>（每夾最多 98 檔），解壓後分批拖進 GitHub 同一個資料夾即可！
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 12px 4px; font-size:1.12rem;">💡 每個核心功能的白話解釋</h3>
+      <div class="glossary-grid">
+
+        <div id="glossaryCardPrefix" class="glossary-card highlight-focus">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <h4 style="margin:0; font-size:1.05rem; color:#B45309;">
+              🏷️ 1.「純文字自動編號前綴」是做什麼用的？
+            </h4>
+            <span style="background:#FEF3C7; color:#B45309; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px;">
+              沒寫 [代號] 時才派上用場！
+            </span>
+          </div>
+          <p style="margin:0 0 8px; font-size:15px;">
+            <strong>一句話白話文：</strong>它是程式的「備用自動取名器」。只有當您貼入的逐字稿<strong>沒有寫方括號 <code>[檔名代號]</code></strong> 時，程式才會用這個前綴自動幫每句音檔依序編號！
+          </p>
+
+          <div class="compare-box-grid">
+            <div class="compare-sub has-id">
+              <strong>✅ 情況 A：您的逐字稿「有寫 [代號]」</strong>
+              <div class="code-mini-block">
+                [p01_s1_q] 先聽題目。<br/>
+                [p01_s1_01] 這是一張色紙。
+              </div>
+              <div style="margin-top:6px; color:#065F46; font-weight:700;">
+                → 輸出檔名：<code>p01_s1_q.mp3</code>、<code>p01_s1_01.mp3</code><br/>
+                （前綴欄位完全不會影響！）
+              </div>
+            </div>
+
+            <div class="compare-sub no-id">
+              <strong>📝 情況 B：您直接貼「沒寫代號的純文字」</strong>
+              <div class="code-mini-block">
+                歡迎來到今天的數學課。<br/>
+                請先觀察畫面上的圖形。
+              </div>
+              <div style="margin-top:6px; color:#92400E; font-weight:700;">
+                → 若前綴填 <code>clip_</code>，自動取名為：<br/>
+                <code>clip_001.mp3</code>、<code>clip_002.mp3</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-card">
+          <h4 style="margin:0 0 8px; font-size:1.05rem;">
+            ⚡ 2. 為什麼要自動切成「3,000～3,300 字」一段？
+          </h4>
+          <p style="margin:0 0 8px; font-size:15px;">
+            當逐字稿加上雙層長停標籤（<code>[long pause] [long pause]</code>）後，若一次貼上萬字進 ElevenLabs 網頁版，瀏覽器常會運算過久甚至當機。
+          </p>
+          <p class="helper-text" style="margin:0;">
+            v5 會連同長停標籤精算總字元數，在 <strong>3,000～3,300 字元之間尋找最近的完整句尾</strong>自動分段，絕不會把任何一句話從中間切斷！
+          </p>
+        </div>
+
+        <div class="glossary-card">
+          <h4 style="margin:0 0 8px; font-size:1.05rem;">
+            📁 3. 為什麼「單一資料夾檔案上限」預設 98 檔？
+          </h4>
+          <p style="margin:0 0 8px; font-size:15px;">
+            GitHub 網頁版有個硬性限制：<strong>每次拖曳上傳最多只能選 100 個檔案</strong>，只要超過 100 個就會整批被擋下。
+          </p>
+          <p class="helper-text" style="margin:0;">
+            程式預設 <strong>98 檔</strong>（留 2 檔安全緩衝），並把所有分夾 <code>batch_01/</code>、<code>batch_02/</code> 打包在<strong>同一個 ZIP</strong> 裡。您只要解壓縮一次，再把每個資料夾裡的檔案分批拖進 GitHub <strong>同一個目錄</strong>上傳即可！
+          </p>
+        </div>
+
+        <div class="glossary-card">
+          <h4 style="margin:0 0 8px; font-size:1.05rem;">
+            ✍️ 4. 為什麼國字「貳」不會被自動改成「二」？
+          </h4>
+          <p style="margin:0 0 8px; font-size:15px;">
+            在中文語音合成（TTS）中，寫「二」有時會被念成「兩」，寫「貳」則能確保 AI 精準發出「ㄦˋ」的讀音。
+          </p>
+          <p class="helper-text" style="margin:0;">
+            本工具全程採用<strong>一字不改原字保留機制</strong>，絕不會自作聰明替換任何標點或「貳」字，只會幫您剝除 <code>[代號]</code> 避免被念出來。
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="step-card card-cream">
+      <h3 style="margin:0 0 12px; font-size:1.1rem;">🛠️ 遇到小狀況怎麼辦？（微調與上傳急救包）</h3>
+      <div class="tips-grid">
+        <div class="tip-tile">
+          <strong>1️⃣ 某一句切歪了，後面跟著全歪？</strong>
+          <p class="helper-text" style="margin:6px 0 0;">
+            直接在表格修改那一行的<strong>結束時間</strong>（或點擊上方波形圖空谷），該行會自動變成 <code>🔒 鎖定</code>，接著按 <strong>「🔄 依已改時間重算後續各句」</strong>，後面幾十句就會瞬間自動對齊！
+          </p>
+        </div>
+
+        <div class="tip-tile">
+          <strong>2️⃣ 兩句被切在一起，或一句被切成兩半？</strong>
+          <p class="helper-text" style="margin:6px 0 0;">
+            表格每行最右邊都有 <strong>「🔗 合併」</strong>（把下一句併進來）與 <strong>「✂️ 切開」</strong>（從正中央一分為二），搭配 <code>-0.05</code> / <code>+0.05</code> 微調鈕就能輕鬆修好。
+          </p>
+        </div>
+
+        <div class="tip-tile">
+          <strong>3️⃣ GitHub 網頁版怎麼上傳才不會路徑跑掉？</strong>
+          <p class="helper-text" style="margin:6px 0 0;">
+            先在 GitHub 打開您的目標資料夾（例如 <code>audio/</code>），點 Add file → Upload files。打開電腦裡的 <code>batch_01</code> 全選拖進去按 Commit；完成後再按一次 Upload files，把 <code>batch_02</code> 全選拖進去，所有音檔就會整齊集中在同一個目錄！
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <button type="button" id="btnBackToWorkspaceBottom" class="clay-btn btn-pink" style="font-size:16px; padding:10px 24px;">
+          ✂️ 我看懂了，回到切音打包工坊！
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 本機儲存鍵名與預設示範逐字稿（完整保留「貳」等所有用字）
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'universal_narration_splitter_v5_state';
+
+    const SAMPLE_SCRIPT_V5 = `===== 第 1 單元：認識一位小數 =====
+[p01_s1_q] 先聽題目。一張色紙平分成十份，一份是幾張？
+[p01_s1_01] 這是一張正方形色紙，我們把它叫做一張。
+[p01_s1_02] 把它平分成十份，每一份都一樣大。
+[p01_s1_03] 其中的一份，是十份裡的一份，就是 十分之一 張。
+[p01_s1_04] 十分之一 張，寫成小數是 零點一 張，讀作零點一張。
+[p01_s2_q] 先聽題目。其中的貳份、三份各是幾張色紙？
+[p01_s2_01] 其中的貳份，就是貳個 零點一 張。
+[p01_s2_02] 十分之貳 張，寫成小數是 零點貳 張。
+
+===== 第 2 單元：自由純文字與 CSV 混用示範 =====
+歡迎來到今天的數學互動課，請先觀察畫面上的圖形。
+這一句沒有寫方括號編號，系統會自動用前綴幫它產生序號！
+custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是旁白。`;
+
+    /**
+     * =========================================================================
+     * 2. 應用程式全域狀態
+     * =========================================================================
+     */
+    const state = {
+      activePage: 'workspace',
+      darkMode: false,
+      rawText: '',
+      autoPrefix: 'clip_',
+      splitMode: 'chunk',        // 'chunk' (3000-3300字分段) | 'unit' (依原始單元)
+      chunkMinChars: 3000,
+      chunkMaxChars: 3300,
+      pauseMode: 'double',       // 'double' | 'single' | 'ellipsis'
+      folderLimit: 98,
+      folderPrefix: 'batch',
+      zipFilename: 'narration-clips-v5.zip',
+
+      units: [],
+      flatItems: [],
+      chunks: [],
+      copiedCardKeys: new Set(),
+      modalCardKey: null,
+
+      files: [],
+      mergedBuffer: null,
+      mergedSamples: null,
+      sampleRate: 44100,
+      totalDuration: 0,
+
+      segments: [],
+      savedLocksById: {},
+
+      activeFilterUnit: 'ALL',
+      pendingUploadCard: null,
+      selectedRowIndex: 0,
+
+      audioCtx: null,
+      sourceNode: null,
+      isPlaying: false,
+      playingRowIndex: -1
+    };
+
+    const dom = {
+      toastStack: document.getElementById('toastStack'),
+      scriptPreviewModal: document.getElementById('scriptPreviewModal'),
+      modalPreviewTitle: document.getElementById('modalPreviewTitle'),
+      modalPreviewSubtitle: document.getElementById('modalPreviewSubtitle'),
+      modalHighlightedBox: document.getElementById('modalHighlightedBox'),
+      btnCloseModalTop: document.getElementById('btnCloseModalTop'),
+      btnCloseModalBottom: document.getElementById('btnCloseModalBottom'),
+      btnCopyFromModal: document.getElementById('btnCopyFromModal'),
+
+      scriptFileInput: document.getElementById('scriptFileInput'),
+      batchAudioInput: document.getElementById('batchAudioInput'),
+      singleCardAudioInput: document.getElementById('singleCardAudioInput'),
+
+      tabBtnWorkspace: document.getElementById('tabBtnWorkspace'),
+      tabBtnGuide: document.getElementById('tabBtnGuide'),
+      pageWorkspace: document.getElementById('pageWorkspace'),
+      pageGuide: document.getElementById('pageGuide'),
+      btnExplainPrefix: document.getElementById('btnExplainPrefix'),
+      btnBackToWorkspaceTop: document.getElementById('btnBackToWorkspaceTop'),
+      btnBackToWorkspaceBottom: document.getElementById('btnBackToWorkspaceBottom'),
+      glossaryCardPrefix: document.getElementById('glossaryCardPrefix'),
+
+      btnFontDown: document.getElementById('btnFontDown'),
+      btnFontReset: document.getElementById('btnFontReset'),
+      btnFontUp: document.getElementById('btnFontUp'),
+      btnToggleDark: document.getElementById('btnToggleDark'),
+      btnResetAll: document.getElementById('btnResetAll'),
+
+      badgeUnitCount: document.getElementById('badgeUnitCount'),
+      badgeSentenceCount: document.getElementById('badgeSentenceCount'),
+      badgeCharCount: document.getElementById('badgeCharCount'),
+      badgeFolderCount: document.getElementById('badgeFolderCount'),
+
+      btnImportScript: document.getElementById('btnImportScript'),
+      btnLoadSample: document.getElementById('btnLoadSample'),
+      btnClearScript: document.getElementById('btnClearScript'),
+      autoPrefixInput: document.getElementById('autoPrefixInput'),
+      scriptDropWrapper: document.getElementById('scriptDropWrapper'),
+      rawScriptTextarea: document.getElementById('rawScriptTextarea'),
+      idSourceSummaryText: document.getElementById('idSourceSummaryText'),
+
+      splitModeGroup: document.getElementById('splitModeGroup'),
+      chunkRangeControls: document.getElementById('chunkRangeControls'),
+      chunkMinInput: document.getElementById('chunkMinInput'),
+      chunkMaxInput: document.getElementById('chunkMaxInput'),
+      pauseSelectorBar: document.getElementById('pauseSelectorBar'),
+      chunkLiveBanner: document.getElementById('chunkLiveBanner'),
+      btnCopyAllScript: document.getElementById('btnCopyAllScript'),
+      btnDownloadScriptTxt: document.getElementById('btnDownloadScriptTxt'),
+      v1CardsGrid: document.getElementById('v1CardsGrid'),
+
+      batchAudioDropzone: document.getElementById('batchAudioDropzone'),
+      uploadedFilesStrip: document.getElementById('uploadedFilesStrip'),
+      btnClearAllAudio: document.getElementById('btnClearAllAudio'),
+      dpStatusPill: document.getElementById('dpStatusPill'),
+      minSilenceSlider: document.getElementById('minSilenceSlider'),
+      minSilenceLabel: document.getElementById('minSilenceLabel'),
+      btnRunDpAgain: document.getElementById('btnRunDpAgain'),
+      btnRecalcAfterLocked: document.getElementById('btnRecalcAfterLocked'),
+      btnUnlockAll: document.getElementById('btnUnlockAll'),
+
+      waveformBox: document.getElementById('waveformBox'),
+      waveHeaderLabel: document.getElementById('waveHeaderLabel'),
+      btnPlayBoundary: document.getElementById('btnPlayBoundary'),
+      mainWaveformCanvas: document.getElementById('mainWaveformCanvas'),
+
+      unitFilterPills: document.getElementById('unitFilterPills'),
+      timelineTableBody: document.getElementById('timelineTableBody'),
+
+      folderLimitInput: document.getElementById('folderLimitInput'),
+      folderPrefixInput: document.getElementById('folderPrefixInput'),
+      exportFormatSelect: document.getElementById('exportFormatSelect'),
+      zipFilenameInput: document.getElementById('zipFilenameInput'),
+      folderDistributionSummary: document.getElementById('folderDistributionSummary'),
+      btnCopyTimelineSummary: document.getElementById('btnCopyTimelineSummary'),
+      btnExportZip: document.getElementById('btnExportZip'),
+      zipProgressTrack: document.getElementById('zipProgressTrack'),
+      zipProgressFill: document.getElementById('zipProgressFill')
+    };
+
+    /**
+     * =========================================================================
+     * 3. 通用工具函式、深色外框切換與預覽彈窗
+     * =========================================================================
+     */
+    function switchPage(pageName, focusGlossaryId = null) {
+      state.activePage = pageName;
+      if (pageName === 'guide') {
+        dom.pageWorkspace.classList.add('hidden');
+        dom.pageGuide.classList.remove('hidden');
+        dom.tabBtnWorkspace.classList.remove('active');
+        dom.tabBtnGuide.classList.add('active', 'guide-active');
+
+        dom.glossaryCardPrefix.classList.remove('highlight-focus');
+        if (focusGlossaryId) {
+          const target = document.getElementById(focusGlossaryId);
+          if (target) {
+            target.classList.add('highlight-focus');
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        dom.pageGuide.classList.add('hidden');
+        dom.pageWorkspace.classList.remove('hidden');
+        dom.tabBtnGuide.classList.remove('active', 'guide-active');
+        dom.tabBtnWorkspace.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function applyDarkMode(isDark) {
+      state.darkMode = Boolean(isDark);
+      document.body.classList.toggle('dark-mode', state.darkMode);
+      dom.btnToggleDark.textContent = state.darkMode ? '☀️ 亮色背景' : '🌙 深色背景';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHighlightedPauseHtml(scriptText) {
+      const escaped = escapeHtml(scriptText);
+      return escaped.replace(/(\[long\s+pause\])/gi, '<span class="pause-tag-highlight">$1</span>');
+    }
+
+    function getCardDataByKey(cardKey) {
+      if (cardKey.startsWith('chunk_')) {
+        return state.chunks.find(c => c.key === cardKey) || null;
+      }
+      const u = state.units.find(x => x.unitKey === cardKey);
+      if (!u) return null;
+      const scriptText = formatItemsWithElevenV4Pause(u.items);
+      return {
+        key: u.unitKey,
+        title: u.title,
+        items: u.items,
+        scriptText,
+        charCount: scriptText.length,
+        startIdx: u.items[0]?.globalIndex ?? 0,
+        endIdx: u.items[u.items.length - 1]?.globalIndex ?? 0
+      };
+    }
+
+    function openScriptPreviewModal(cardKey) {
+      const cardData = getCardDataByKey(cardKey);
+      if (!cardData) return;
+      state.modalCardKey = cardKey;
+      const firstId = cardData.items[0]?.id || '';
+      const lastId = cardData.items[cardData.items.length - 1]?.id || '';
+      dom.modalPreviewTitle.textContent = `👁️ ${cardData.title}`;
+      dom.modalPreviewSubtitle.innerHTML = `涵蓋句號：<strong>${escapeHtml(firstId)} ～ ${escapeHtml(lastId)}</strong>（含長停標籤共 <strong class="num-font">${cardData.charCount.toLocaleString()}</strong> 字元）`;
+      dom.modalHighlightedBox.innerHTML = renderHighlightedPauseHtml(cardData.scriptText);
+      dom.scriptPreviewModal.classList.add('open');
+    }
+
+    function closeScriptPreviewModal() {
+      dom.scriptPreviewModal.classList.remove('open');
+      state.modalCardKey = null;
+    }
+
+    function showToast(msg, isWarn = false, durationMs = 2800) {
+      const card = document.createElement('div');
+      card.className = `toast-card ${isWarn ? 'warn' : ''}`;
+      card.textContent = msg;
+      dom.toastStack.appendChild(card);
+      setTimeout(() => {
+        card.style.opacity = '0';
+        card.style.transition = 'opacity 0.22s ease';
+        setTimeout(() => card.remove(), 230);
+      }, durationMs);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+
+    function formatMMSS(sec) {
+      if (sec === null || sec === undefined || Number.isNaN(sec)) return '';
+      const clamped = Math.max(0, sec);
+      const mins = Math.floor(clamped / 60);
+      const rem = clamped - mins * 60;
+      const whole = Math.floor(rem);
+      const centi = Math.round((rem - whole) * 100);
+      if (centi === 100) return formatMMSS(mins * 60 + whole + 1);
+      return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(centi).padStart(2, '0')}`;
+    }
+
+    function parseFlexibleTime(str) {
+      const cleaned = String(str || '').trim().replace(/：/g, ':').replace(/．/g, '.');
+      if (!cleaned) return null;
+      if (cleaned.includes(':')) {
+        const parts = cleaned.split(':').map(Number);
+        if (parts.some(Number.isNaN)) return NaN;
+        if (parts.length === 2) return Math.round((parts[0] * 60 + parts[1]) * 100) / 100;
+        if (parts.length === 3) return Math.round((parts[0] * 3600 + parts[1] * 60 + parts[2]) * 100) / 100;
+        return NaN;
+      }
+      const num = Number(cleaned);
+      return Number.isNaN(num) ? NaN : Math.round(num * 100) / 100;
+    }
+
+    function normalizePrefixBase(prefix) {
+      const trimmed = (prefix || 'clip_').trim().replace(/[\\/:*?"<>|\s]+/g, '_');
+      if (!trimmed) return 'clip_';
+      return trimmed.endsWith('_') ? trimmed : `${trimmed}_`;
+    }
+
+    function getFolderInfoForIndex(index, totalCount) {
+      const limit = Math.max(0, Math.floor(Number(state.folderLimit) || 0));
+      const cleanPrefix = (state.folderPrefix || 'batch').trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'batch';
+      if (limit <= 0) return { folderName: '', batchNum: 0 };
+      const totalBatches = Math.max(1, Math.ceil(totalCount / limit));
+      const padDigits = Math.max(2, String(totalBatches).length);
+      const batchNum = Math.floor(index / limit) + 1;
+      const folderName = `${cleanPrefix}_${String(batchNum).padStart(padDigits, '0')}`;
+      return { folderName, batchNum };
+    }
+
+    function updateFolderDistributionPreview() {
+      const total = state.flatItems.length;
+      const limit = Math.max(0, Math.floor(Number(state.folderLimit) || 0));
+      const cleanPrefix = (state.folderPrefix || 'batch').trim().replace(/[\\/:*?"<>|\s]+/g, '_') || 'batch';
+
+      if (total === 0) {
+        dom.badgeFolderCount.textContent = '📁 預計分 0 夾';
+        dom.folderDistributionSummary.textContent = '📁 分夾預覽：尚未輸入旁白句子（請先於步驟 1 載入或貼上文字）';
+        return;
+      }
+
+      if (limit <= 0) {
+        dom.badgeFolderCount.textContent = '📁 單層不分夾';
+        dom.folderDistributionSummary.textContent = `📁 分夾預覽：共 ${total} 個音檔 → 已設為「不分夾」（全部直接放在 ZIP 根目錄中）`;
+        return;
+      }
+
+      const numFolders = Math.ceil(total / limit);
+      const padDigits = Math.max(2, String(numFolders).length);
+      const breakdown = [];
+      for (let b = 0; b < numFolders; b++) {
+        const countInBatch = Math.min(limit, total - b * limit);
+        const name = `${cleanPrefix}_${String(b + 1).padStart(padDigits, '0')}/`;
+        breakdown.push(`${name} (${countInBatch} 檔)`);
+      }
+
+      dom.badgeFolderCount.textContent = `📁 預計分 ${numFolders} 夾`;
+      dom.folderDistributionSummary.textContent = `📁 分夾預覽：共 ${total} 個音檔 → 自動分為 ${numFolders} 個資料夾：${breakdown.join('、')}，全部壓縮於同一個 ZIP 中。`;
+    }
+
+    function saveStateToStorage() {
+      try {
+        const locks = {};
+        state.flatItems.forEach((it, idx) => {
+          const seg = state.segments[idx];
+          if (seg && seg.locked && seg.startSec !== null && seg.endSec !== null) {
+            locks[it.id] = { startSec: seg.startSec, endSec: seg.endSec };
+          }
+        });
+        state.savedLocksById = { ...state.savedLocksById, ...locks };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          darkMode: state.darkMode,
+          rawText: state.rawText,
+          autoPrefix: state.autoPrefix,
+          splitMode: state.splitMode,
+          chunkMinChars: state.chunkMinChars,
+          chunkMaxChars: state.chunkMaxChars,
+          pauseMode: state.pauseMode,
+          folderLimit: state.folderLimit,
+          folderPrefix: state.folderPrefix,
+          zipFilename: state.zipFilename,
+          savedLocksById: state.savedLocksById
+        }));
+      } catch (e) {}
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (typeof data.darkMode === 'boolean') state.darkMode = data.darkMode;
+        if (typeof data.rawText === 'string') state.rawText = data.rawText;
+        if (typeof data.autoPrefix === 'string') state.autoPrefix = data.autoPrefix;
+        if (typeof data.splitMode === 'string') state.splitMode = data.splitMode;
+        if (typeof data.chunkMinChars === 'number') state.chunkMinChars = data.chunkMinChars;
+        if (typeof data.chunkMaxChars === 'number') state.chunkMaxChars = data.chunkMaxChars;
+        if (typeof data.pauseMode === 'string') state.pauseMode = data.pauseMode;
+        if (typeof data.folderLimit === 'number') state.folderLimit = data.folderLimit;
+        if (typeof data.folderPrefix === 'string') state.folderPrefix = data.folderPrefix;
+        if (typeof data.zipFilename === 'string') state.zipFilename = data.zipFilename;
+        if (data.savedLocksById && typeof data.savedLocksById === 'object') {
+          state.savedLocksById = data.savedLocksById;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. 萬用旁白文字解析器（一字不改保留原文與「貳」等所有用字）
+     * =========================================================================
+     */
+    function parseUniversalScript(rawText, prefixInput) {
+      const prefixBase = normalizePrefixBase(prefixInput);
+      const lines = String(rawText || '').split(/\r?\n/);
+
+      const units = [];
+      let currentUnit = { unitKey: 'u_1', title: '第 1 單元', items: [] };
+      let unitSeq = 1;
+      let autoIdCounter = 1;
+      let explicitCount = 0;
+      let autoCount = 0;
+      const usedIds = new Set();
+
+      const makeUniqueId = (candidate) => {
+        let base = candidate.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
+        if (!base) base = `${prefixBase}${String(autoIdCounter++).padStart(3, '0')}`;
+        let unique = base;
+        let suffix = 2;
+        while (usedIds.has(unique)) {
+          unique = `${base}_${suffix++}`;
+        }
+        usedIds.add(unique);
+        return unique;
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const trimmed = lines[i].trim();
+        if (!trimmed) continue;
+
+        if (/^\[long\s+pause\](\s*\[long\s+pause\])*$/i.test(trimmed) || trimmed === '……') {
+          continue;
+        }
+
+        let headerTitle = null;
+        const mEq = trimmed.match(/^={2,}\s*(.+?)\s*={2,}$/);
+        const mHash = trimmed.match(/^#{1,3}\s+(.+)$/);
+        const mBracket = trimmed.match(/^【(.+?)】$/);
+        if (mEq) headerTitle = mEq[1].trim();
+        else if (mHash) headerTitle = mHash[1].trim();
+        else if (mBracket) headerTitle = mBracket[1].trim();
+
+        if (headerTitle) {
+          if (currentUnit.items.length > 0) {
+            units.push(currentUnit);
+            unitSeq++;
+          }
+          currentUnit = {
+            unitKey: `u_${unitSeq}`,
+            title: headerTitle,
+            items: []
+          };
+          continue;
+        }
+
+        let id = '';
+        let text = '';
+        let idSource = 'explicit';
+
+        const mBracketId = trimmed.match(/^\[([^\]]+)\]\s*(.+)$/);
+        if (mBracketId) {
+          id = makeUniqueId(mBracketId[1]);
+          text = mBracketId[2].trim();
+          explicitCount++;
+        } else {
+          const mTab = trimmed.match(/^([^\t]+)\t(.+)$/);
+          const mCsv = trimmed.match(/^([A-Za-z0-9_\-\.]+)\s*,\s*(.+)$/);
+          if (mTab && !/^(id|檔名|編號)$/i.test(mTab[1].trim())) {
+            id = makeUniqueId(mTab[1]);
+            text = mTab[2].trim().replace(/^"(.*)"$/, '$1');
+            explicitCount++;
+          } else if (mCsv && !/^(id|檔名|編號)$/i.test(mCsv[1].trim())) {
+            id = makeUniqueId(mCsv[1]);
+            text = mCsv[2].trim().replace(/^"(.*)"$/, '$1');
+            explicitCount++;
+          } else {
+            id = makeUniqueId(`${prefixBase}${String(autoIdCounter++).padStart(3, '0')}`);
+            text = trimmed;
+            idSource = 'auto';
+            autoCount++;
+          }
+        }
+
+        if (text) {
+          currentUnit.items.push({
+            id,
+            text,
+            idSource,
+            unitKey: currentUnit.unitKey,
+            unitTitle: currentUnit.title
+          });
+        }
+      }
+
+      if (currentUnit.items.length > 0) {
+        units.push(currentUnit);
+      }
+
+      const flatItems = [];
+      let gIdx = 0;
+      units.forEach(u => {
+        u.items.forEach(it => {
+          it.globalIndex = gIdx++;
+          flatItems.push(it);
+        });
+      });
+
+      return { units, flatItems, explicitCount, autoCount, prefixBase };
+    }
+
+    /**
+     * =========================================================================
+     * 5. 防當機智慧句尾分段演算法（精算含長停標籤總字元數，預設 3,000～3,300 字）
+     * =========================================================================
+     */
+    function getPauseSeparator() {
+      if (state.pauseMode === 'double') return '\n[long pause] [long pause]\n';
+      if (state.pauseMode === 'ellipsis') return '\n[long pause] ……\n';
+      return '\n[long pause]\n';
+    }
+
+    function formatItemsWithElevenV4Pause(items) {
+      const sep = getPauseSeparator();
+      return items.map(it => it.text).join(sep);
+    }
+
+    function buildSentenceBoundaryChunks() {
+      const items = state.flatItems;
+      if (items.length === 0) {
+        state.chunks = [];
+        return;
+      }
+
+      const sep = getPauseSeparator();
+      const sepLen = sep.length;
+      const minLimit = Math.max(300, Number(state.chunkMinChars) || 3000);
+      const maxLimit = Math.max(minLimit + 100, Number(state.chunkMaxChars) || 3300);
+
+      const chunks = [];
+      let curItems = [];
+      let curLen = 0;
+
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        const addLen = (curItems.length === 0 ? 0 : sepLen) + it.text.length;
+
+        // 若加入這句會超過上限，且目前段落已有內容，則在上一句完整句尾結束此段
+        if (curItems.length > 0 && (curLen + addLen > maxLimit)) {
+          const scriptText = curItems.map(x => x.text).join(sep);
+          const idxNum = chunks.length + 1;
+          chunks.push({
+            key: `chunk_${idxNum}`,
+            index: idxNum,
+            title: `第 ${idxNum} 段（${scriptText.length.toLocaleString()} 字｜共 ${curItems.length} 句）`,
+            items: curItems,
+            scriptText,
+            charCount: scriptText.length,
+            startIdx: curItems[0].globalIndex,
+            endIdx: curItems[curItems.length - 1].globalIndex
+          });
+          curItems = [it];
+          curLen = it.text.length;
+        } else {
+          curItems.push(it);
+          curLen += addLen;
+        }
+      }
+
+      if (curItems.length > 0) {
+        const scriptText = curItems.map(x => x.text).join(sep);
+        const idxNum = chunks.length + 1;
+        chunks.push({
+          key: `chunk_${idxNum}`,
+          index: idxNum,
+          title: `第 ${idxNum} 段（${scriptText.length.toLocaleString()} 字｜共 ${curItems.length} 句）`,
+          items: curItems,
+          scriptText,
+          charCount: scriptText.length,
+          startIdx: curItems[0].globalIndex,
+          endIdx: curItems[curItems.length - 1].globalIndex
+        });
+      }
+
+      state.chunks = chunks;
+    }
+
+    function renderV1CardsGrid() {
+      buildSentenceBoundaryChunks();
+      dom.v1CardsGrid.innerHTML = '';
+
+      if (state.flatItems.length === 0) {
+        dom.chunkLiveBanner.textContent = '尚未輸入旁白文字，請先於步驟 1 貼上或載入逐字稿';
+        dom.v1CardsGrid.innerHTML = `
+          <div class="v1-white-card">
+            <div class="helper-text" style="text-align:center; padding:18px;">
+              請先於步驟 1 貼上或載入旁白逐字稿，這裡會自動生成可一鍵複製的精簡白卡。
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (state.splitMode === 'chunk') {
+        dom.chunkRangeControls.style.display = 'flex';
+        dom.chunkLiveBanner.textContent = `已自動切成 ${state.chunks.length} 段｜每段皆在完整句尾斷開，貼進 ElevenLabs 順暢不當機`;
+
+        state.chunks.forEach(ch => {
+          const firstId = ch.items[0].id;
+          const lastId = ch.items[ch.items.length - 1].id;
+          const isCopied = state.copiedCardKeys.has(ch.key);
+          const matchedFile = state.files.find(f => f.cardKey === ch.key);
+
+          const card = document.createElement('div');
+          card.className = `v1-white-card ${matchedFile ? 'has-audio' : ''}`;
+          card.innerHTML = `
+            <div>
+              <h3 class="v1-card-title">${escapeHtml(ch.title)}</h3>
+              <div class="v1-card-meta">
+                <span>涵蓋句號：<strong class="num-font">${escapeHtml(firstId)} ～ ${escapeHtml(lastId)}</strong></span>
+                ${isCopied ? '<span class="status-tag-copied">✅ 已複製</span>' : ''}
+                ${matchedFile ? `<span class="status-tag-audio num-font">🎵 已載入 (${formatMMSS(matchedFile.duration)})</span>` : ''}
+              </div>
+            </div>
+
+            <div class="v1-card-actions">
+              <div class="v1-btn-row-top">
+                <button type="button" class="v1-btn-copy ${isCopied ? 'copied-done' : ''}" data-card-copy="${ch.key}">
+                  ${isCopied ? '✅ 已複製此段生稿！' : '📋 複製此段生稿'}
+                </button>
+                <button type="button" class="v1-btn-eye" data-card-preview="${ch.key}" title="預覽此段的 Eleven v4 長停生稿">
+                  👁️
+                </button>
+              </div>
+              <button type="button" class="v1-btn-upload ${matchedFile ? 'uploaded-done' : ''}" data-card-upload="${ch.key}">
+                ${matchedFile ? '✅ 已上傳此段音檔（點擊可重新上傳）' : '📂 上傳此段錄好的音檔'}
+              </button>
+            </div>
+          `;
+          dom.v1CardsGrid.appendChild(card);
+        });
+      } else {
+        dom.chunkRangeControls.style.display = 'none';
+        dom.chunkLiveBanner.textContent = `目前顯示原始單元模式：共 ${state.units.length} 個單元（可隨時切回防當機字數分段）`;
+
+        state.units.forEach(u => {
+          const scriptText = formatItemsWithElevenV4Pause(u.items);
+          const isCopied = state.copiedCardKeys.has(u.unitKey);
+          const matchedFile = state.files.find(f => f.cardKey === u.unitKey);
+
+          const card = document.createElement('div');
+          card.className = `v1-white-card ${matchedFile ? 'has-audio' : ''}`;
+          card.innerHTML = `
+            <div>
+              <h3 class="v1-card-title">${escapeHtml(u.title)}</h3>
+              <div class="v1-card-meta">
+                <span>共 <strong class="num-font">${u.items.length}</strong> 句 ／ 含長停 <strong class="num-font">${scriptText.length.toLocaleString()}</strong> 字</span>
+                ${isCopied ? '<span class="status-tag-copied">✅ 已複製</span>' : ''}
+                ${matchedFile ? `<span class="status-tag-audio num-font">🎵 已載入 (${formatMMSS(matchedFile.duration)})</span>` : ''}
+              </div>
+            </div>
+
+            <div class="v1-card-actions">
+              <div class="v1-btn-row-top">
+                <button type="button" class="v1-btn-copy ${isCopied ? 'copied-done' : ''}" data-card-copy="${u.unitKey}">
+                  ${isCopied ? '✅ 已複製此單元生稿！' : '📋 複製此單元生稿'}
+                </button>
+                <button type="button" class="v1-btn-eye" data-card-preview="${u.unitKey}" title="預覽此單元的 Eleven v4 長停生稿">
+                  👁️
+                </button>
+              </div>
+              <button type="button" class="v1-btn-upload ${matchedFile ? 'uploaded-done' : ''}" data-card-upload="${u.unitKey}">
+                ${matchedFile ? '✅ 已上傳此單元音檔（點擊可重新上傳）' : '📂 上傳此單元音檔'}
+              </button>
+            </div>
+          `;
+          dom.v1CardsGrid.appendChild(card);
+        });
+      }
+    }
+
+    function refreshParsedScript(preserveExistingSegments = false) {
+      const oldSegMap = new Map();
+      if (preserveExistingSegments) {
+        state.flatItems.forEach((it, idx) => {
+          if (state.segments[idx]) oldSegMap.set(it.id, state.segments[idx]);
+        });
+      }
+
+      const { units, flatItems, explicitCount, autoCount, prefixBase } = parseUniversalScript(state.rawText, state.autoPrefix);
+      state.units = units;
+      state.flatItems = flatItems;
+
+      state.segments = flatItems.map(it => {
+        if (oldSegMap.has(it.id)) return oldSegMap.get(it.id);
+        if (state.savedLocksById[it.id]) {
+          return {
+            startSec: state.savedLocksById[it.id].startSec,
+            endSec: state.savedLocksById[it.id].endSec,
+            locked: true
+          };
+        }
+        return { startSec: null, endSec: null, locked: false };
+      });
+
+      if (state.activeFilterUnit !== 'ALL' && !units.some(u => u.unitKey === state.activeFilterUnit)) {
+        state.activeFilterUnit = 'ALL';
+      }
+
+      const pureChars = flatItems.reduce((acc, it) => acc + it.text.replace(/\s+/g, '').length, 0);
+      dom.badgeUnitCount.textContent = `📚 ${units.length} 個單元`;
+      dom.badgeSentenceCount.textContent = `💬 共 ${flatItems.length} 句`;
+      dom.badgeCharCount.textContent = `🔤 純字 ${pureChars.toLocaleString()} 字`;
+
+      if (flatItems.length === 0) {
+        dom.idSourceSummaryText.textContent = '🏷️ 編號來源偵測：尚未輸入文字';
+      } else {
+        const parts = [];
+        if (explicitCount > 0) parts.push(`✅ ${explicitCount} 句沿用原稿 [代號]`);
+        if (autoCount > 0) parts.push(`✨ ${autoCount} 句無代號，自動編號為 ${prefixBase}001 起`);
+        dom.idSourceSummaryText.textContent = `🏷️ 編號來源偵測：${parts.join(' ｜ ')}`;
+      }
+
+      updateFolderDistributionPreview();
+      renderV1CardsGrid();
+      renderUnitFilterPills();
+      renderTimelineRows();
+      updateGlobalButtons();
+      saveStateToStorage();
+    }
+
+    /**
+     * =========================================================================
+     * 6. MP3 無損幀級解析器 & 16-bit PCM WAV 編碼器
+     * =========================================================================
+     */
+    const MP3_BR_V1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+    const MP3_BR_V2_L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+    const MP3_SR_V1 = [44100, 48000, 32000, 0];
+    const MP3_SR_V2 = [22050, 24000, 16000, 0];
+    const MP3_SR_V25 = [11025, 12000, 8000, 0];
+
+    function isXingOrInfoFrame(bytes, frameOffset, frameLength) {
+      const scanEnd = Math.min(bytes.length - 4, frameOffset + Math.min(frameLength, 48));
+      for (let i = frameOffset + 4; i <= scanEnd; i++) {
+        if ((bytes[i] === 0x58 && bytes[i + 1] === 0x69 && bytes[i + 2] === 0x6E && bytes[i + 3] === 0x67) ||
+            (bytes[i] === 0x49 && bytes[i + 1] === 0x6E && bytes[i + 2] === 0x66 && bytes[i + 3] === 0x6F)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function parseMp3Frames(bytes) {
+      const frames = [];
+      let pos = 0;
+      if (bytes.length >= 10 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+        const tagSize = ((bytes[6] & 0x7F) << 21) | ((bytes[7] & 0x7F) << 14) | ((bytes[8] & 0x7F) << 7) | (bytes[9] & 0x7F);
+        pos = 10 + tagSize;
+      }
+
+      let timeSec = 0;
+      while (pos + 4 <= bytes.length) {
+        if (bytes[pos] === 0xFF && (bytes[pos + 1] & 0xE0) === 0xE0) {
+          const verBits = (bytes[pos + 1] >> 3) & 0x03;
+          const layerBits = (bytes[pos + 1] >> 1) & 0x03;
+          const brIdx = (bytes[pos + 2] >> 4) & 0x0F;
+          const srIdx = (bytes[pos + 2] >> 2) & 0x03;
+          const pad = (bytes[pos + 2] >> 1) & 0x01;
+
+          if (verBits !== 1 && layerBits === 1 && brIdx > 0 && brIdx < 15 && srIdx < 3) {
+            const isV1 = verBits === 3;
+            const bitrate = (isV1 ? MP3_BR_V1_L3[brIdx] : MP3_BR_V2_L3[brIdx]) * 1000;
+            const sr = isV1 ? MP3_SR_V1[srIdx] : (verBits === 2 ? MP3_SR_V2[srIdx] : MP3_SR_V25[srIdx]);
+            const samplesPerFrame = isV1 ? 1152 : 576;
+            const frameLen = Math.floor((samplesPerFrame / 8 * bitrate) / sr) + pad;
+
+            if (frameLen > 4 && pos + frameLen <= bytes.length) {
+              if (frames.length === 0 && isXingOrInfoFrame(bytes, pos, frameLen)) {
+                pos += frameLen;
+                continue;
+              }
+              const dur = samplesPerFrame / sr;
+              frames.push({ offset: pos, length: frameLen, startTime: timeSec, endTime: timeSec + dur });
+              timeSec += dur;
+              pos += frameLen;
+              continue;
+            }
+          }
+        }
+        pos++;
+      }
+      return frames;
+    }
+
+    function sliceMp3FramesForRange(startSec, endSec) {
+      const chunks = [];
+      let totalBytes = 0;
+      for (const f of state.files) {
+        if (endSec <= f.startOffset || startSec >= f.endOffset) continue;
+        if (!f.mp3Frames || f.mp3Frames.length === 0) return null;
+        const localStart = Math.max(0, startSec - f.startOffset);
+        const localEnd = Math.min(f.duration, endSec - f.startOffset);
+        for (const fr of f.mp3Frames) {
+          if (fr.endTime >= localStart && fr.startTime <= localEnd) {
+            const part = f.rawBytes.subarray(fr.offset, fr.offset + fr.length);
+            chunks.push(part);
+            totalBytes += part.length;
+          }
+        }
+      }
+      if (totalBytes === 0) return null;
+      const out = new Uint8Array(totalBytes);
+      let cursor = 0;
+      for (const c of chunks) { out.set(c, cursor); cursor += c.length; }
+      return out;
+    }
+
+    function encodeWav16Bit(samples, sampleRate) {
+      const len = samples.length;
+      const buf = new ArrayBuffer(44 + len * 2);
+      const view = new DataView(buf);
+      const w = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      w(0, 'RIFF'); view.setUint32(4, 36 + len * 2, true);
+      w(8, 'WAVE'); w(12, 'fmt '); view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+      w(36, 'data'); view.setUint32(40, len * 2, true);
+      let off = 44;
+      for (let i = 0; i < len; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        off += 2;
+      }
+      return new Uint8Array(buf);
+    }
+
+    /**
+     * =========================================================================
+     * 7. 音檔上傳（支援卡片指定句號範圍 & 整批時間順序上傳）與 DP 靜音谷對齊
+     * =========================================================================
+     */
+    function ensureAudioContext() {
+      if (!state.audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        state.audioCtx = new Ctx();
+      }
+      if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+      return state.audioCtx;
+    }
+
+    async function handleIncomingAudioFiles(fileList, cardSpec = null) {
+      if (state.flatItems.length === 0) {
+        showToast('⚠️ 請先在步驟 1 輸入或載入旁白文字！', true);
+        return;
+      }
+
+      const audioFiles = Array.from(fileList).filter(f => f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|aac)$/i.test(f.name));
+      if (audioFiles.length === 0) {
+        showToast('⚠️ 請選擇 MP3 或 WAV 音訊檔案', true);
+        return;
+      }
+
+      if (!cardSpec && audioFiles.length > 1) {
+        audioFiles.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      }
+
+      stopPlayback();
+      showToast(`⏳ 正在解碼並進行 DP 靜音谷對齊（${audioFiles.length} 個檔案）...`, false, 3200);
+      const ctx = ensureAudioContext();
+
+      try {
+        for (let i = 0; i < audioFiles.length; i++) {
+          const f = audioFiles[i];
+          const ab = await f.arrayBuffer();
+          const rawBytes = new Uint8Array(ab.slice(0));
+          const mp3Frames = parseMp3Frames(rawBytes);
+          const buf = await ctx.decodeAudioData(ab);
+
+          let cardKey = 'ALL';
+          let startIdx = 0;
+          let endIdx = state.flatItems.length - 1;
+
+          if (cardSpec) {
+            cardKey = cardSpec.key;
+            startIdx = cardSpec.startIdx;
+            endIdx = cardSpec.endIdx;
+          } else if (state.splitMode === 'chunk' && state.chunks.length > 1 && audioFiles.length === state.chunks.length) {
+            const ch = state.chunks[i];
+            cardKey = ch.key;
+            startIdx = ch.startIdx;
+            endIdx = ch.endIdx;
+          }
+
+          const rec = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: f.name,
+            duration: buf.duration,
+            buffer: buf,
+            rawBytes,
+            mp3Frames,
+            cardKey,
+            startIdx,
+            endIdx,
+            startOffset: 0,
+            endOffset: 0
+          };
+
+          if (cardSpec) {
+            const existIdx = state.files.findIndex(x => x.cardKey === cardSpec.key);
+            if (existIdx !== -1) state.files[existIdx] = rec;
+            else state.files.push(rec);
+          } else {
+            state.files.push(rec);
+          }
+        }
+
+        state.files.sort((a, b) => a.startIdx - b.startIdx);
+        await rebuildMergedAudioAndAlign();
+      } catch (err) {
+        console.error(err);
+        showToast('❌ 音檔解碼失敗，請確認檔案格式未損毀', true);
+      }
+    }
+
+    async function rebuildMergedAudioAndAlign() {
+      if (state.files.length === 0) {
+        state.mergedBuffer = null;
+        state.mergedSamples = null;
+        state.totalDuration = 0;
+        dom.waveformBox.style.display = 'none';
+        renderUploadedFilesStrip();
+        renderV1CardsGrid();
+        updateGlobalButtons();
+        return;
+      }
+
+      const targetRate = state.files[0].buffer.sampleRate;
+      state.sampleRate = targetRate;
+      const chunks = [];
+      let totalSamples = 0;
+      let cursorSec = 0;
+      const gapSamples = Math.floor(targetRate * 1.0);
+      const gapArr = new Float32Array(gapSamples);
+
+      for (let i = 0; i < state.files.length; i++) {
+        const item = state.files[i];
+        let buf = item.buffer;
+        if (buf.sampleRate !== targetRate) {
+          const offCtx = new OfflineAudioContext(buf.numberOfChannels, Math.round(buf.duration * targetRate), targetRate);
+          const src = offCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(offCtx.destination);
+          src.start(0);
+          buf = await offCtx.startRendering();
+        }
+
+        const len = buf.length;
+        const chCount = buf.numberOfChannels;
+        const mono = new Float32Array(len);
+        if (chCount === 1) {
+          mono.set(buf.getChannelData(0));
+        } else {
+          for (let c = 0; c < chCount; c++) {
+            const ch = buf.getChannelData(c);
+            for (let k = 0; k < len; k++) mono[k] += ch[k] / chCount;
+          }
+        }
+
+        item.startOffset = cursorSec;
+        cursorSec += len / targetRate;
+        item.endOffset = cursorSec;
+
+        chunks.push(mono);
+        totalSamples += len;
+
+        if (i < state.files.length - 1) {
+          chunks.push(gapArr);
+          totalSamples += gapSamples;
+          cursorSec += 1.0;
+        }
+      }
+
+      const merged = new Float32Array(totalSamples);
+      let pos = 0;
+      for (const c of chunks) { merged.set(c, pos); pos += c.length; }
+
+      const ctx = ensureAudioContext();
+      const audioBuf = ctx.createBuffer(1, totalSamples, targetRate);
+      audioBuf.copyToChannel(merged, 0);
+
+      state.mergedBuffer = audioBuf;
+      state.mergedSamples = merged;
+      state.totalDuration = totalSamples / targetRate;
+
+      dom.waveformBox.style.display = 'block';
+      renderUploadedFilesStrip();
+      renderV1CardsGrid();
+      updateGlobalButtons();
+      runDpAlignmentAll();
+      drawMainWaveform();
+    }
+
+    function alignSliceWithCharWeightedDP(samples, sampleRate, offsetSec, items, minSilMs) {
+      const targetCount = items.length;
+      const winSize = Math.max(1, Math.floor(sampleRate * 0.01));
+      const numFrames = Math.floor(samples.length / winSize);
+      if (numFrames <= 0 || targetCount <= 0) return [];
+
+      const rmsArr = new Float32Array(numFrames);
+      let maxRms = 0;
+      for (let f = 0; f < numFrames; f++) {
+        let sum = 0;
+        const base = f * winSize;
+        for (let i = 0; i < winSize; i++) {
+          const v = samples[base + i];
+          sum += v * v;
+        }
+        const r = Math.sqrt(sum / winSize);
+        rmsArr[f] = r;
+        if (r > maxRms) maxRms = r;
+      }
+
+      const ampThresh = Math.max(0.004, maxRms * 0.014);
+      let firstSpeech = 0;
+      for (let f = 0; f < numFrames; f++) { if (rmsArr[f] >= ampThresh) { firstSpeech = f; break; } }
+      let lastSpeech = numFrames - 1;
+      for (let f = numFrames - 1; f >= 0; f--) { if (rmsArr[f] >= ampThresh) { lastSpeech = f; break; } }
+
+      const speechStartSec = (firstSpeech * winSize) / sampleRate;
+      const speechEndSec = Math.max(speechStartSec + 0.4, (lastSpeech * winSize) / sampleRate);
+      const totalSpeechDur = speechEndSec - speechStartSec;
+
+      if (targetCount === 1) {
+        return [{
+          startSec: Math.round(Math.max(offsetSec, offsetSec + speechStartSec - 0.12) * 100) / 100,
+          endSec: Math.round(Math.min(offsetSec + samples.length / sampleRate, offsetSec + speechEndSec + 0.12) * 100) / 100
+        }];
+      }
+
+      const valleys = [];
+      let vStart = -1;
+      for (let f = firstSpeech; f <= lastSpeech; f++) {
+        if (rmsArr[f] < ampThresh) {
+          if (vStart === -1) vStart = f;
+        } else if (vStart !== -1) {
+          const durMs = (f - vStart) * 10;
+          if (durMs >= 160) {
+            valleys.push({
+              startSec: (vStart * winSize) / sampleRate,
+              endSec: (f * winSize) / sampleRate,
+              midSec: (((vStart + f) * 0.5) * winSize) / sampleRate,
+              durMs
+            });
+          }
+          vStart = -1;
+        }
+      }
+
+      const weights = items.map(it => Math.max(3, it.text.replace(/\s+/g, '').length + 2));
+      const totalW = weights.reduce((a, b) => a + b, 0);
+      const cumW = [];
+      let acc = 0;
+      for (let i = 0; i < targetCount; i++) {
+        acc += weights[i];
+        cumW.push(acc / totalW);
+      }
+
+      const candidates = [...valleys];
+      if (candidates.length < targetCount + 2) {
+        for (let k = 1; k < targetCount; k++) {
+          const t = speechStartSec + cumW[k - 1] * totalSpeechDur;
+          candidates.push({ startSec: t - 0.04, endSec: t + 0.04, midSec: t, durMs: 100 });
+        }
+        candidates.sort((a, b) => a.midSec - b.midSec);
+      }
+
+      const K = targetCount - 1;
+      const M = candidates.length;
+
+      const valleyBonus = candidates.map(c => {
+        if (c.durMs >= minSilMs) return -3.4 - Math.min(2.8, (c.durMs - minSilMs) / 380);
+        if (c.durMs >= 280) return -1.1 * (c.durMs / minSilMs);
+        return 1.6;
+      });
+
+      const INF = 1e12;
+      const dp = Array.from({ length: K }, () => new Float64Array(M).fill(INF));
+      const parent = Array.from({ length: K }, () => new Int32Array(M).fill(-1));
+
+      for (let m = 0; m < M; m++) {
+        const expectedPos = speechStartSec + cumW[0] * totalSpeechDur;
+        const expectedDur = cumW[0] * totalSpeechDur;
+        const actualDur = candidates[m].midSec - speechStartSec;
+        if (actualDur < 0.3) continue;
+        const ratioErr = Math.abs(actualDur - expectedDur) / Math.max(0.7, expectedDur);
+        const posErr = Math.abs(candidates[m].midSec - expectedPos) / Math.max(1.2, totalSpeechDur * 0.12);
+        dp[0][m] = ratioErr * 2.2 + posErr * 1.4 + valleyBonus[m];
+      }
+
+      for (let k = 1; k < K; k++) {
+        const expectedDur = (cumW[k] - cumW[k - 1]) * totalSpeechDur;
+        const expectedPos = speechStartSec + cumW[k] * totalSpeechDur;
+        for (let m = k; m < M; m++) {
+          const posErr = Math.abs(candidates[m].midSec - expectedPos) / Math.max(1.2, totalSpeechDur * 0.12);
+          const baseCost = posErr * 1.4 + valleyBonus[m];
+          let bestVal = INF;
+          let bestPrev = -1;
+          for (let p = k - 1; p < m; p++) {
+            if (dp[k - 1][p] >= INF) continue;
+            const segDur = candidates[m].midSec - candidates[p].midSec;
+            if (segDur < 0.3) continue;
+            const ratioErr = Math.abs(segDur - expectedDur) / Math.max(0.7, expectedDur);
+            const cost = dp[k - 1][p] + ratioErr * 2.2 + baseCost;
+            if (cost < bestVal) { bestVal = cost; bestPrev = p; }
+          }
+          dp[k][m] = bestVal;
+          parent[k][m] = bestPrev;
+        }
+      }
+
+      let bestLast = -1;
+      let bestTotal = INF;
+      const lastExpected = (1 - cumW[K - 1]) * totalSpeechDur;
+      for (let m = K - 1; m < M; m++) {
+        if (dp[K - 1][m] >= INF) continue;
+        const tailDur = speechEndSec - candidates[m].midSec;
+        if (tailDur < 0.3) continue;
+        const tailErr = Math.abs(tailDur - lastExpected) / Math.max(0.7, lastExpected);
+        const total = dp[K - 1][m] + tailErr * 2.2;
+        if (total < bestTotal) { bestTotal = total; bestLast = m; }
+      }
+
+      const chosenCuts = [];
+      if (bestLast !== -1) {
+        let cur = bestLast;
+        for (let k = K - 1; k >= 0; k--) {
+          chosenCuts.unshift(candidates[cur]);
+          cur = parent[k][cur];
+        }
+      } else {
+        for (let k = 0; k < K; k++) {
+          const t = speechStartSec + cumW[k] * totalSpeechDur;
+          chosenCuts.push({ startSec: t, endSec: t, midSec: t });
+        }
+      }
+
+      const segs = [];
+      let curStart = speechStartSec;
+      for (const c of chosenCuts) {
+        segs.push({ startSec: offsetSec + curStart, endSec: offsetSec + c.startSec });
+        curStart = c.endSec;
+      }
+      segs.push({ startSec: offsetSec + curStart, endSec: offsetSec + speechEndSec });
+
+      const sliceEndSec = offsetSec + samples.length / sampleRate;
+      const pad = 0.12;
+      for (let i = 0; i < segs.length; i++) {
+        const prevEnd = i > 0 ? segs[i - 1].endSec : offsetSec;
+        const nextStart = i < segs.length - 1 ? segs[i + 1].startSec : sliceEndSec;
+        const lp = Math.min(pad, Math.max(0, (segs[i].startSec - prevEnd) * 0.45));
+        const rp = Math.min(pad, Math.max(0, (nextStart - segs[i].endSec) * 0.45));
+        segs[i].startSec = Math.round(Math.max(offsetSec, segs[i].startSec - lp) * 100) / 100;
+        segs[i].endSec = Math.round(Math.min(sliceEndSec, segs[i].endSec + rp) * 100) / 100;
+      }
+      return segs;
+    }
+
+    function runDpAlignmentAll(clearLocksFirst = false) {
+      if (!state.mergedSamples || state.flatItems.length === 0) return;
+      if (clearLocksFirst) {
+        state.segments.forEach(s => { s.locked = false; });
+        state.savedLocksById = {};
+        saveStateToStorage();
+      }
+
+      const minSilMs = Number(dom.minSilenceSlider.value);
+      const hasSpecificRanges = state.files.some(f => f.cardKey !== 'ALL');
+
+      let alignedCount = 0;
+      if (!hasSpecificRanges) {
+        const segs = alignSliceWithCharWeightedDP(state.mergedSamples, state.sampleRate, 0, state.flatItems, minSilMs);
+        state.flatItems.forEach((it, idx) => {
+          if (state.segments[idx]?.locked) { alignedCount++; return; }
+          if (segs[idx]) {
+            state.segments[idx] = { startSec: segs[idx].startSec, endSec: segs[idx].endSec, locked: false };
+            alignedCount++;
+          }
+        });
+      } else {
+        state.files.forEach(f => {
+          const sliceItems = state.flatItems.slice(f.startIdx, f.endIdx + 1);
+          if (sliceItems.length === 0) return;
+          const s0 = Math.floor(f.startOffset * state.sampleRate);
+          const s1 = Math.min(state.mergedSamples.length, Math.floor(f.endOffset * state.sampleRate));
+          const subSamples = state.mergedSamples.subarray(s0, s1);
+          const segs = alignSliceWithCharWeightedDP(subSamples, state.sampleRate, f.startOffset, sliceItems, minSilMs);
+
+          sliceItems.forEach((it, localIdx) => {
+            const gIdx = it.globalIndex;
+            if (state.segments[gIdx]?.locked) {
+              alignedCount++;
+            } else if (segs[localIdx]) {
+              state.segments[gIdx] = { startSec: segs[localIdx].startSec, endSec: segs[localIdx].endSec, locked: false };
+              alignedCount++;
+            }
+          });
+        });
+      }
+
+      const total = state.flatItems.length;
+      dom.dpStatusPill.textContent = alignedCount === total
+        ? `🎉 已完成全部 ${alignedCount} / ${total} 句靜音谷對齊`
+        : `⚡ 已對齊 ${alignedCount} / ${total} 句（其餘段落待傳音檔）`;
+
+      renderTimelineRows();
+      drawMainWaveform();
+      updateGlobalButtons();
+    }
+
+    function recalculateAfterLocked() {
+      if (!state.mergedSamples) return;
+      let lastLockedIdx = -1;
+      for (let i = state.segments.length - 1; i >= 0; i--) {
+        if (state.segments[i]?.locked && state.segments[i].endSec !== null) {
+          lastLockedIdx = i;
+          break;
+        }
+      }
+      if (lastLockedIdx === -1) {
+        showToast('💡 請先修改任一句的結束時間或點擊 🔒 鎖定錨點', true);
+        return;
+      }
+
+      const anchorSec = state.segments[lastLockedIdx].endSec;
+      const ownerFile = state.files.find(f => lastLockedIdx >= f.startIdx && lastLockedIdx <= f.endIdx);
+      const maxEndIdx = ownerFile ? ownerFile.endIdx : state.flatItems.length - 1;
+      const sliceEndSec = ownerFile ? ownerFile.endOffset : state.totalDuration;
+
+      const targetRows = state.flatItems.slice(lastLockedIdx + 1, maxEndIdx + 1);
+      if (targetRows.length === 0) {
+        showToast('💡 後續已無其他句子需要重算', true);
+        return;
+      }
+
+      const s0 = Math.floor(anchorSec * state.sampleRate);
+      const s1 = Math.min(state.mergedSamples.length, Math.floor(sliceEndSec * state.sampleRate));
+      if (s1 <= s0 + state.sampleRate * 0.25) return;
+
+      const subSamples = state.mergedSamples.subarray(s0, s1);
+      const segs = alignSliceWithCharWeightedDP(subSamples, state.sampleRate, anchorSec, targetRows, Number(dom.minSilenceSlider.value));
+
+      targetRows.forEach((r, k) => {
+        if (segs[k]) {
+          state.segments[r.globalIndex] = { startSec: segs[k].startSec, endSec: segs[k].endSec, locked: false };
+        }
+      });
+
+      renderTimelineRows();
+      drawMainWaveform();
+      showToast(`🔄 已從第 ${lastLockedIdx + 1} 句結束時間（${formatMMSS(anchorSec)}）重算後續 ${targetRows.length} 句！`);
+    }
+
+    function renderUploadedFilesStrip() {
+      dom.uploadedFilesStrip.innerHTML = '';
+      state.files.forEach((f, idx) => {
+        const pill = document.createElement('div');
+        pill.className = 'uploaded-file-pill';
+        const firstId = state.flatItems[f.startIdx]?.id || '';
+        const lastId = state.flatItems[f.endIdx]?.id || '';
+        const rangeLabel = f.cardKey === 'ALL' ? '全部句號' : `${firstId} ～ ${lastId}`;
+
+        pill.innerHTML = `
+          <span>🎵 ${escapeHtml(f.name)}</span>
+          <span class="num-font" style="color:#0F766E; background:#ECFDF5; padding:1px 8px; border-radius:999px;">${escapeHtml(rangeLabel)}</span>
+          <span class="num-font" style="color:var(--text-muted);">${formatMMSS(f.duration)}</span>
+        `;
+        dom.uploadedFilesStrip.appendChild(pill);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. 互動式 Canvas 波形預覽抽屜與試聽控制
+     * =========================================================================
+     */
+    function stopPlayback() {
+      if (state.sourceNode) {
+        try { state.sourceNode.onended = null; state.sourceNode.stop(); } catch (e) {}
+        state.sourceNode = null;
+      }
+      state.isPlaying = false;
+      state.playingRowIndex = -1;
+      document.querySelectorAll('tr.row-playing').forEach(tr => tr.classList.remove('row-playing'));
+    }
+
+    function playAudioRange(startSec, endSec, highlightRowIdx = -1) {
+      if (!state.mergedBuffer) {
+        showToast('⚠️ 請先上傳錄音檔', true);
+        return;
+      }
+      stopPlayback();
+      const s = Math.max(0, startSec);
+      const e = Math.min(state.totalDuration, endSec);
+      if (e <= s + 0.03) return;
+
+      const ctx = ensureAudioContext();
+      const src = ctx.createBufferSource();
+      src.buffer = state.mergedBuffer;
+      src.connect(ctx.destination);
+      state.sourceNode = src;
+      state.isPlaying = true;
+      state.playingRowIndex = highlightRowIdx;
+
+      if (highlightRowIdx >= 0) {
+        const tr = document.getElementById(`timeline-row-${highlightRowIdx}`);
+        if (tr) tr.classList.add('row-playing');
+      }
+
+      src.onended = () => stopPlayback();
+      src.start(0, s, e - s);
+    }
+
+    function drawMainWaveform() {
+      if (!state.mergedSamples || state.totalDuration <= 0) return;
+      const canvas = dom.mainWaveformCanvas;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(96, Math.floor(rect.height * dpr));
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(0, 0, w, h);
+
+      state.segments.forEach((seg, idx) => {
+        if (!seg || seg.startSec === null || seg.endSec === null) return;
+        const x0 = (seg.startSec / state.totalDuration) * w;
+        const x1 = (seg.endSec / state.totalDuration) * w;
+        ctx.fillStyle = idx === state.selectedRowIndex
+          ? 'rgba(255, 183, 178, 0.38)'
+          : (idx % 2 === 0 ? 'rgba(181, 234, 215, 0.25)' : 'rgba(189, 224, 254, 0.22)');
+        ctx.fillRect(x0, 0, Math.max(1, x1 - x0), h);
+      });
+
+      const bars = Math.floor(w / 2);
+      const step = Math.max(1, Math.floor(state.mergedSamples.length / bars));
+      ctx.fillStyle = '#52B788';
+      for (let b = 0; b < bars; b++) {
+        let peak = 0;
+        const base = b * step;
+        for (let j = 0; j < step && base + j < state.mergedSamples.length; j++) {
+          const a = Math.abs(state.mergedSamples[base + j]);
+          if (a > peak) peak = a;
+        }
+        const barH = Math.max(2, peak * (h * 0.85));
+        ctx.fillRect(b * 2, (h - barH) / 2, 1.5, barH);
+      }
+
+      state.segments.forEach((seg, idx) => {
+        if (!seg || seg.endSec === null) return;
+        const cx = (seg.endSec / state.totalDuration) * w;
+        ctx.strokeStyle = idx === state.selectedRowIndex ? '#E11D48' : 'rgba(100, 116, 139, 0.45)';
+        ctx.lineWidth = idx === state.selectedRowIndex ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, h);
+        ctx.stroke();
+      });
+
+      const selItem = state.flatItems[state.selectedRowIndex];
+      const selSeg = state.segments[state.selectedRowIndex];
+      if (selItem && selSeg && selSeg.endSec !== null) {
+        dom.waveHeaderLabel.textContent = `🔍 波形切點預覽｜目前選定：#${state.selectedRowIndex + 1} [${selItem.id}] 結束點 ${formatMMSS(selSeg.endSec)}（點擊波形可直接改切點）`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. 互動式時間軸表格渲染
+     * =========================================================================
+     */
+    function renderUnitFilterPills() {
+      dom.unitFilterPills.innerHTML = '';
+      const pills = [
+        { key: 'ALL', label: `全部 (${state.flatItems.length})` },
+        ...state.units.map(u => ({ key: u.unitKey, label: `${u.title} (${u.items.length})` }))
+      ];
+      pills.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `clay-btn btn-xs ${state.activeFilterUnit === p.key ? 'btn-pink' : ''}`;
+        btn.textContent = p.label;
+        btn.dataset.filterUnit = p.key;
+        dom.unitFilterPills.appendChild(btn);
+      });
+    }
+
+    function nudgeRowEndTime(index, deltaSec) {
+      const seg = state.segments[index];
+      if (!seg) return;
+      const cur = seg.endSec ?? 0;
+      const nextVal = Math.round(Math.max(0, cur + deltaSec) * 100) / 100;
+      seg.endSec = nextVal;
+      seg.locked = true;
+      if (index + 1 < state.segments.length && state.segments[index + 1].startSec !== null) {
+        state.segments[index + 1].startSec = nextVal;
+      }
+      state.selectedRowIndex = index;
+      renderTimelineRows();
+      drawMainWaveform();
+      saveStateToStorage();
+    }
+
+    function mergeRowWithNext(index) {
+      if (index >= state.segments.length - 1) return;
+      const cur = state.segments[index];
+      const nxt = state.segments[index + 1];
+      if (cur.startSec === null || nxt.endSec === null) return;
+
+      cur.endSec = nxt.endSec;
+      cur.locked = true;
+      for (let i = index + 1; i < state.segments.length - 1; i++) {
+        state.segments[i] = { ...state.segments[i + 1] };
+      }
+      state.segments[state.segments.length - 1] = { startSec: null, endSec: null, locked: false };
+      renderTimelineRows();
+      drawMainWaveform();
+      saveStateToStorage();
+      showToast(`🔗 已將第 ${index + 2} 句音訊併入第 ${index + 1} 句`);
+    }
+
+    function splitRowAtMidpoint(index) {
+      const cur = state.segments[index];
+      if (cur.startSec === null || cur.endSec === null || cur.endSec <= cur.startSec + 0.25) return;
+      const mid = Math.round(((cur.startSec + cur.endSec) / 2) * 100) / 100;
+
+      for (let i = state.segments.length - 1; i > index + 1; i--) {
+        state.segments[i] = { ...state.segments[i - 1] };
+      }
+      state.segments[index + 1] = { startSec: mid, endSec: cur.endSec, locked: true };
+      cur.endSec = mid;
+      cur.locked = true;
+      renderTimelineRows();
+      drawMainWaveform();
+      saveStateToStorage();
+      showToast(`✂️ 已從 ${formatMMSS(mid)} 將第 ${index + 1} 句切開為兩段`);
+    }
+
+    function renderTimelineRows() {
+      const total = state.flatItems.length;
+      const frag = document.createDocumentFragment();
+
+      state.flatItems.forEach((it, idx) => {
+        if (state.activeFilterUnit !== 'ALL' && it.unitKey !== state.activeFilterUnit) return;
+        const seg = state.segments[idx] || { startSec: null, endSec: null, locked: false };
+        const { folderName, batchNum } = getFolderInfoForIndex(idx, total);
+        const batchColorClass = batchNum > 1 ? `b${((batchNum - 1) % 4) + 1}` : '';
+
+        const tr = document.createElement('tr');
+        tr.id = `timeline-row-${idx}`;
+        if (seg.locked) tr.classList.add('row-locked');
+
+        tr.innerHTML = `
+          <td class="num-font" style="color:var(--text-soft); font-weight:700;">${idx + 1}</td>
+          <td><span class="folder-pill num-font ${batchColorClass}">${folderName ? folderName : '根目錄'}</span></td>
+          <td><input type="text" class="inline-edit-id" data-idx="${idx}" value="${escapeHtml(it.id)}" title="可直接編輯匯出檔名" /></td>
+          <td><input type="text" class="inline-edit-text" data-idx="${idx}" value="${escapeHtml(it.text)}" title="可直接編輯旁白文字" /></td>
+          <td class="num-font" style="font-size:14.5px; color:var(--text-muted);">${formatMMSS(seg.startSec) || '--:--.--'}</td>
+          <td>
+            <div class="end-time-box">
+              <input type="text" class="end-time-input" data-idx="${idx}" value="${formatMMSS(seg.endSec)}" placeholder="--:--.--" />
+              <button type="button" class="nudge-btn" data-nudge-idx="${idx}" data-nudge-val="-0.05" title="提早 0.05 秒">-0.05</button>
+              <button type="button" class="nudge-btn" data-nudge-idx="${idx}" data-nudge-val="0.05" title="延後 0.05 秒">+0.05</button>
+            </div>
+          </td>
+          <td><span class="state-badge ${seg.locked ? 'locked' : 'auto'}" data-toggle-lock="${idx}" title="點擊切換鎖定/自動">${seg.locked ? '🔒 鎖定' : '🔓 自動'}</span></td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="clay-btn btn-sky btn-xs" data-row-act="play" data-idx="${idx}">▶ 試聽</button>
+              <button type="button" class="clay-btn btn-mint btn-xs" data-row-act="wave" data-idx="${idx}">🔍 波形</button>
+              <button type="button" class="clay-btn btn-cream btn-xs" data-row-act="merge" data-idx="${idx}">🔗 合併</button>
+              <button type="button" class="clay-btn btn-lavender btn-xs" data-row-act="split" data-idx="${idx}">✂️ 切開</button>
+            </div>
+          </td>
+        `;
+        frag.appendChild(tr);
+      });
+
+      dom.timelineTableBody.innerHTML = '';
+      if (total === 0) {
+        dom.timelineTableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">請先在步驟 1 貼上或匯入旁白文字檔</td></tr>`;
+      } else {
+        dom.timelineTableBody.appendChild(frag);
+      }
+    }
+
+    function updateGlobalButtons() {
+      const hasAudio = Boolean(state.mergedBuffer);
+      const hasValidSeg = state.segments.some(s => s && s.startSec !== null && s.endSec !== null && s.endSec > s.startSec);
+      dom.btnClearAllAudio.disabled = !hasAudio;
+      dom.btnRunDpAgain.disabled = !hasAudio || state.flatItems.length === 0;
+      dom.btnRecalcAfterLocked.disabled = !hasAudio || state.flatItems.length === 0;
+      dom.btnUnlockAll.disabled = !hasAudio || !state.segments.some(s => s && s.locked);
+      dom.btnPlayBoundary.disabled = !hasAudio;
+      dom.btnExportZip.disabled = !hasValidSeg;
+      dom.btnCopyTimelineSummary.disabled = !hasValidSeg;
+    }
+
+    /**
+     * =========================================================================
+     * 10. 純前端離線 CRC-32 UTF-8 ZIP 壓縮器（支援 batch_01/xxx.mp3 子資料夾）
+     * =========================================================================
+     */
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        table[i] = c;
+      }
+      return table;
+    })();
+
+    function computeCrc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = (crc >>> 8) ^ CRC32_TABLE[(crc ^ bytes[i]) & 0xFF];
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildUtf8ZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      const now = new Date();
+      const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+      const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const data = entry.data;
+        const crc = computeCrc32(data);
+        const size = data.length;
+
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+        localParts.push(new Uint8Array(lh), data);
+
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+        centralParts.push(new Uint8Array(ch));
+
+        offset += lh.byteLength + size;
+      }
+
+      const cdOffset = offset;
+      let cdSize = 0;
+      for (const c of centralParts) cdSize += c.length;
+
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, cdOffset, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: 'application/zip' });
+    }
+
+    async function exportAllClipsAsZip() {
+      if (!state.mergedSamples) return;
+      const fmt = dom.exportFormatSelect.value || 'mp3';
+      const validList = [];
+      state.flatItems.forEach((it, idx) => {
+        const seg = state.segments[idx];
+        if (seg && seg.startSec !== null && seg.endSec !== null && seg.endSec > seg.startSec) {
+          validList.push({ idx, id: it.id, startSec: seg.startSec, endSec: seg.endSec });
+        }
+      });
+
+      if (validList.length === 0) {
+        showToast('⚠️ 尚無有效的切分音訊片段可匯出', true);
+        return;
+      }
+
+      dom.btnExportZip.disabled = true;
+      dom.zipProgressTrack.style.display = 'block';
+      dom.zipProgressFill.style.width = '5%';
+
+      try {
+        const zipEntries = [];
+        const totalValid = validList.length;
+
+        for (let k = 0; k < totalValid; k++) {
+          const item = validList[k];
+          let bytes = null;
+          let actualExt = fmt;
+
+          if (fmt === 'mp3') {
+            bytes = sliceMp3FramesForRange(item.startSec, item.endSec);
+          }
+          if (!bytes) {
+            const s0 = Math.max(0, Math.floor(item.startSec * state.sampleRate));
+            const s1 = Math.min(state.mergedSamples.length, Math.floor(item.endSec * state.sampleRate));
+            bytes = encodeWav16Bit(state.mergedSamples.subarray(s0, s1), state.sampleRate);
+            actualExt = 'wav';
+          }
+
+          const { folderName } = getFolderInfoForIndex(k, totalValid);
+          const zipEntryPath = folderName ? `${folderName}/${item.id}.${actualExt}` : `${item.id}.${actualExt}`;
+
+          zipEntries.push({ name: zipEntryPath, data: bytes });
+          if (k % 15 === 0) {
+            dom.zipProgressFill.style.width = `${Math.round(((k + 1) / totalValid) * 90)}%`;
+            await new Promise(r => setTimeout(r, 0));
+          }
+        }
+
+        dom.zipProgressFill.style.width = '100%';
+        const blob = buildUtf8ZipBlob(zipEntries);
+        let zipName = (dom.zipFilenameInput.value || 'narration-clips-v5.zip').trim();
+        if (!zipName.toLowerCase().endsWith('.zip')) zipName += '.zip';
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = zipName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const limit = Math.max(0, Math.floor(Number(state.folderLimit) || 0));
+        const folderMsg = limit > 0 ? `（已自動分為 ${Math.ceil(totalValid / limit)} 個資料夾）` : '';
+        showToast(`🎉 已成功打包下載 ${totalValid} 個音檔${folderMsg}！`);
+      } finally {
+        dom.btnExportZip.disabled = false;
+        setTimeout(() => {
+          dom.zipProgressTrack.style.display = 'none';
+          dom.zipProgressFill.style.width = '0%';
+        }, 800);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 11. 事件綁定與啟動初始化
+     * =========================================================================
+     */
+    function readScriptFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.rawText = String(reader.result || '');
+        dom.rawScriptTextarea.value = state.rawText;
+        refreshParsedScript(false);
+        showToast(`📂 已匯入「${file.name}」（共 ${state.flatItems.length} 句）`);
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function initApp() {
+      const hasSaved = loadStateFromStorage();
+      if (!hasSaved || !state.rawText.trim()) {
+        state.rawText = SAMPLE_SCRIPT_V5;
+      }
+
+      applyDarkMode(state.darkMode);
+      dom.rawScriptTextarea.value = state.rawText;
+      dom.autoPrefixInput.value = state.autoPrefix;
+      dom.chunkMinInput.value = String(state.chunkMinChars);
+      dom.chunkMaxInput.value = String(state.chunkMaxChars);
+      dom.folderLimitInput.value = String(state.folderLimit);
+      dom.folderPrefixInput.value = state.folderPrefix;
+      dom.zipFilenameInput.value = state.zipFilename;
+
+      dom.splitModeGroup.querySelectorAll('.mode-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.splitMode === state.splitMode);
+      });
+
+      dom.pauseSelectorBar.querySelectorAll('.pause-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pause === state.pauseMode);
+      });
+
+      refreshParsedScript(false);
+
+      // 雙分頁導覽與小問號跳轉
+      dom.tabBtnWorkspace.addEventListener('click', () => switchPage('workspace'));
+      dom.tabBtnGuide.addEventListener('click', () => switchPage('guide'));
+      dom.btnExplainPrefix.addEventListener('click', () => switchPage('guide', 'glossaryCardPrefix'));
+      dom.btnBackToWorkspaceTop.addEventListener('click', () => switchPage('workspace'));
+      dom.btnBackToWorkspaceBottom.addEventListener('click', () => switchPage('workspace'));
+
+      // 👁️ 生稿預覽彈窗事件
+      dom.btnCloseModalTop.addEventListener('click', closeScriptPreviewModal);
+      dom.btnCloseModalBottom.addEventListener('click', closeScriptPreviewModal);
+      dom.scriptPreviewModal.addEventListener('click', (e) => {
+        if (e.target === dom.scriptPreviewModal) closeScriptPreviewModal();
+      });
+      dom.btnCopyFromModal.addEventListener('click', async () => {
+        if (!state.modalCardKey) return;
+        const cardData = getCardDataByKey(state.modalCardKey);
+        if (!cardData) return;
+        await copyTextToClipboard(cardData.scriptText);
+        state.copiedCardKeys.add(state.modalCardKey);
+        renderV1CardsGrid();
+        showToast(`✅ 已複製「${cardData.title}」生稿！`);
+        closeScriptPreviewModal();
+      });
+
+      // 字體縮放與深色外框切換
+      const applyFontScale = (scale, activeBtn) => {
+        document.documentElement.style.setProperty('--font-scale', String(scale));
+        [dom.btnFontDown, dom.btnFontReset, dom.btnFontUp].forEach(b => b.classList.remove('active'));
+        activeBtn.classList.add('active');
+      };
+      dom.btnFontDown.addEventListener('click', () => applyFontScale(0.9, dom.btnFontDown));
+      dom.btnFontReset.addEventListener('click', () => applyFontScale(1.0, dom.btnFontReset));
+      dom.btnFontUp.addEventListener('click', () => applyFontScale(1.12, dom.btnFontUp));
+
+      dom.btnToggleDark.addEventListener('click', () => {
+        applyDarkMode(!state.darkMode);
+        saveStateToStorage();
+      });
+
+      // 重設全部（絕不呼叫 confirm）
+      dom.btnResetAll.addEventListener('click', () => {
+        stopPlayback();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.rawText = '';
+        state.autoPrefix = 'clip_';
+        state.splitMode = 'chunk';
+        state.chunkMinChars = 3000;
+        state.chunkMaxChars = 3300;
+        state.pauseMode = 'double';
+        state.folderLimit = 98;
+        state.folderPrefix = 'batch';
+        state.zipFilename = 'narration-clips-v5.zip';
+        state.savedLocksById = {};
+        state.copiedCardKeys.clear();
+        state.files = [];
+
+        dom.rawScriptTextarea.value = '';
+        dom.autoPrefixInput.value = 'clip_';
+        dom.chunkMinInput.value = '3000';
+        dom.chunkMaxInput.value = '3300';
+        dom.folderLimitInput.value = '98';
+        dom.folderPrefixInput.value = 'batch';
+        dom.zipFilenameInput.value = 'narration-clips-v5.zip';
+
+        dom.splitModeGroup.querySelectorAll('.mode-pill-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.splitMode === 'chunk');
+        });
+        dom.pauseSelectorBar.querySelectorAll('.pause-choice-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pause === 'double');
+        });
+
+        rebuildMergedAudioAndAlign();
+        refreshParsedScript(false);
+        showToast('🗑️ 已重設全部內容與本機快取！');
+      });
+
+      // 步驟 1 事件
+      dom.rawScriptTextarea.addEventListener('input', () => {
+        state.rawText = dom.rawScriptTextarea.value;
+        refreshParsedScript(true);
+      });
+
+      dom.autoPrefixInput.addEventListener('input', () => {
+        state.autoPrefix = dom.autoPrefixInput.value;
+        refreshParsedScript(true);
+      });
+
+      dom.btnImportScript.addEventListener('click', () => dom.scriptFileInput.click());
+      dom.scriptFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) { readScriptFile(e.target.files[0]); e.target.value = ''; }
+      });
+
+      dom.scriptDropWrapper.addEventListener('dragover', (e) => { e.preventDefault(); dom.scriptDropWrapper.classList.add('dragover'); });
+      dom.scriptDropWrapper.addEventListener('dragleave', () => dom.scriptDropWrapper.classList.remove('dragover'));
+      dom.scriptDropWrapper.addEventListener('drop', (e) => {
+        e.preventDefault(); dom.scriptDropWrapper.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) readScriptFile(e.dataTransfer.files[0]);
+      });
+
+      dom.btnLoadSample.addEventListener('click', () => {
+        state.rawText = SAMPLE_SCRIPT_V5;
+        dom.rawScriptTextarea.value = state.rawText;
+        refreshParsedScript(false);
+        showToast('✨ 已載入範例逐字稿！');
+      });
+
+      dom.btnClearScript.addEventListener('click', () => {
+        state.rawText = '';
+        dom.rawScriptTextarea.value = '';
+        refreshParsedScript(false);
+        showToast('🧹 已清空旁白內容');
+      });
+
+      // 步驟 2 分段模式、字數上下限、長停強度與 V1 卡片按鈕事件
+      dom.splitModeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.mode-pill-btn');
+        if (!btn) return;
+        state.splitMode = btn.dataset.splitMode;
+        dom.splitModeGroup.querySelectorAll('.mode-pill-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderV1CardsGrid();
+        saveStateToStorage();
+      });
+
+      dom.chunkMinInput.addEventListener('change', () => {
+        state.chunkMinChars = Math.max(300, Number(dom.chunkMinInput.value) || 3000);
+        if (state.chunkMaxChars <= state.chunkMinChars) {
+          state.chunkMaxChars = state.chunkMinChars + 300;
+          dom.chunkMaxInput.value = String(state.chunkMaxChars);
+        }
+        renderV1CardsGrid();
+        saveStateToStorage();
+      });
+
+      dom.chunkMaxInput.addEventListener('change', () => {
+        state.chunkMaxChars = Math.max(state.chunkMinChars + 100, Number(dom.chunkMaxInput.value) || 3300);
+        dom.chunkMaxInput.value = String(state.chunkMaxChars);
+        renderV1CardsGrid();
+        saveStateToStorage();
+      });
+
+      dom.pauseSelectorBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pause-choice-btn');
+        if (!btn) return;
+        state.pauseMode = btn.dataset.pause;
+        dom.pauseSelectorBar.querySelectorAll('.pause-choice-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderV1CardsGrid();
+        saveStateToStorage();
+      });
+
+      dom.v1CardsGrid.addEventListener('click', async (e) => {
+        const copyBtn = e.target.closest('button[data-card-copy]');
+        if (copyBtn) {
+          const cardKey = copyBtn.dataset.cardCopy;
+          const cardData = getCardDataByKey(cardKey);
+          if (!cardData) return;
+          await copyTextToClipboard(cardData.scriptText);
+          state.copiedCardKeys.add(cardKey);
+          renderV1CardsGrid();
+          showToast(`✅ 已複製「${cardData.title}」生稿（${cardData.charCount.toLocaleString()} 字）！`);
+          return;
+        }
+
+        const eyeBtn = e.target.closest('button[data-card-preview]');
+        if (eyeBtn) {
+          openScriptPreviewModal(eyeBtn.dataset.cardPreview);
+          return;
+        }
+
+        const uploadBtn = e.target.closest('button[data-card-upload]');
+        if (uploadBtn) {
+          const cardData = getCardDataByKey(uploadBtn.dataset.cardUpload);
+          if (cardData) {
+            state.pendingUploadCard = cardData;
+            dom.singleCardAudioInput.click();
+          }
+        }
+      });
+
+      dom.singleCardAudioInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0 && state.pendingUploadCard) {
+          handleIncomingAudioFiles(e.target.files, state.pendingUploadCard);
+          state.pendingUploadCard = null;
+          e.target.value = '';
+        }
+      });
+
+      dom.btnCopyAllScript.addEventListener('click', async () => {
+        if (state.flatItems.length === 0) return;
+        const allText = formatItemsWithElevenV4Pause(state.flatItems);
+        await copyTextToClipboard(allText);
+        showToast(`✅ 已複製全部 ${state.flatItems.length} 句 Eleven v4 長停生稿！`);
+      });
+
+      dom.btnDownloadScriptTxt.addEventListener('click', () => {
+        if (state.flatItems.length === 0) return;
+        buildSentenceBoundaryChunks();
+        const content = state.chunks.map(ch => `==================== ${ch.title} ====================\n\n${ch.scriptText}`).join('\n\n\n');
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Eleven_v4_防當機3000-3300字分段生稿.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('💾 已下載防當機分段生稿 (.txt)');
+      });
+
+      // 步驟 3 整批音檔上傳與 DP 校準
+      dom.batchAudioDropzone.addEventListener('click', () => dom.batchAudioInput.click());
+      dom.batchAudioInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) { handleIncomingAudioFiles(e.target.files); e.target.value = ''; }
+      });
+      dom.batchAudioDropzone.addEventListener('dragover', (e) => { e.preventDefault(); dom.batchAudioDropzone.classList.add('dragover'); });
+      dom.batchAudioDropzone.addEventListener('dragleave', () => dom.batchAudioDropzone.classList.remove('dragover'));
+      dom.batchAudioDropzone.addEventListener('drop', (e) => {
+        e.preventDefault(); dom.batchAudioDropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) handleIncomingAudioFiles(e.dataTransfer.files);
+      });
+
+      dom.btnClearAllAudio.addEventListener('click', () => {
+        stopPlayback();
+        state.files = [];
+        rebuildMergedAudioAndAlign();
+        state.segments = state.flatItems.map(() => ({ startSec: null, endSec: null, locked: false }));
+        dom.dpStatusPill.textContent = '⏳ 等待上傳音檔';
+        renderTimelineRows();
+        showToast('🗑️ 已清空全部音檔');
+      });
+
+      dom.minSilenceSlider.addEventListener('input', () => {
+        dom.minSilenceLabel.textContent = `${dom.minSilenceSlider.value} ms`;
+        runDpAlignmentAll(false);
+      });
+
+      dom.btnRunDpAgain.addEventListener('click', () => {
+        runDpAlignmentAll(false);
+        showToast('🎯 已重新自動校準對齊！');
+      });
+
+      dom.btnRecalcAfterLocked.addEventListener('click', recalculateAfterLocked);
+
+      dom.btnUnlockAll.addEventListener('click', () => {
+        state.segments.forEach(s => { s.locked = false; });
+        state.savedLocksById = {};
+        renderTimelineRows();
+        updateGlobalButtons();
+        saveStateToStorage();
+        showToast('🔓 已解除全部時間鎖定');
+      });
+
+      dom.btnPlayBoundary.addEventListener('click', () => {
+        const seg = state.segments[state.selectedRowIndex];
+        if (seg && seg.endSec !== null) {
+          playAudioRange(seg.endSec - 1.5, seg.endSec + 1.5, state.selectedRowIndex);
+        }
+      });
+
+      dom.mainWaveformCanvas.addEventListener('click', (e) => {
+        if (!state.mergedSamples || state.totalDuration <= 0) return;
+        const rect = dom.mainWaveformCanvas.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const clickSec = Math.round(ratio * state.totalDuration * 100) / 100;
+
+        const idx = state.selectedRowIndex;
+        const seg = state.segments[idx];
+        if (seg && seg.startSec !== null && clickSec > seg.startSec + 0.15) {
+          seg.endSec = clickSec;
+          seg.locked = true;
+          if (idx + 1 < state.segments.length && state.segments[idx + 1].startSec !== null) {
+            state.segments[idx + 1].startSec = clickSec;
+          }
+          renderTimelineRows();
+          drawMainWaveform();
+          saveStateToStorage();
+          playAudioRange(clickSec - 1.5, clickSec + 1.5, idx);
+        }
+      });
+
+      dom.unitFilterPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-filter-unit]');
+        if (!btn) return;
+        state.activeFilterUnit = btn.dataset.filterUnit;
+        renderUnitFilterPills();
+        renderTimelineRows();
+      });
+
+      dom.timelineTableBody.addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[id^="timeline-row-"]');
+        if (tr) {
+          const rowIdx = Number(tr.id.replace('timeline-row-', ''));
+          if (!Number.isNaN(rowIdx) && state.selectedRowIndex !== rowIdx) {
+            state.selectedRowIndex = rowIdx;
+            drawMainWaveform();
+          }
+        }
+
+        const nudgeBtn = e.target.closest('button[data-nudge-idx]');
+        if (nudgeBtn) {
+          nudgeRowEndTime(Number(nudgeBtn.dataset.nudgeIdx), Number(nudgeBtn.dataset.nudgeVal));
+          return;
+        }
+
+        const lockBadge = e.target.closest('[data-toggle-lock]');
+        if (lockBadge) {
+          const idx = Number(lockBadge.dataset.toggleLock);
+          state.segments[idx].locked = !state.segments[idx].locked;
+          renderTimelineRows();
+          updateGlobalButtons();
+          saveStateToStorage();
+          return;
+        }
+
+        const actBtn = e.target.closest('button[data-row-act]');
+        if (!actBtn) return;
+        const idx = Number(actBtn.dataset.idx);
+        const act = actBtn.dataset.rowAct;
+        const seg = state.segments[idx];
+
+        if (act === 'play') {
+          if (state.isPlaying && state.playingRowIndex === idx) stopPlayback();
+          else if (seg && seg.startSec !== null && seg.endSec !== null) playAudioRange(seg.startSec, seg.endSec, idx);
+        } else if (act === 'wave') {
+          state.selectedRowIndex = idx;
+          dom.waveformBox.style.display = 'block';
+          drawMainWaveform();
+          dom.waveformBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (seg && seg.endSec !== null) playAudioRange(seg.endSec - 1.5, seg.endSec + 1.5, idx);
+        } else if (act === 'merge') {
+          mergeRowWithNext(idx);
+        } else if (act === 'split') {
+          splitRowAtMidpoint(idx);
+        }
+      });
+
+      dom.timelineTableBody.addEventListener('change', (e) => {
+        const idx = Number(e.target.dataset.idx);
+        if (e.target.classList.contains('inline-edit-id')) {
+          const newId = e.target.value.trim().replace(/[\\/:*?"<>|\s]+/g, '_');
+          if (newId) state.flatItems[idx].id = newId;
+          renderV1CardsGrid();
+          saveStateToStorage();
+        } else if (e.target.classList.contains('inline-edit-text')) {
+          state.flatItems[idx].text = e.target.value.trim();
+          renderV1CardsGrid();
+          saveStateToStorage();
+        } else if (e.target.classList.contains('end-time-input')) {
+          const val = parseFlexibleTime(e.target.value);
+          if (!Number.isNaN(val) && val !== null) {
+            state.segments[idx].endSec = val;
+            state.segments[idx].locked = true;
+            if (idx + 1 < state.segments.length && state.segments[idx + 1].startSec !== null) {
+              state.segments[idx + 1].startSec = val;
+            }
+            renderTimelineRows();
+            drawMainWaveform();
+            saveStateToStorage();
+          }
+        }
+      });
+
+      dom.timelineTableBody.addEventListener('keydown', (e) => {
+        if (!e.target.classList.contains('end-time-input')) return;
+        const idx = Number(e.target.dataset.idx);
+
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = parseFlexibleTime(e.target.value);
+          if (!Number.isNaN(val) && val !== null) {
+            state.segments[idx].endSec = val;
+            state.segments[idx].locked = true;
+            if (idx + 1 < state.segments.length && state.segments[idx + 1].startSec !== null) {
+              state.segments[idx + 1].startSec = val;
+            }
+            renderTimelineRows();
+            drawMainWaveform();
+            saveStateToStorage();
+            const seg = state.segments[idx];
+            if (seg.startSec !== null) playAudioRange(seg.startSec, seg.endSec, idx);
+          }
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const delta = e.key === 'ArrowUp' ? 0.05 : -0.05;
+          nudgeRowEndTime(idx, delta);
+          const inp = document.querySelector(`input.end-time-input[data-idx="${idx}"]`);
+          if (inp) inp.focus();
+        }
+      });
+
+      // 步驟 4 分夾設定與 ZIP 匯出
+      dom.folderLimitInput.addEventListener('input', () => {
+        state.folderLimit = Math.max(0, Math.floor(Number(dom.folderLimitInput.value) || 0));
+        updateFolderDistributionPreview();
+        renderTimelineRows();
+        saveStateToStorage();
+      });
+
+      dom.folderPrefixInput.addEventListener('input', () => {
+        state.folderPrefix = dom.folderPrefixInput.value;
+        updateFolderDistributionPreview();
+        renderTimelineRows();
+        saveStateToStorage();
+      });
+
+      dom.zipFilenameInput.addEventListener('input', () => {
+        state.zipFilename = dom.zipFilenameInput.value;
+        saveStateToStorage();
+      });
+
+      dom.btnCopyTimelineSummary.addEventListener('click', async () => {
+        const total = state.flatItems.length;
+        const lines = state.flatItems.map((it, idx) => {
+          const s = state.segments[idx];
+          const { folderName } = getFolderInfoForIndex(idx, total);
+          return `${folderName ? folderName + '/' : ''}${it.id}\t${formatMMSS(s?.startSec)}\t${formatMMSS(s?.endSec)}\t${it.text}`;
+        });
+        await copyTextToClipboard(lines.join('\n'));
+        showToast('📋 已複製含分夾路徑的時間軸摘要表！');
+      });
+
+      dom.btnExportZip.addEventListener('click', exportAllClipsAsZip);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
