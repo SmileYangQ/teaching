@@ -453,6 +453,39 @@ section.dp .part{padding:14px 56px 0}
 .dp .ctrl .mute.on{background:#d6361f;color:#fff;border-color:#d6361f}
 
 /* ===== v3 版面：標題列在上、題目、教學動畫（最大）、字幕＋播放鈕在下；段落按鈕收進左側抽屜 ===== */
+section.dp{overflow:visible}
+.dp .pract{max-height:none!important;overflow:visible!important}
+.dp .game .ghead{display:none!important}
+.dp .hint .hl{display:block;margin:6px 0}
+#gfloat{position:fixed;left:0;top:28%;z-index:44;display:none;--k:1;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+#gfloat.on{display:block}
+#gfh{width:calc(72px*var(--k));height:calc(66px*var(--k));min-width:44px;min-height:40px;padding:0;border-radius:0 16px 16px 0;border:3px solid #c96a0a;border-left:0;background:#fff7ec;font-size:calc(38px*var(--k));line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#gfl{display:none;position:absolute;top:0;left:calc(100% + 8px);width:calc(540px*var(--k));background:#fff;border:3px solid #e7c9a0;border-radius:18px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);flex-direction:column;gap:10px}
+#gfloat.open #gfl{display:flex}
+#gfl .gft{display:flex;justify-content:space-between;align-items:center;font-size:calc(34px*var(--k));font-weight:700;color:#2a2730}
+#gfl .gft span{color:#e0442f}
+#gfl .gfd{display:flex;flex-wrap:wrap;gap:6px}
+#gfl .gd{width:calc(46px*var(--k));height:calc(46px*var(--k));min-width:26px;min-height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #e7c9a0;background:#fff7ec;font-size:calc(24px*var(--k));font-weight:700}
+#gfl .gd.ok{background:#e0442f;color:#fff;border-color:#e0442f}
+#gfl .gd.mid{background:#f39a2b;color:#fff;border-color:#f39a2b}
+#gfl .gd.cur{border-color:#1d4f8b;border-width:3px}
+#gfl .gfa{font-size:calc(26px*var(--k));color:#2a2730}
+#gfl .gfa input{transform:scale(1.5);margin-right:10px}
+#gfl button{font:inherit;font-size:calc(30px*var(--k));padding:8px 16px;border-radius:14px;border:3px solid #1d4f8b;background:#fff;color:#1d4f8b;cursor:pointer;text-align:left}
+.dp .cap .capin{display:block}
+#segfloat{position:fixed;z-index:44;display:none;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif;--k:1}
+#segfloat.on{display:block}
+#sfh{width:calc(88px*var(--k));height:calc(66px*var(--k));min-width:50px;min-height:40px;padding:0;border-radius:calc(16px*var(--k));border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;font-size:calc(46px*var(--k));line-height:1;cursor:grab;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#sfh:active{cursor:grabbing}
+#sfl{display:none;position:absolute;top:0;width:calc(400px*var(--k));max-height:80vh;overflow:auto;background:#fff;border:3px solid #e7c9a0;border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.35);flex-direction:column;gap:8px}
+#segfloat.open #sfl{display:flex}
+#segfloat.l #sfl{right:calc(100% + 10px)}
+#segfloat.r #sfl{left:calc(100% + 10px)}
+#sfl button{font:inherit;font-size:calc(30px*var(--k));text-align:left;white-space:normal;line-height:1.3;padding:8px 14px;border-radius:12px;border:2px solid #e7c9a0;background:#fff7ec;color:#2a2730;cursor:pointer}
+#sfl button.on{background:#f39a2b;color:#fff;border-color:#f39a2b}
+#sfl button.pr{border-color:#e0442f;color:#c0301c}
+#sfl button.pr.on{background:#e0442f;color:#fff}
+#fr{z-index:16}
 section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .dp .phead{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:16px;height:54px;margin:0}
 .dp .phead>div{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:nowrap;min-width:0}
@@ -461,23 +494,37 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .dp .prog{display:none!important}
 .dp .menub{flex:none;font-size:34px;line-height:1;min-width:64px;height:50px;padding:0 14px;border-radius:14px;border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer}
 .dp .vid{padding:0;border:0;background:none;box-shadow:none;margin:0;border-radius:0}
-.dp .vid .segs{position:absolute;left:0;top:70px;z-index:30;width:340px;max-height:880px;overflow:auto;flex-direction:column;flex-wrap:nowrap;gap:8px;padding:14px;margin:0;background:#fff;border:3px solid #e7c9a0;border-left:0;border-radius:0 22px 22px 0;box-shadow:6px 8px 26px rgba(0,0,0,.3);transform:translateX(-110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.dp .vid .segs{display:none!important;position:absolute;left:0;top:70px;z-index:30;width:340px;max-height:880px;overflow:auto;flex-direction:column;flex-wrap:nowrap;gap:8px;padding:14px;margin:0;background:#fff;border:3px solid #e7c9a0;border-left:0;border-radius:0 22px 22px 0;box-shadow:6px 8px 26px rgba(0,0,0,.3);transform:translateX(-110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
 .dp .vid.segopen .segs{transform:none;visibility:visible;transition:transform .22s}
 .dp .vid .segs button{width:100%;text-align:left;font-size:28px;min-height:60px;white-space:normal;line-height:1.3}
-.dp .vid .vbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:70px minmax(0,1fr) 128px;row-gap:8px;column-gap:0;height:1004px}
-.dp .vbox>.vq{grid-column:1/3;grid-row:1;font-size:42px;line-height:1.45;margin:0;padding:4px 18px;white-space:nowrap;overflow:hidden;align-items:center}
+.dp .vid .vbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:76px minmax(0,1fr) 140px;row-gap:8px;column-gap:0;height:984px}
+.dp .vbox>.vq{grid-column:1/3;grid-row:1;font-size:48px;line-height:1.45;margin:0;padding:4px 18px;white-space:nowrap;overflow:hidden;align-items:center}
 .dp .vbox>.vq[hidden]{display:flex!important;visibility:hidden}
 .dp .vbox>.stagebox{grid-column:1/3;grid-row:2;min-height:0;height:100%;align-self:stretch;display:block}
 .dp .vbox .stage{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
-.dp .vbox>.cap{grid-column:1;grid-row:3;font-size:42px;line-height:1.35;margin:0;height:128px;min-height:0;overflow:hidden;padding:8px 16px;display:block}
+.dp .vbox>.cap{display:flex;align-items:center;justify-content:center;text-align:center;grid-column:1/3;grid-row:3;font-size:48px;line-height:1.3;margin:0;height:140px;min-height:0;overflow:hidden;padding:8px 16px}
 .dp .vbox>.endcard{grid-column:1/3;grid-row:2;align-self:end;justify-self:center;z-index:6;margin:0 0 16px;font-size:30px}
-.dp .vbox>.ctrl{grid-column:2;grid-row:3;align-self:center;margin:0 240px 0 16px;flex-wrap:nowrap}
-.dp .ctrl .cnt{position:absolute;top:20px;right:60px;font-size:26px;margin:0}
-.dp .ctrl .bar{position:absolute;left:40px;right:40px;top:930px;height:6px;margin:0;flex:none}
+.dp .vbox>.ctrl{position:absolute;top:1050px;right:230px;margin:0;flex-wrap:nowrap;z-index:7;gap:8px}
+.dp .vbox>.ctrl .btn{height:58px;padding:2px 10px}
+.dp .endcard{display:none!important}
+#navb{display:none!important}
+.dp .ctrl .cnt,.dp .ctrl .bar{display:none}
+.dp .phead .cntmir{margin-left:auto;font-size:26px;font-weight:700;color:#6b5f55;white-space:nowrap}
+.dp .barmir{position:absolute;left:40px;right:40px;top:901px;height:6px;border-radius:3px;background:#f0e0c8;overflow:hidden}
+.dp .barmir i{display:block;height:100%;background:#f39a2b;width:0}
+.dp .part:has(.vbox[hidden]) .barmir,.dp .part:has(.vbox[hidden]) .cntmir{display:none}
 .dp .vid.measure .stage *{animation:none!important}
-#st:has(.slide.on .vbox:not([hidden])) #navb{display:none!important}
 .dp .pscroll{height:800px}
-.dp .game .q.hasleft{grid-template-columns:300px minmax(0,1fr)}
+.dp .game .sci{min-height:64px;font-size:34px;width:3em}
+.dp .game .sct{font-size:20px}
+.dp .game .qleft{width:400px;max-width:400px}
+.dp .game .q.hasleft{grid-template-columns:400px minmax(0,1fr)}
+.dp .game .pv th{font-size:24px;padding:8px 6px;white-space:nowrap}
+.dp .game .pv th small{font-size:18px}
+.dp .game .pv td{font-size:42px;font-weight:700;padding:8px 10px}
+.dp .game select{font-size:30px;padding:6px 12px}
+.dp .game .ans,.dp .game .ans input{font-size:32px}
+
 .dp .game .q.hasleft .qleft{grid-column:1;grid-row:1/3}
 .dp .game .q.hasleft .qbody{grid-column:2;grid-row:1}
 .dp .game .q.hasleft .qfig{grid-column:2;grid-row:2}
@@ -485,6 +532,28 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .dp .hlg rect[fill="#8e5bd4"],.dp .hlr[fill="#8e5bd4"]{animation-name:hlp}
 .dp .hlg rect.a-pop[fill="#8e5bd4"],.dp .hlr.a-pop[fill="#8e5bd4"]{animation:pop .5s cubic-bezier(.3,1.5,.6,1) both,hlp .9s ease-in-out infinite alternate}
 .dp .hlg rect.a-grow[fill="#8e5bd4"]{animation-name:grow,hlp}
+
+.dp .game .lenb{display:flex;margin:10px 0 6px}
+.dp .game .lcell{position:relative;width:190px;border:3px solid #8f9aa6;background:#fff}
+.dp .game .lcell+.lcell{border-left:0}
+.dp .game .lhd{background:#e7f0ff;text-align:center;font-weight:700;font-size:32px;padding:8px 0}
+.dp .game .lcell.x .lhd{background:#eceff3;color:#98a2ad;font-size:40px}
+.dp .game .lc{display:block;width:100%;height:104px;border:0;background:transparent;text-align:center;font-size:64px;font-weight:700;color:#1a4f8b;outline:none}
+.dp .game .lc.good{background:#e7f7e9}.dp .game .lc.bad{background:#ffe6e0}
+.dp .game .lc:focus{background:#fff8e1}
+.dp .game .lpt{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;border:3px dashed #e0442f;background:transparent;padding:0;cursor:pointer}
+.dp .game .lpt.on{background:#e0442f;border-style:solid}
+.dp .game .lhelp{margin:4px 0 8px;color:var(--mute);font-size:19px}
+.dp .game .lpick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.dp .game .lpq{font-size:26px;font-weight:700;color:#7a4b00}
+.dp .game .lpb{font-size:40px;font-weight:700;padding:8px 26px;border-radius:16px;border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;letter-spacing:2px}
+.dp .game .lpb.ok{background:#f39a2b;color:#fff;border-color:#f39a2b}
+.dp .game .lpb.hl{box-shadow:0 0 0 6px rgba(243,154,43,.55)}
+.dp .game .lpb.shake{animation:shake .4s}
+.dp .game .lbname{font-size:24px;font-weight:700;color:#5b6470;margin:4px 0}
+.dp .uw{display:inline-block;border-radius:8px}
+.dp .uw.flash{animation:uflash 1.5s ease-in-out both}
+@keyframes uflash{0%,100%{background:transparent;color:inherit;transform:none}30%,70%{background:#ffd54a;color:#d6361f;transform:scale(1.18)}}
 </style><style id="wscss"></style></head><body>
 <div id="fr"><div id="st">
 <div data-id="toc" data-ch="0" class="slide"><section><h2>目次</h2></section></div><div data-id="p01" data-ch="0" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part1">
@@ -499,14 +568,14 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
     <div class="phead"><div><h2>三、10個 0.01、0.10 和 0.1</h2><p>0.10 = 0.1，13個 0.01 是 0.13</p></div><span class="prog" data-b="3"></span></div>
     <div class="vid" data-b="3"></div>
     <div class="qs" id="qs3"></div>
-</div></section></div><div data-id="p04" data-ch="1" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part4">
-    <div class="phead"><div><h2>四、毫米、公分和公尺</h2><p>1毫米 = 0.1公分，1公分 = 0.01公尺，148公分 = 1.48公尺</p></div><span class="prog" data-b="4"></span></div>
-    <div class="vid" data-b="4"></div>
-    <div class="qs" id="qs4"></div>
 </div></section></div><div data-id="p05" data-ch="1" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part5">
-    <div class="phead"><div><h2>五、定位板：十分位和百分位</h2><p>1.37 的 1、3、7 各表示什麼？</p></div><span class="prog" data-b="5"></span></div>
+    <div class="phead"><div><h2>四、定位板：十分位和百分位</h2><p>1.37 的 1、3、7 各表示什麼？</p></div><span class="prog" data-b="5"></span></div>
     <div class="vid" data-b="5"></div>
     <div class="qs" id="qs5"></div>
+</div></section></div><div data-id="p04" data-ch="1" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part4">
+    <div class="phead"><div><h2>五、毫米、公分和公尺</h2><p>1毫米 = 0.1公分，1公分 = 0.01公尺，148公分 = 1.48公尺</p></div><span class="prog" data-b="4"></span></div>
+    <div class="vid" data-b="4"></div>
+    <div class="qs" id="qs4"></div>
 </div></section></div><div data-id="p06" data-ch="2" data-j='{"prac":true}' class="slide"><section class="dp"><div class="part" id="part6">
     <div class="phead"><div><h2>六、小數的大小比較</h2><p>從最大的位數開始比，位數不一樣可以補 0</p></div><span class="prog" data-b="6"></span></div>
     <div class="vid" data-b="6"></div>
@@ -1194,7 +1263,7 @@ class Player{
   const qs=document.getElementById('qs'+root.dataset.b);
   root.innerHTML=`<div class="segs" role="group" aria-label="影片段落">${segs.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s.t}</button>`).join('')}<button type="button" class="pr">${segs.length+1}. 動手練習</button></div>
   <div class="vbox"><div class="vq" hidden></div><div class="cap" aria-live="polite"></div><div class="stagebox"><svg class="stage" viewBox="0 0 800 450" role="img" aria-label="教學動畫"></svg><button class="bigplay" type="button" aria-label="播放影片">${PLAY}</button></div><div class="endcard" hidden><span class="endmsg">這一段播完了！</span><button class="btn warm rep" type="button">重播這段</button><button class="btn nx" type="button">下一段</button></div>
-  <div class="ctrl"><button class="btn ghost pv" type="button" title="上一句" aria-label="上一句">⏮️</button><button class="btn pl" type="button" title="播放／暫停" aria-label="播放／暫停">▶️</button><button class="btn ghost nt" type="button" title="下一句" aria-label="下一句">⏭️</button><button class="btn ghost rp" type="button" title="重播這一句" aria-label="重播這一句">🔁</button><button class="btn ghost hc" type="button" title="隱藏字幕（先猜再看答案）" aria-label="隱藏字幕">🙈</button><button class="btn ghost all" type="button" title="連續播放：從第 1 段一路播到「動手練習」前" aria-label="連續播放">🎬</button><button class="btn ghost mute" type="button" title="點一下靜音" aria-label="靜音">🔊</button><div class="bar"><i></i></div><span class="cnt"></span></div></div>
+  <div class="ctrl"><button class="btn ghost pv" type="button" title="上一句" aria-label="上一句">⏮️</button><button class="btn pl" type="button" title="播放／暫停" aria-label="播放／暫停">▶️</button><button class="btn ghost nt" type="button" title="下一句" aria-label="下一句">⏭️</button><button class="btn ghost rp" type="button" title="重播這一句" aria-label="重播這一句">🔁</button><button class="btn ghost hc" type="button" title="隱藏字幕（先猜再看答案）" aria-label="隱藏字幕">🙈</button><button class="btn ghost all" type="button" title="連續播放：從目前這一句一路播到最後一段（動手練習之前）" aria-label="連續播放">🎬</button><button class="btn ghost mute" type="button" title="點一下靜音" aria-label="靜音">🔊</button><div class="bar"><i></i></div><span class="cnt"></span></div></div>
   <div class="pract" hidden></div>`;
   if(qs)qs.remove();$('.pract',root).appendChild(gameBox(+root.dataset.b));
   $('.segs .pr',root).onclick=()=>this.practice();
@@ -1243,6 +1312,188 @@ class Player{
  pause(){this.cont=false;if(this.playing){this.tok++;stopSpeech();this.setPlaying(false)}this.svg.classList.remove('hold');$('.vq',this.root).classList.remove('reading')}
  toggle(){if(this.playing)this.pause();else this.go(this.si,this.done?0:this.st,true)}
 }
+
+
+/* ===== 長度定位板：m × cm、cm mm（第五單元新增段落 8～17 + 動手練習）===== */
+const LB={cw:280,hh:100,bh:170,x:120,y:112,sz:100};
+const lbNames=w=>w==='M'?['','公尺','×','公分']:w==='m'?['公尺','×','公分']:['公分','毫米'];
+const lbHead=w=>w==='M'?['','m','×','cm']:w==='m'?['m','×','cm']:['cm','mm'];
+const lbCx=i=>LB.x+i*LB.cw+LB.cw/2,lbRx=i=>LB.x+(i+1)*LB.cw;
+let lbBase=0,lbBot=0;const lbCalc=()=>{lbBase=LB.y+LB.hh+LB.bh*.72;lbBot=LB.y+LB.hh+LB.bh};lbCalc();
+let lbW='f';
+const lbSetW=w=>{lbW=w;LB.cw=w==='M'?170:w==='m'?210:280;LB.sz=w==='M'?66:w==='m'?78:96;LB.x=Math.round((800-lbNames(w).length*LB.cw)/2);lbCalc()};
+const GRY='#98a2ad';
+const lbBodyOnly=(w,anim)=>lbNames(w).map((t,i)=>{const X=LB.x+i*LB.cw,g=t==='×';return `<rect${cl(anim,'a-fade')} x="${X}" y="${LB.y+LB.hh}" width="${LB.cw}" height="${LB.bh}" fill="${g?'#f7f8fa':'#fff'}" stroke="#8f9aa6" stroke-width="2.5"/>`}).join('');
+const lbHeadOnly=(w,anim)=>lbHead(w).map((t,i)=>{const X=LB.x+i*LB.cw,g=t==='×'||t==='';return `<g${cl(anim,'a-fade')}><rect x="${X}" y="${LB.y}" width="${LB.cw}" height="${LB.hh}" fill="${g?'#eceff3':'#e7f0ff'}" stroke="#8f9aa6" stroke-width="2.5"/><g class="lbl" data-k="h${i}"><rect class="gl" rx="10"/><text x="${X+LB.cw/2}" y="${LB.y+70}" font-size="${g?72:76}" font-weight="700" text-anchor="middle" fill="${g?GRY:INK}">${t}</text></g></g>`}).join('');
+const lbNameTxt=w=>`<text x="22" y="36" font-size="30" font-weight="700" fill="#5b6470">${w==='m'||w==='M'?'「尺 × 分」定位板':'「分 毫」定位板'}</text>`;
+const lenBoard=(w,anim,noName)=>lbBodyOnly(w,anim)+lbHeadOnly(w,anim)+(noName?'':lbNameTxt(w));
+const lbD=(k,i,t,o={})=>dgt(k,lbCx(i)+(o.dx||0),lbBase,t,Object.assign({size:LB.sz},o));
+const lbBox=(i,d=0)=>`<rect data-dg="1" class="a-fade" style="animation-delay:${d}s" x="${LB.x+i*LB.cw+5}" y="${LB.y+LB.hh+5}" width="${LB.cw-10}" height="${LB.bh-10}" rx="8" fill="none" stroke="${RED}" stroke-width="5" stroke-dasharray="10 6"/>`;
+function lbSplit(str,from,cols,o={}){const sz=o.size||LB.sz,dw=sz*.56,pw=sz*.3,ws=[...str].map(c=>c==='.'?pw:dw),tot=ws.reduce((a,b)=>a+b,0);let x=-tot/2,cs=[];ws.forEach(w=>{cs.push(x+w/2);x+=w});
+ let m='',j=0;[...str].forEach((c,n)=>{if(c==='.')return;const col=cols[j++],ex=lbCx(col),mv=Math.round(lbCx(from)+cs[n]-ex);m+=dgt('s'+j+c,ex,lbBase,c,{size:sz,mv,color:o.color||BLUE,delay:.5})});return m}
+const lbPtX=i=>lbRx(i)-24,lbPtY=()=>lbBot-26;
+const lbPt=(i,d=0)=>`<g data-pt="1"><circle class="a-fade" style="animation-delay:${d}s" cx="${lbPtX(i)}" cy="${lbPtY()}" r="24" fill="none" stroke="${RED}" stroke-width="3" opacity=".6"/><circle class="a-pop" style="animation-delay:${d}s" cx="${lbPtX(i)}" cy="${lbPtY()}" r="12" fill="${RED}"/></g>`;
+const lbArrow=(i,d=0)=>{const cx=lbCx(i),px=lbPtX(i),py=lbPtY();return `<g data-pt="1"><path class="a-draw" style="animation-delay:${d}s" d="M${cx+84} ${LB.y-34} C${cx+210} ${LB.y-40} ${px+96} ${LB.y+LB.hh*.5} ${px+2} ${py-42}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round"/><path class="a-pop" style="animation-delay:${d+.5}s" d="M${px-15} ${py-50} L${px+2} ${py-27} L${px+18} ${py-49} Z" fill="${RED}"/></g>`};
+const lbAsk=(i,d=0)=>lbl('ask'+i,lbCx(i),LB.y-34,'問：'+lbNames(lbW)[i],{size:34,anchor:'middle',color:RED,delay:d});
+const lbAskPt=(i,D)=>lbAsk(i,D)+lbArrow(i,D+.2)+lbPt(i,D+1.1);
+const lbRes=t=>lbl('res',400,lbBot+88,t,{size:52,anchor:'middle',color:BLUE});
+const ONE='一格只能寫一個數字';
+const lbOne=()=>`<g data-dg="1">${lbl('one',400,lbBot+88,ONE,{size:50,anchor:'middle',color:RED})}</g>`;
+const lbClrPt=S=>S.querySelectorAll('[data-pt]').forEach(e=>e.remove());
+const lbMove=(from,to,d=0)=>`<g data-pt="1"><circle class="a-fade" style="animation-delay:${d}s" cx="${lbPtX(from)}" cy="${lbPtY()}" r="12" fill="none" stroke="${RED}" stroke-width="3" stroke-dasharray="4 4" opacity=".7"/><circle class="a-mv" style="--fx:${(from-to)*LB.cw}px;animation-delay:${d}s" cx="${lbPtX(to)}" cy="${lbPtY()}" r="12" fill="${RED}"/></g>`;
+/* 兩塊定位板縮小並排（讓孩子判斷要用哪一塊）*/
+function miniOne(w,ox,oy,sc){lbSetW(w);return `<g data-mini="1" transform="translate(${ox-LB.x*sc} ${oy-LB.y*sc}) scale(${sc})">${lenBoard(w,1,true)}</g>`}
+function miniPair(cur){const sc=.5,oy=120;const a=miniOne('m',70,oy,sc),b=miniOne('f',70+630*sc+60,oy,sc);lbSetW(cur);const y=oy+(100+170)*sc+52;
+ const tx=(x,t,sz,col,d)=>`<g data-mini="1">${lbl('mp'+x,x,y,t,{size:sz,anchor:'middle',color:col,delay:d})}</g>`;
+ return a+b+tx(70+157,'m   ×   cm',46,INK,.2)+tx(70+157,'',1,INK,0)+tx(445+140,'cm   mm',46,INK,.4)}
+/* 閃示題目裡的單位：judge＝每種單位閃一次；ask＝只閃「是幾」後面問的單位 */
+function wrapUnits(vq){if(vq.querySelector('.uw'))return;let host=vq;const tg=vq.querySelector('b');if(tg&&!vq.querySelector('.vqt')){host=document.createElement('span');host.className='vqt';while(tg.nextSibling)host.appendChild(tg.nextSibling);vq.appendChild(host)}else if(vq.querySelector('.vqt'))host=vq.querySelector('.vqt');
+ const w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode())nodes.push(n);
+ const full=host.textContent,askAt=full.indexOf('是幾');let off=0;
+ nodes.forEach(t=>{const s=t.nodeValue,re=/(毫米|公分|公尺)/g;if(!re.test(s)){off+=s.length;return}re.lastIndex=0;const frag=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(s))){frag.appendChild(document.createTextNode(s.slice(last,m.index)));const sp=document.createElement('span');sp.className='uw';sp.dataset.u=m[1];sp.dataset.ask=(askAt>=0&&off+m.index>askAt)?'1':'0';sp.textContent=m[1];frag.appendChild(sp);last=m.index+m[1].length}
+  frag.appendChild(document.createTextNode(s.slice(last)));off+=s.length;t.parentNode.replaceChild(frag,t)})}
+function flashU(S,mode){const k=S.__k,vid=S.closest('.vid');setTimeout(()=>{if(!vid)return;const P=vid.__P;if(P&&P.st!==k)return;const vq=vid.querySelector('.vq');if(!vq||vq.hidden)return;wrapUnits(vq);let sp=[...vq.querySelectorAll('.uw')];
+ if(mode==='ask')sp=sp.filter(x=>x.dataset.ask==='1');else{if(mode==='given')sp=sp.filter(x=>x.dataset.ask==='0');const seen=new Set();sp=sp.filter(x=>seen.has(x.dataset.u)?false:(seen.add(x.dataset.u),true))}
+ sp.forEach((x,i)=>{x.classList.remove('flash');void x.offsetWidth;x.style.animationDelay=(i*1.7)+'s';x.classList.add('flash')})},200)}
+const withK=a=>a.map((s,k)=>Object.assign({},s,{act:S=>{S.__k=k;return s.act(S)}}));
+/* 一般題目：第 1 步先判斷用哪一塊 → 第 2 步定位板才出現 */
+const LQ=(t,q,w,capB,rest)=>({t,q,build:S=>{lbSetW(w)},steps:withK([
+ {cap:q.replace('？','')+'。題目裡有哪兩個單位？要用哪一塊定位板？',min:5200,act:S=>{lbSetW(w);A(S,miniPair(w));flashU(S,'judge')}},
+ {cap:capB,say:capB.replace(/×/g,'叉'),min:3000,act:S=>{S.querySelectorAll('[data-mini]').forEach(e=>e.remove());lbSetW(w);A(S,lenBoard(w,1))}}].concat(rest))});
+const crowdStep=(cap,col,txt,k,w)=>({cap,glow:['h'+col],min:5200,act:S=>{lbSetW(w);flashU(S,'given');A(S,lbD(k,col,txt,{pop:1,color:RED,delay:1.2})+lbBox(col,1.6))}});
+const oneStep=()=>({cap:'可是一格只能寫一個數字，數字要分開來。',min:2800,act:S=>A(S,lbOne())});
+SEGS[4].push(
+ {t:'長度定位板怎麼寫',q:'長度定位板要怎麼寫？',build:S=>{lbSetW('m')},steps:withK([
+  {cap:'長度定位板，是一排格子，每一格只能寫一個數字。',min:3200,act:S=>{lbSetW('m');A(S,lbBodyOnly('m',1))}},
+  {cap:'先畫三格，在格子上面依序寫 m、×、cm。',say:'先畫三格，在格子上面依序寫 m、叉、cm。',min:3400,act:S=>{lbSetW('m');A(S,lbHeadOnly('m',1))}},
+  {cap:'m 是公尺，cm 是公分。中間這一格，是還沒有學到的單位，先用 × 代替。',say:'m 是公尺，cm 是公分。中間這一格，是還沒有學到的單位，先用叉代替。',min:5400,act:S=>{lbSetW('m');A(S,lbl('n0',lbCx(0),lbBot+54,'公尺',{size:42,anchor:'middle',color:BLUE,delay:.3})+lbl('n2',lbCx(2),lbBot+54,'公分',{size:42,anchor:'middle',color:BLUE,delay:1.6})+lbl('n1',lbCx(1),lbBot+54,'還沒學',{size:36,anchor:'middle',color:GRY,delay:3}))}},
+  {cap:'另一塊只有兩格，寫 cm、mm。cm 是公分，mm 是毫米。',say:'另一塊只有兩格，寫 cm、mm。cm 是公分，mm 是毫米。',min:4600,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbl('n0',lbCx(0),lbBot+54,'公分',{size:42,anchor:'middle',color:BLUE,delay:.6})+lbl('n1',lbCx(1),lbBot+54,'毫米',{size:42,anchor:'middle',color:BLUE,delay:1.8}))}},
+  {cap:'怎麼知道要用哪一塊？看題目裡的兩個單位。是公尺和公分，用「尺×分」；是公分和毫米，用「分毫」。',say:'怎麼知道要用哪一塊？看題目裡的兩個單位。是公尺和公分，用「尺叉分」；是公分和毫米，用「分毫」。',min:6200,act:S=>{S.innerHTML='';A(S,miniPair('f')+`<g data-mini="1">${lbl('r1',227,360,'公尺、公分',{size:36,anchor:'middle',color:BLUE,delay:.8})}${lbl('r2',585,360,'公分、毫米',{size:36,anchor:'middle',color:BLUE,delay:2.2})}</g>`)}},
+  {cap:'小數點，永遠點在題目問的那個單位的右下角。',min:5000,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbAskPt(0,.6))}}])},
+ LQ('6mm=？cm','6毫米是幾公分？','f','毫米和公分，要用「分毫」這一塊定位板。',[
+  {cap:'看題目給的單位。6毫米，單位是毫米，所以把 6 寫在毫米這一格。',glow:['h1'],min:4600,act:S=>{lbSetW('f');flashU(S,'given');A(S,lbD('x6',1,'6',{pop:1,delay:1.2}))}},
+  {cap:'題目問公分，所以小數點要點在公分的右下角。',min:5200,act:S=>{lbSetW('f');flashU(S,'ask');A(S,lbAskPt(0,1.6))}},
+  {cap:'公分這一格還是空的，要補 0。',min:2400,act:S=>A(S,lbD('z0',0,'0',{pop:1,color:GRY}))},
+  {cap:'所以 6毫米，就是 0.6公分。',min:2600,act:S=>A(S,lbRes('6毫米 = 0.6公分'))}]),
+ LQ('47mm=？cm','47毫米是幾公分？','f','毫米和公分，要用「分毫」這一塊定位板。',[
+  crowdStep('看題目給的單位。47毫米，單位是毫米，所以先把 47 全部擠在毫米這一格。',1,'47','c47','f'),oneStep(),
+  {cap:'10毫米可以換成1公分。47 裡面有 4 個 10毫米，所以 4 往前移到公分，7 留在毫米。',min:4600,act:S=>{lbSetW('f');clrDg(S);A(S,lbSplit('47',1,[0,1]))}},
+  {cap:'題目問公分，小數點就點在公分的右下角。',min:5200,act:S=>{lbSetW('f');flashU(S,'ask');A(S,lbAskPt(0,1.6))}},
+  {cap:'所以 47毫米，就是 4.7公分。',min:2600,act:S=>A(S,lbRes('47毫米 = 4.7公分'))}]),
+ LQ('7.2cm=？cm？mm','7.2公分是幾公分幾毫米？','f','公分和毫米，要用「分毫」這一塊定位板。',[
+  crowdStep('看題目給的單位。7.2公分，單位是公分，所以先把 7.2 全部擠在公分這一格。',0,'7.2','c72','f'),oneStep(),
+  {cap:'7公分不用動。0.2公分不到1公分，要用比較小的毫米來說，所以 2 往後移到毫米。',min:5000,act:S=>{lbSetW('f');clrDg(S);A(S,lbSplit('7.2',0,[0,1]))}},
+  {cap:'題目問幾公分幾毫米，要點兩個點：一個點在公分的右下角，一個點在毫米的右下角。',min:8200,act:S=>{lbSetW('f');flashU(S,'ask');A(S,lbAskPt(0,1.6)+lbAskPt(1,3.4))}},
+  {cap:'點是用來把公分和毫米分開。7公分2毫米。',min:2800,act:S=>A(S,lbRes('7.2公分 = 7公分2毫米'))}]),
+ LQ('3cm=？m','3公分是幾公尺？','m','公分和公尺，要用「尺×分」這一塊定位板。中間這一格，是還沒有學到的單位。',[
+  {cap:'看題目給的單位。3公分，單位是公分，所以把 3 寫在公分這一格。',glow:['h2'],min:4600,act:S=>{lbSetW('m');flashU(S,'given');A(S,lbD('x3',2,'3',{pop:1,delay:1.2}))}},
+  {cap:'題目問公尺，所以小數點要點在公尺的右下角。',min:5200,act:S=>{lbSetW('m');flashU(S,'ask');A(S,lbAskPt(0,1.6))}},
+  {cap:'公尺和中間這一格都是空的，要補 0。',min:3000,act:S=>A(S,lbD('z0',0,'0',{pop:1,color:GRY})+lbD('z1',1,'0',{pop:1,color:GRY,delay:.5}))},
+  {cap:'所以 3公分，就是 0.03公尺。',min:2800,act:S=>A(S,lbRes('3公分 = 0.03公尺'))}]),
+ LQ('73cm=？m','73公分是幾公尺？','m','公分和公尺，要用「尺×分」這一塊定位板。',[
+  crowdStep('看題目給的單位。73公分，單位是公分，所以先把 73 全部擠在公分這一格。',2,'73','c73','m'),oneStep(),
+  {cap:'7 往前移到中間這一格，3 留在公分。',min:3400,act:S=>{lbSetW('m');clrDg(S);A(S,lbSplit('73',2,[1,2]))}},
+  {cap:'題目問公尺，小數點就點在公尺的右下角。',min:5200,act:S=>{lbSetW('m');flashU(S,'ask');A(S,lbAskPt(0,1.6))}},
+  {cap:'公尺這一格還是空的，要補 0。',min:2400,act:S=>A(S,lbD('z0',0,'0',{pop:1,color:GRY}))},
+  {cap:'所以 73公分，就是 0.73公尺。',min:2800,act:S=>A(S,lbRes('73公分 = 0.73公尺'))}]),
+ LQ('163cm=？m','小明的身高是163公分，163公分是幾公尺？','m','公分和公尺，要用「尺×分」這一塊定位板。',[
+  crowdStep('看題目給的單位。163公分，單位是公分，所以先把 163 全部擠在公分這一格。',2,'163','c163','m'),oneStep(),
+  {cap:'3 留在公分，6 往前移到中間這一格，1 再往前移到公尺。',min:4600,act:S=>{lbSetW('m');clrDg(S);A(S,lbSplit('163',2,[0,1,2]))}},
+  {cap:'題目問公尺，小數點就點在公尺的右下角。',min:5200,act:S=>{lbSetW('m');flashU(S,'ask');A(S,lbAskPt(0,1.6))}},
+  {cap:'所以 163公分，就是 1.63公尺。',min:2800,act:S=>A(S,lbRes('163公分 = 1.63公尺'))}]),
+ LQ('1.75m=？m？cm','1.75公尺是幾公尺幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  crowdStep('看題目給的單位。1.75公尺，單位是公尺，所以先把 1.75 全部擠在公尺這一格。',0,'1.75','c175','m'),oneStep(),
+  {cap:'1公尺不用動。0.75公尺不到1公尺，要用比較小的公分來說。7 往後移一格，5 往後移兩格，剛好到公分。',min:6200,act:S=>{lbSetW('m');clrDg(S);A(S,lbSplit('1.75',0,[0,1,2]))}},
+  {cap:'題目問幾公尺幾公分，要點兩個點：一個點在公尺的右下角，一個點在公分的右下角。',min:8200,act:S=>{lbSetW('m');flashU(S,'ask');A(S,lbAskPt(0,1.6)+lbAskPt(2,3.4))}},
+  {cap:'1.75公尺，就是 1公尺75公分。',min:3000,act:S=>A(S,lbRes('1.75公尺 = 1公尺75公分'))}]),
+ LQ('3.8cm=？mm','3.8公分是幾毫米？','f','公分和毫米，要用「分毫」這一塊定位板。',[
+  crowdStep('看題目給的單位。3.8公分，單位是公分，所以先把 3.8 全部擠在公分這一格。',0,'3.8','c38','f'),
+  {cap:'一格只能寫一個數字，8 往後移到毫米。小數點還在公分的右下角。',min:4600,act:S=>{lbSetW('f');clrDg(S);A(S,lbSplit('3.8',0,[0,1])+lbPt(0,1.4))}},
+  {cap:'題目問毫米，所以小數點要移到毫米的右下角。',min:5600,act:S=>{lbSetW('f');lbClrPt(S);flashU(S,'ask');A(S,lbAsk(1,1.6)+lbArrow(1,1.8)+lbMove(0,1,2.6))}},
+  {cap:'小數點移過去以後，3 和 8 連在一起，變成 38。',min:3200,act:S=>A(S,`<path class="a-draw" d="M${lbCx(0)-70} ${lbBot+14} h${LB.cw+140}" stroke="${BLUE}" stroke-width="5" fill="none" stroke-linecap="round"/>`)},
+  {cap:'所以 3.8公分，就是 38毫米。',min:3000,act:S=>A(S,lbRes('3.8公分 = 38毫米'))}]),
+ LQ('2.34m=？cm','2.34公尺是幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  crowdStep('看題目給的單位。2.34公尺，單位是公尺，所以先把 2.34 全部擠在公尺這一格。',0,'2.34','c234','m'),
+  {cap:'一格只能寫一個數字，3 往後移一格，4 往後移兩格。小數點還在公尺的右下角。',min:5200,act:S=>{lbSetW('m');clrDg(S);A(S,lbSplit('2.34',0,[0,1,2])+lbPt(0,1.4))}},
+  {cap:'題目問公分，所以小數點要移到公分的右下角。',min:5600,act:S=>{lbSetW('m');lbClrPt(S);flashU(S,'ask');A(S,lbAsk(2,1.6)+lbArrow(2,1.8)+lbMove(0,2,2.6))}},
+  {cap:'小數點移過去以後，2、3、4 連在一起，變成 234。',min:3200,act:S=>A(S,`<path class="a-draw" d="M${lbCx(0)-70} ${lbBot+14} h${2*LB.cw+140}" stroke="${BLUE}" stroke-width="5" fill="none" stroke-linecap="round"/>`)},
+  {cap:'所以 2.34公尺，就是 234公分。',min:3000,act:S=>A(S,lbRes('2.34公尺 = 234公分'))}])
+);
+
+SEGS[4].push(
+ LQ('2.7m=？cm','2.7公尺是幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  crowdStep('看題目給的單位。2.7公尺，單位是公尺，所以先把 2.7 全部擠在公尺這一格。',0,'2.7','c27','m'),oneStep(),
+  {cap:'2 留在公尺，7 往後移一格。小數點還在公尺的右下角。',min:4200,act:S=>{lbSetW('m');clrDg(S);A(S,lbSplit('2.7',0,[0,1])+lbPt(0,1.4))}},
+  {cap:'題目問公分，所以小數點要移到公分的右下角。',min:5600,act:S=>{lbSetW('m');lbClrPt(S);flashU(S,'ask');A(S,lbAsk(2,1.6)+lbArrow(2,1.8)+lbMove(0,2,2.6))}},
+  {cap:'公分這一格是空的，要補 0。',min:2600,act:S=>A(S,lbD('z0',2,'0',{pop:1,color:GRY}))},
+  {cap:'所以 2.7公尺，就是 270公分。',min:3000,act:S=>A(S,lbRes('2.7公尺 = 270公分'))}]),
+ LQ('2m7cm=？cm','2公尺7公分是幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  {cap:'看題目給的單位。2公尺寫在公尺這一格，7公分寫在公分這一格。',glow:['h0','h2'],min:6200,act:S=>{lbSetW('m');flashU(S,'given');A(S,lbD('a2',0,'2',{pop:1,delay:1.2})+lbD('a7',2,'7',{pop:1,delay:2.4}))}},
+  {cap:'中間這一格是空的，要補 0。',min:2600,act:S=>A(S,lbD('z0',1,'0',{pop:1,color:GRY}))},
+  {cap:'題目問公分，小數點就點在公分的右下角。',min:5200,act:S=>{lbSetW('m');flashU(S,'ask');A(S,lbAskPt(2,1.6))}},
+  {cap:'所以 2公尺7公分，就是 207公分。',min:3000,act:S=>A(S,lbRes('2公尺7公分 = 207公分'))}]),
+ LQ('17m=？cm','17公尺是幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  {cap:'17公尺有兩位數，公尺的前面，要再多畫一格。',min:3400,act:S=>{S.innerHTML='';lbSetW('M');A(S,lenBoard('M',1))}},
+  crowdStep('看題目給的單位。17公尺，單位是公尺，所以先把 17 全部擠在公尺這一格。',1,'17','c17','M'),oneStep(),
+  {cap:'7 留在公尺，1 往前移到前面那一格。',min:3400,act:S=>{lbSetW('M');clrDg(S);A(S,lbSplit('17',1,[0,1]))}},
+  {cap:'題目問公分，小數點就點在公分的右下角。',min:5200,act:S=>{lbSetW('M');flashU(S,'ask');A(S,lbAskPt(3,1.6))}},
+  {cap:'中間這一格和公分這一格，都是空的，要補 0。',min:3000,act:S=>A(S,lbD('z0',2,'0',{pop:1,color:GRY})+lbD('z1',3,'0',{pop:1,color:GRY,delay:.5}))},
+  {cap:'所以 17公尺，就是 1700公分。',min:3000,act:S=>A(S,lbRes('17公尺 = 1700公分'))}]),
+ LQ('23m5cm=？cm','23公尺5公分是幾公分？','m','公尺和公分，要用「尺×分」這一塊定位板。',[
+  {cap:'23公尺有兩位數，公尺的前面，要再多畫一格。',min:3400,act:S=>{S.innerHTML='';lbSetW('M');A(S,lenBoard('M',1))}},
+  {cap:'看題目給的單位。23公尺擠在公尺這一格，5公分寫在公分這一格。',glow:['h1','h3'],min:6400,act:S=>{lbSetW('M');flashU(S,'given');A(S,lbD('c23',1,'23',{pop:1,color:RED,delay:1.2})+lbBox(1,1.6)+lbD('a5',3,'5',{pop:1,delay:2.6}))}},
+  oneStep(),
+  {cap:'3 留在公尺，2 往前移到前面那一格。5 留在公分。',min:3800,act:S=>{lbSetW('M');clrDg(S);A(S,lbSplit('23',1,[0,1])+lbD('a5',3,'5',{pop:1}))}},
+  {cap:'中間這一格是空的，要補 0。',min:2600,act:S=>A(S,lbD('z0',2,'0',{pop:1,color:GRY}))},
+  {cap:'題目問公分，小數點就點在公分的右下角。',min:5200,act:S=>{lbSetW('M');flashU(S,'ask');A(S,lbAskPt(3,1.6))}},
+  {cap:'所以 23公尺5公分，就是 2305公分。',min:3000,act:S=>A(S,lbRes('23公尺5公分 = 2305公分'))}]),
+ {t:'往前、往後怎麼移',q:'什麼時候往前移？什麼時候往後移？',build:S=>{lbSetW('f')},steps:withK([
+  {cap:'定位板就像排隊，一格只能站一個數字。什麼時候要往前移？就是同一個單位裡，數字擠太多、滿十了，要進位換成左邊比較大的單位。',say:'定位板就像排隊，一格只能站一個數字。什麼時候要往前移？就是同一個單位裡，數字擠太多、滿十了，要進位換成左邊比較大的單位。',min:9000,act:S=>{lbSetW('f');A(S,lenBoard('f',1)+lbD('c47',1,'47',{pop:1,color:RED})+lbBox(1,.6)+lbl('why1',400,lbBot+88,'47毫米：滿十了！',{size:48,anchor:'middle',color:RED,delay:1.4}))}},
+  {cap:'例如 47毫米，這格擠了兩個數字。滿 10毫米，就可以換成 1公分，所以十位數的「4」，要往前一格，搬家到公分。',say:'例如四十七毫米，這格擠了兩個數字。滿十毫米，就可以換成一公分，所以十位數的「四」，要往前一格，搬家到公分。',min:8000,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbSplit('47',1,[0,1])+`<path class="a-draw" d="M${lbCx(1)-40} ${lbBot+30} H${lbCx(0)+60}" stroke="${BLUE}" stroke-width="7" fill="none" stroke-linecap="round"/><path class="a-pop" style="animation-delay:.9s" d="M${lbCx(0)+78} ${lbBot+12} L${lbCx(0)+38} ${lbBot+30} L${lbCx(0)+78} ${lbBot+48} Z" fill="${BLUE}"/>`+lbl('fw',400,lbBot+96,'往前：換成大單位',{size:50,anchor:'middle',color:BLUE,delay:1.2}))}},
+  {cap:'那什麼時候要往後移？就是數字跑到小數點後面，代表它還不到「1」，要拆開來，換成右邊比較小的單位。',say:'那什麼時候要往後移？就是數字跑到小數點後面，代表它還不到「一」，要拆開來，換成右邊比較小的單位。',min:8000,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbD('c72',0,'7.2',{pop:1,color:RED})+lbBox(0,.6)+lbl('why2',400,lbBot+88,'7.2公分：0.2 不到 1公分',{size:46,anchor:'middle',color:RED,delay:1.4}))}},
+  {cap:'例如 0.2公分，這還不到 1公分。換成毫米來說，就是 2毫米，所以「2」要往後一格，退到毫米的位置。',say:'例如零點貳公分，這還不到一公分。換成毫米來說，就是貳毫米，所以「貳」要往後一格，退到毫米的位置。',min:8000,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbSplit('7.2',0,[0,1])+`<path class="a-draw" d="M${lbCx(0)+40} ${lbBot+30} H${lbCx(1)-60}" stroke="${BLUE}" stroke-width="7" fill="none" stroke-linecap="round"/><path class="a-pop" style="animation-delay:.9s" d="M${lbCx(1)-78} ${lbBot+12} L${lbCx(1)-38} ${lbBot+30} L${lbCx(1)-78} ${lbBot+48} Z" fill="${BLUE}"/>`+lbl('bw',400,lbBot+96,'往後：換成小單位',{size:50,anchor:'middle',color:BLUE,delay:1.2}))}},
+  {cap:'簡單記：滿十擠不下，就往前進位換大單位；小數點後面不到一，就往後退位換小單位。',say:'簡單記：滿十擠不下，就往前進位換大單位；小數點後面不到一，就往後退位換小單位。',min:7500,act:S=>{S.innerHTML='';A(S,lbl('sm1',400,120,'數字太多：往前移，換成大單位',{size:42,anchor:'middle'})+lbl('sm2',400,220,'小數點後面的數：往後移，換成小單位',{size:42,anchor:'middle',delay:1.4}))}},
+  {cap:'全部搬好家之後，題目問什麼單位，小數點就點在那個單位的右下角，這樣就完成囉！',say:'全部搬好家之後，題目問什麼單位，小數點就點在那個單位的右下角，這樣就完成囉！',min:6500,act:S=>{S.innerHTML='';lbSetW('f');A(S,lenBoard('f',1)+lbAskPt(0,.6))}}])}
+);
+['1mm=？cm','23mm=？cm','4.6cm=？cm？mm','1cm=？m','48cm=？m','148cm=？m','1.36m=？m？cm'].forEach((t,i)=>{SEGS[4][i].t=t});
+/* ---- 動手練習：長度定位板 ---- */
+const lnz=n=>n%10===0?n+1:n,LNAMES=['小明','小華','小美','阿傑','小芳','小安'];
+window.__lenGen=[
+ ()=>{const a=R(1,9);return{w:'f',q:`${a}毫米是幾公分？`,cells:['0',String(a)],pts:[0],hint:`${a}寫在毫米這一格。題目問公分，小數點點在公分的右下角。公分這一格是空的，要補 0。`}},
+ ()=>{const n=lnz(R(11,99));return{w:'f',q:`${n}毫米是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10)],pts:[0],hint:`${n}擠在毫米這一格，一格只能寫一個數字。十個毫米可以換成1公分，所以前面的數往前移到公分。題目問公分，小數點點在公分的右下角。`}},
+ ()=>{const x=R(1,9),y=R(1,9);return{w:'f',q:`${x}.${y}公分是幾公分幾毫米？`,cells:[String(x),String(y)],pts:[0,1],hint:`${x}.${y}擠在公分這一格。${x}留在公分，${y}往後移到毫米。題目問幾公分幾毫米，要點兩個點：公分的右下角和毫米的右下角。`}},
+ ()=>{const a=R(1,9);return{w:'m',q:`${a}公分是幾公尺？`,cells:['0','0',String(a)],pts:[0],hint:`${a}寫在公分這一格。題目問公尺，小數點點在公尺的右下角。公尺和中間這一格是空的，都要補 0。`}},
+ ()=>{const n=lnz(R(11,99));return{w:'m',q:`${n}公分是幾公尺？`,cells:['0',String(Math.floor(n/10)),String(n%10)],pts:[0],hint:`${n}擠在公分這一格，一格只能寫一個數字。前面的數往前移到中間這一格。題目問公尺，小數點點在公尺的右下角，公尺要補 0。`}},
+ ()=>{const n=lnz(R(105,189)),nm=LNAMES[R(0,LNAMES.length-1)];return{w:'m',q:`${nm}的身高是 ${n} 公分，是幾公尺？`,cells:[String(Math.floor(n/100)),String(Math.floor(n/10)%10),String(n%10)],pts:[0],hint:`${n}擠在公分這一格，一格只能寫一個數字。個位留在公分，十位移到中間，百位移到公尺。題目問公尺，小數點點在公尺的右下角。`}},
+ ()=>{const m=R(1,3),y=R(1,9),z=R(1,9);return{w:'m',q:`${m}.${y}${z}公尺是幾公尺幾公分？`,cells:[String(m),String(y),String(z)],pts:[0,2],hint:`${m}.${y}${z}擠在公尺這一格。${m}留在公尺，${y}往後移一格，${z}往後移兩格。題目問幾公尺幾公分，要點兩個點：公尺的右下角和公分的右下角。`}},
+ ()=>{const x=R(1,9),y=R(1,9);return{w:'f',q:`${x}.${y}公分是幾毫米？`,cells:[String(x),String(y)],pts:[1],hint:`${x}.${y}擠在公分這一格。${x}留在公分，${y}往後移到毫米。題目問毫米，小數點要移到毫米的右下角。`}},
+ ()=>{const m=R(1,3),y=R(1,9),z=R(1,9);return{w:'m',q:`${m}.${y}${z}公尺是幾公分？`,cells:[String(m),String(y),String(z)],pts:[2],hint:`${m}.${y}${z}擠在公尺這一格。${m}留在公尺，${y}往後移一格，${z}往後移兩格。題目問公分，小數點要移到公分的右下角。`}}
+,
+ ()=>{const m=R(1,9),y=R(1,9);return{w:'m',q:`${m}.${y}公尺是幾公分？`,cells:[String(m),String(y),'0'],pts:[2],hint:`${m}.${y}擠在公尺。${m}留在公尺，${y}往後移一格。小數點要移到公分的右下角。公分這一格是空的，要補 0。`}},
+ ()=>{const m=R(1,9),z=R(1,9);return{w:'m',q:`${m}公尺${z}公分是幾公分？`,cells:[String(m),'0',String(z)],pts:[2],hint:`${m}公尺，${m}寫在公尺。${z}公分，${z}寫在公分。中間這一格是空的，要補 0。小數點點在公分的右下角。`}},
+ ()=>{const n=lnz(R(11,29));return{w:'M',q:`${n}公尺是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0','0'],pts:[3],hint:`${n}公尺有兩位數，公尺的前面要多一格。${n%10}寫在公尺，${Math.floor(n/10)}往前移到前面那一格。小數點點在公分的右下角。中間這一格和公分都要補 0。`}},
+ ()=>{const n=lnz(R(11,29)),z=R(1,9);return{w:'M',q:`${n}公尺${z}公分是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0',String(z)],pts:[3],hint:`${n}公尺有兩位數，公尺的前面要多一格。${z}公分，${z}寫在公分。中間這一格是空的，要補 0。小數點點在公分的右下角。`}}
+].map(g=>()=>Object.assign({custom:'len'},g()));
+function lenCard(sp,opt={}){const el=document.createElement('div');el.className='q wide';const hd=lbHead(sp.w),zn=lbNames(sp.w),pickW=sp.w==='M'?'m':sp.w;
+ el.innerHTML=`<div class="qbody"><span class="tag">長度定位板</span><div class="qt">${sp.q}</div><div class="lpick"><span class="lpq">先想一想，要用哪一塊定位板？</span><button type="button" class="btn ghost lpb" data-w="m">m　×　cm</button><button type="button" class="btn ghost lpb" data-w="f">cm　mm</button></div><div class="lbwrap" hidden><div class="lbname">${sp.w==='m'||sp.w==='M'?'「尺 × 分」定位板':'「分 毫」定位板'}</div><div class="lenb">${hd.map((t,i)=>`<div class="lcell${t==='×'||t===''?' x':''}"><div class="lhd">${t||'&nbsp;'}</div><input class="lc" data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${zn[i]}"><button type="button" class="lpt" data-i="${i}" title="點小數點" aria-label="${zn[i]}右下角的小數點"></button></div>`).join('')}</div><p class="lhelp">一格寫一個數字，空格補 0；再點格子右下角的圓圈，點出小數點。</p></div><div class="qact"><button class="btn chk" type="button" disabled>檢查答案</button><span class="fb" aria-live="polite"></span></div><div class="hint" hidden><span class="hph" hidden>提示</span></div></div>${TICK}`;
+ const hdEl=$('.hint',el),hLines=sp.hints||String(sp.hint).split('。').filter(x=>x.trim()).map(x=>x+'。');let hi=0;
+ const nextHint=speak=>{if(hi>=hLines.length){if(speak&&hLines.length){stopSpeech();say(toSay(hLines[hLines.length-1]))}return}const ph=hdEl.querySelector('.hph');if(ph)ph.remove();const d=document.createElement('div');d.className='hl';d.textContent=(hi+1)+'. '+hLines[hi];hdEl.appendChild(d);hdEl.hidden=false;if(speak){stopSpeech();say(toSay(hLines[hi]))}hi++};
+ el.addEventListener('click',e=>{if(e.target.closest('.hintb')){e.stopPropagation();el.dataset.hinted='1';nextHint(true)}},true);
+ let wrong=0,badPick=0;const fb=$('.fb',el),ins=$$('input.lc',el),chk=$('.chk',el);
+ $$('.lpb',el).forEach(bt=>bt.addEventListener('click',()=>{if(bt.dataset.w===pickW){bt.classList.add('ok');$$('.lpb',el).forEach(x=>{x.disabled=true});$('.lpick',el).hidden=true;$('.lbwrap',el).hidden=false;chk.disabled=false;fb.className='fb';fb.textContent='';setTimeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),60)}
+  else{badPick++;wrong++;ding(false);bt.classList.remove('shake');void bt.offsetWidth;bt.classList.add('shake');fb.className='fb no';fb.textContent='再看看題目裡的兩個單位，是哪兩個？';if(badPick>=2){const g=$('.lpb[data-w="'+pickW+'"]',el);g&&g.classList.add('hl')}}}));
+ ins.forEach((inp,k)=>inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,1);if(inp.value&&ins[k+1])ins[k+1].focus()}));
+ $$('.lpt',el).forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+ chk.onclick=()=>{const vals=ins.map(i=>i.value.trim()),pts=$$('.lpt.on',el).map(b=>+b.dataset.i).sort();
+  if(vals.some(v=>v==='')){ding(false);fb.className='fb no';fb.textContent='還有空格沒有填喔！（空格要補 0）';return}
+  const okD=vals.every((v,i)=>v===sp.cells[i]),okP=JSON.stringify(pts)===JSON.stringify(sp.pts);
+  ins.forEach((inp,i)=>{inp.classList.remove('bad','good');if(vals[i]===sp.cells[i])inp.classList.add('good');else{void inp.offsetWidth;inp.classList.add('bad')}});
+  if(okD&&okP){gameWin(el,wrong,opt);fb.className='fb ok';fb.textContent=(wrong||el.dataset.hinted==='1')?'答對了！加 5 分':'答對了！加 10 分';const h=$('.hint',el);if(h)h.hidden=true;return}
+  el.classList.remove('right');ding(false);fb.className='fb no';wrong++;
+  fb.textContent=!okD?'數字再想想看！':'小數點的位置再想想看！題目問什麼單位，點就點在它的右下角。';if(wrong>=2)nextHint()};
+ return el}
+window.__lenCard=lenCard;
 
 /* ---------- scoring ---------- */
 let score=store.get('d01score',0);const solved=new Set(store.get('d01solved',[]));
@@ -1712,7 +1963,7 @@ function wordP(k,op){const nm=pick(NAMES);if(op==='+'){const c=pick([['蘋果','
   return{q:`${nm}有 ${A} ${u}的${c[0]}和 ${B} ${u}的${c[1]}，合起來一共是幾${u}？`,eq:`${A} + ${B} = ${ans}`,a:ans,u}}
  const c=pick([['彩帶長','用掉','公尺'],['水壺裡有','喝掉','公升'],['米有','吃掉','公斤']]),u=c[2];let A,B,ans;if(k==='t'){const a=nzR(21,99),b=nzR(11,a-1);A=dec(a,1);B=dec(b,1);ans=fmt((a-b)/10)}else{const a=nzR(15,49),b=nzR(11,a*10-1);A=dec(a,1);B=dec(b,2);ans=fmt((a*10-b)/100)}
  return{q:`${c[0]} ${A} ${u}，${c[1]} ${B} ${u}，還剩幾${u}？`,eq:`${A} − ${B} = ${ans}`,a:ans,u}}
-function makeSet(b){const ks=GAME[b],out=[],seen=new Set();let pool=[];
+function makeSet(b){const ks=(b===4&&window.__lenGen)?window.__lenGen:GAME[b],out=[],seen=new Set();let pool=[];
  while(out.length<10){if(!pool.length)pool=shuf([...ks]);const k=pool.pop();let sp,key,tr=0;do{sp=k();key=sp.custom?sp.custom+out.length:(sp.q+JSON.stringify(sp.f))}while(seen.has(key)&&++tr<6);seen.add(key);out.push(sp)}
  return out}
 let autoRead=store.get('d01autoread',false);
@@ -1724,12 +1975,12 @@ function gameBox(b){const box=document.createElement('div');box.className='game'
   $('.gar',box).onchange=e=>{autoRead=e.target.checked;store.set('d01autoread',autoRead)};
   $('.gskip',box).onclick=()=>{const ns=makeSet(b);set[idx]=ns[(Math.random()*ns.length)|0]||set[idx];show()};
   const sp=set[idx],opt={game:true,last:idx===set.length-1,onWin:first=>{res[idx]=first;idx++;show()}};
-  const card=sp.custom?({paint10:paintTenCard,paint:paintCard,slider:sliderCard,nline:nlineCard}[sp.custom])(opt):qCard(sp,b,null,opt);
+  const card=sp.custom?({paint10:paintTenCard,paint:paintCard,slider:sliderCard,nline:nlineCard,len:o=>lenCard(sp,o)}[sp.custom])(opt):qCard(sp,b,null,opt);
   card.classList.add('wide');$('.gq',box).appendChild(card);stopSpeech();
   const qb=card.querySelector('.qbody'),tb=document.createElement('div');tb.className='qtools';tb.innerHTML=`<button class="btn ghost spk" type="button">${SPK}唸題目</button>`;qb.prepend(tb);
   const readQ=()=>say(toSay(sp.custom?card.querySelector('.qt').textContent:qText(sp)));tb.querySelector('.spk').onclick=readQ;$('.gskip',box).before(tb.querySelector('.spk'));tb.remove();
   const hd=card.querySelector('.hint');if(hd&&hd.textContent.trim()){const hb=document.createElement('button');hb.className='btn ghost hintb';hb.type='button';hb.textContent='提示';hb.onclick=()=>{hd.hidden=false;card.dataset.hinted='1';say(toSay(spoken(hd.innerHTML)))};const qa=card.querySelector('.qact');qa.insertBefore(hb,qa.querySelector('.fb'))}
-  if(!sp.custom&&!card.querySelector('.pv')){const sc=document.createElement('div');sc.className='scratch';sc.innerHTML=`<div class="sct">定位板：可以先把數字寫在這裡想一想（不算分）</div><div style="overflow-x:auto"><table class="pv"><tr><th class="pt">個位<small>(1)</small></th><th>十分位<small>(0.1)</small></th><th>百分位<small>(0.01)</small></th></tr>${range(sp.rows||(b===7?3:Math.max(1,Math.min(4,(sp.q.replace(/<[^>]+>/g,'').match(/\d+\.\d+/g)||[]).length)))).map(()=>`<tr>${['個位','十分位','百分位'].map(n=>`<td><input class="sci" maxlength="3" inputmode="numeric" autocomplete="off" aria-label="草稿${n}"></td>`).join('')}</tr>`).join('')}</table></div><button class="btn ghost scclr" type="button">清除</button>`;sc.querySelector('.scclr').onclick=()=>sc.querySelectorAll('.sci').forEach(i=>i.value='');card.dataset.sc=1;card._sc=sc}
+  if(!sp.custom&&!card.querySelector('.pv')){const sc=document.createElement('div');sc.className='scratch';sc.innerHTML=`<div class="sct">定位板：可以先把數字寫在這裡想一想（不算分）</div><div style="overflow-x:auto"><table class="pv"><tr><th class="pt">個位<small>(1)</small></th><th>十分位<small>(0.1)</small></th><th>百分位<small>(0.01)</small></th></tr>${range(sp.rows||(b===7?3:1)).map(()=>`<tr>${['個位','十分位','百分位'].map(n=>`<td><input class="sci" maxlength="3" inputmode="numeric" autocomplete="off" aria-label="草稿${n}"></td>`).join('')}</tr>`).join('')}</table></div><button class="btn ghost scclr" type="button">清除</button>`;sc.querySelector('.scclr').onclick=()=>sc.querySelectorAll('.sci').forEach(i=>i.value='');card.dataset.sc=1;card._sc=sc}
   {const left=document.createElement('div');left.className='qleft';const qt=card.querySelector('.qt');
    qt.querySelectorAll('table.pv').forEach(t=>{const w=t.parentNode!==qt?t.parentNode:t;if(t.querySelector('input')){const h=document.createElement('div');h.className='sct';h.textContent='記在定位板上';left.appendChild(h)}left.appendChild(w)});
    if(card._sc)left.appendChild(card._sc);
@@ -1751,9 +2002,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>Object.val
 /* ===== 小數：換頁時才建立影片播放器；「下一步／上一步」＝影片的下一句／上一句 ===== */
 (function(){
 const D=window.__dp,vidOf=()=>SL[c].querySelector('.vid[data-b]');
-window.__dpPage=()=>{D.stopSpeech();window.__narrWarmPage&&__narrWarmPage();Object.values(D.players).forEach(p=>p.pause());
+window.__dpPage=()=>{D.stopSpeech();window.__narrWarmPage&&__narrWarmPage();window.__segSync&&__segSync();Object.values(D.players).forEach(p=>p.pause());
  document.getElementById('st').classList.toggle('istoc',SL[c].dataset.id==='toc');
- const r=vidOf();if(r){const b=r.dataset.b;if(!D.players[b]){D.players[b]=new D.Player(r,D.SEGS[b]);window.__dpCrop&&__dpCrop(D.players[b],r)}else D.players[b].refit();window.__wireCtrl&&__wireCtrl(r,D.players[b])}};
+ const r=vidOf();if(r){const b=r.dataset.b;if(!D.players[b]){D.players[b]=new D.Player(r,D.SEGS[b]);window.__dpCrop&&__dpCrop(D.players[b],r)}else D.players[b].refit();window.__wireCtrl&&__wireCtrl(r,D.players[b]);window.__segSync&&__segSync()}};
 window.__dpStep=d=>{const r=vidOf();if(!r)return false;const P=D.players[r.dataset.b];if(!P)return false;
  const pr=r.querySelector('.pract'),inPr=!!pr&&!pr.hidden,last=P.segs.length-1;
  if(d>0){if(inPr)return false;if(P.si>=last&&P.st>=P.segs[last].steps.length-1){P.practice();return true}P.next(false);return true}
@@ -1775,8 +2026,8 @@ SL.forEach(e=>{if(e.dataset.anim!=='ci')return;const J=JSON.parse(e.dataset.j),m
 ['ink','blank','rules','toast','navb'].forEach(id=>{const e=$(id);if(e)stage.appendChild(e);if(e&&id!=='toast')e.addEventListener('click',ev=>ev.stopPropagation())});
 const KEY='dec01',INKK=KEY+'-ink',TPK=KEY+'-tpos',CHK=KEY+'-ch';
 /* ---- 接上本簡報的頁面（PAGES＝目前的頁面順序；章節只用在跳頁／頁面管理的分組）---- */
-const CH=['① 認識 0.1 和 0.01','② 單位和定位板','③ 比大小、加減和數線','④ 學習單'];
-const CHN=['看影片懂概念，再動手闖關','毫米、公分、公尺；十分位和百分位','從最大的位數比；小數點對齊；數線','選範圍、題型、頁數，列印學習單'];
+const CH=['① 認識 0.1 和 0.01','② 定位板和長度單位','③ 比大小、加減和數線','④ 學習單'];
+const CHN=['看影片懂概念，再動手闖關','十分位和百分位；毫米、公分、公尺','從最大的位數比；小數點對齊；數線','選範圍、題型、頁數，列印學習單'];
 const CH0=o=>{let k=o;while(k>=0&&SL0[k].dataset.ch===undefined)k--;return k<0?0:+SL0[k].dataset.ch};
 let CHM={};try{const _r=JSON.parse(localStorage.getItem(CHK)||'{}')||{};for(const id in _r){const o=O2I(id);if(o>=0)CHM[o]=_r[id]}}catch(e){CHM={}}
 let PAGES=[];
@@ -1795,7 +2046,7 @@ function tocHTML(){let h='<div class="tocx"><button class="rbtn" data-act="rules
  CH.forEach((c,ci)=>{h+=`<div class="ch"><h3>${c}</h3><div class="cn">${CHN[ci]}</div>`;PAGES.forEach((P,i)=>{if(P.ch===ci&&P.oid!==TOCO)h+=`<button class="${HID.has(P.id)?'off':''}" data-act="tocgo" data-i="${P.oid}"><b>${i+1}</b><span>${pgLabel(P,i)}</span></button>`});h+='</div>'});
  return h+'</div></div>'}
 const buildToc=()=>{const i=idxOf(TOCO);if(i<0)return;const sec=SL[i].querySelector('section');if(sec)sec.innerHTML=tocHTML()};
-FR.addEventListener('click',e=>{if(e.target.closest('#st,button,input,select,#vpanel'))return;e.stopImmediatePropagation();nextPage()},true);
+FR.addEventListener('click',e=>{if(e.target.closest('#st,button,input,select,#vpanel,#segfloat,#gfloat'))return;e.stopImmediatePropagation();nextPage()},true);
 $('pgtap').addEventListener('click',e=>{e.stopPropagation();nextPage()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act="tocgo"]');if(t){e.stopPropagation();go(idxOf(+t.dataset.i));return}const r=e.target.closest('[data-act="rules"]');if(r){e.stopPropagation();showRules()}},true);
 const rad=a=>a*Math.PI/180,pt=(cx,cy,r,a)=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];
@@ -2203,11 +2454,11 @@ const stg=document.getElementById('st');let pend=0,busy=0;
 function fitPract(){pend=0;const el=SL[c]&&SL[c].querySelector('.pract:not([hidden])');if(!el)return;busy=1;
  const k=stg.getBoundingClientRect().width/1920||1;
  const top=(el.getBoundingClientRect().top-stg.getBoundingClientRect().top)/k;
- const A=Math.max(300,880-top);
+ const A=Math.max(300,1052-top);
  el.style.maxHeight='none';
- let z=2.4;const MIN=1.3;
+ let z=2.4;const MIN=0.7;
  for(;z>MIN;z-=0.1){el.style.zoom=z;if(el.getBoundingClientRect().height/k<=A)break}
- el.style.zoom=z;el.style.maxHeight=(A/z)+'px';busy=0}
+ el.style.zoom=z;el.style.maxHeight='none';busy=0}
 const sched=()=>{if(busy||pend)return;pend=requestAnimationFrame(fitPract)};
 new MutationObserver(sched).observe(stg,{childList:true,subtree:true});
 window.addEventListener('resize',sched);
@@ -2254,7 +2505,7 @@ window.__wireCtrl=(root,P)=>{const ct=root.querySelector('.ctrl');if(!ct||ct.dat
  ct.querySelector('.mute').addEventListener('click',()=>window.__setMute(!window.__muted));
  ct.querySelector('.rp').addEventListener('click',()=>{P.go(P.si,P.st,true);P.once=true});
  const hc=ct.querySelector('.hc');hc.addEventListener('click',()=>{const h=root.classList.toggle('caphide');hc.textContent=h?'👀':'🙈';hc.title=h?'字幕已隱藏（點一下顯示）':'隱藏字幕（先猜再看答案）';hc.setAttribute('aria-label',hc.title)});
- ct.querySelector('.all').addEventListener('click',()=>{P.cont=true;P._k=1;P.go(0,0,true)});
+ ct.querySelector('.all').addEventListener('click',()=>{const last=P.segs.length-1,atEnd=P.si>=last&&P.st>=P.segs[last].steps.length-1;P.cont=true;P._k=1;if(atEnd)P.go(0,0,true);else P.go(P.si,P.st,true)});
  paint();paintSpd()};
 setTimeout(()=>warm(1),800);
 })();
@@ -2271,12 +2522,14 @@ window.__dpCrop=(P,root)=>{const S=root.querySelector('svg.stage');if(!S)return;
   if(w<MW){const c=(x0+x1)/2;x0=c-MW/2;w=MW}if(h<MH){const c=(y0+y1)/2;y0=c-MH/2;h=MH}
   return [x0,y0,w,h].map(v=>Math.round(v*10)/10)})}catch(e){P.vb=null}
  root.__measuring=false;root.classList.remove('measure');P.go(0,0,false)};
-function fitText(root){const cap=root.querySelector('.cap'),vq=root.querySelector('.vq');
- if(cap){cap.style.fontSize='';let f=42;while(cap.scrollHeight>cap.clientHeight+1&&f>30){f-=2;cap.style.fontSize=f+'px'}}
- if(vq&&!vq.hidden){vq.style.fontSize='';let f=42;while(vq.scrollWidth>vq.clientWidth+1&&f>26){f-=2;vq.style.fontSize=f+'px'}}}
+function hit(cap,ct){if(!ct)return false;const cr=ct.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(cap);return [...r.getClientRects()].some(x=>x.width>1&&x.height>1&&x.right>cr.left-10&&x.left<cr.right+10&&x.bottom>cr.top&&x.top<cr.bottom)}
+function fitText(root){const cap=root.querySelector('.cap'),vq=root.querySelector('.vq'),ct=root.querySelector('.ctrl');
+ if(cap&&!(cap.firstElementChild&&cap.firstElementChild.classList.contains('capin'))){const w=document.createElement('span');w.className='capin';while(cap.firstChild)w.appendChild(cap.firstChild);cap.appendChild(w)}
+ if(cap){let f=48;cap.style.fontSize=f+'px';while((cap.scrollHeight>cap.clientHeight+1||hit(cap,ct))&&f>34){f-=2;cap.style.fontSize=f+'px'}}
+ if(vq&&!vq.hidden){let f=48;vq.style.fontSize=f+'px';while(vq.scrollWidth>vq.clientWidth+1&&f>26){f-=2;vq.style.fontSize=f+'px'}}}
 window.__dpFitText=fitText;
 window.__dpAfterGo=S=>{const root=S.closest('.vid');if(!root||root.__measuring)return;const P=root.__P;
- if(P&&P.vb&&P.vb[P.si])S.setAttribute('viewBox',P.vb[P.si].join(' '));setTimeout(()=>fitText(root),0)};
+ if(P&&P.vb&&P.vb[P.si])S.setAttribute('viewBox',P.vb[P.si].join(' '));setTimeout(()=>{window.__dpPlace&&__dpPlace();fitText(root)},0)};
 /* 紫色：一整張（1）*/
 const _t=window.__dpTint;
 window.__dpTint=S=>{_t&&_t(S);try{
@@ -2287,13 +2540,54 @@ window.__dpTint=S=>{_t&&_t(S);try{
   if(s==='(1)'){t.textContent='';[['(',0],['1',1],[')',0]].forEach(([x,c])=>{const ts=document.createElementNS(NS,'tspan');ts.textContent=x;if(c)ts.setAttribute('fill','#7a45c8');t.appendChild(ts)})}
   else if(whole&&s==='1')t.setAttribute('fill','#7a45c8');
   else if(/個 1(?![\d.])/.test(s)){const parts=s.split(/(?<=個 )(1)(?![\d.])/);t.textContent='';parts.forEach(x=>{if(!x)return;const ts=document.createElementNS(NS,'tspan');ts.textContent=x;if(x==='1')ts.setAttribute('fill','#7a45c8');t.appendChild(ts)})}})}catch(e){}};
-/* 段落抽屜 + ☰ */
+
+/* 播放按鈕列：放在右下角兩個圓鈕的左邊，同一排 */
+window.__dpPlace=()=>{try{const st=document.getElementById('st').getBoundingClientRect(),k=st.width/1920||1,c=document.getElementById('corner');if(!c)return;
+ const cr=c.getBoundingClientRect();let xr=(cr.left-st.left)/k-14;xr=Math.min(1900,xr);const yc=((cr.top+cr.height/2)-st.top)/k;
+ document.querySelectorAll('.vbox>.ctrl').forEach(ct=>{ct.style.right=Math.max(0,1920-xr)+'px';ct.style.top=Math.round(Math.max(1000,yc-ct.offsetHeight/2))+'px'})}catch(e){}};
+window.addEventListener('resize',()=>setTimeout(window.__dpPlace,50));
+
+/* 段落選單：放在大屏右側（舞台外），可拖曳，預設在三分之一高 */
+(function(){
+const SF=document.createElement('div');SF.id='segfloat';SF.innerHTML='<button id="sfh" type="button" title="段落選單（可以拖曳移動）" aria-label="段落選單">☰</button><div id="sfl"></div>';document.body.appendChild(SF);
+const H=document.getElementById('sfh'),L=document.getElementById('sfl'),KEY='dec01-segpos2';
+let pos=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v.x==='number')return v}catch(e){}return {x:1,y:.22}})();
+function size(){return H.offsetWidth||60}
+function apply(){const w=innerWidth,h=innerHeight,s=size();const x=Math.min(Math.max(0,pos.x>=.999?w-s-12:pos.x*w),w-s),y=Math.min(Math.max(0,pos.y*h),h-(H.offsetHeight||s));SF.style.left=x+'px';SF.style.top=y+'px';SF.classList.toggle('l',x+s/2>w/2);SF.classList.toggle('r',x+s/2<=w/2)}
+function save(x,y){const w=innerWidth,h=innerHeight;pos={x:x/w,y:y/h};try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(e){}}
+function build(){const sl=SL[c],bs=sl?[...sl.querySelectorAll('.vid .segs button')]:[];L.innerHTML='';bs.forEach(b=>{const n=document.createElement('button');n.type='button';n.textContent=b.textContent;n.className=(b.classList.contains('pr')?'pr ':'')+(b.classList.contains('on')?'on':'');n.addEventListener('click',()=>{b.click();SF.classList.remove('open')});L.appendChild(n)})}
+window.__segSync=()=>{const sl=SL[c],has=!!(sl&&sl.querySelector('.vid[data-b] .segs button'));SF.classList.toggle('on',has);if(!has)SF.classList.remove('open');const k=Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920);SF.style.setProperty('--k',k);apply();if(SF.classList.contains('open'))build()};
+H.addEventListener('click',e=>{if(H._drag){H._drag=false;return}const o=SF.classList.toggle('open');if(o)build()});
+let st=null;
+H.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,l:SF.offsetLeft,t:SF.offsetTop,m:false};try{H.setPointerCapture(e.pointerId)}catch(_){}});
+H.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.m&&Math.hypot(dx,dy)<8)return;st.m=true;H._drag=true;SF.classList.remove('open');const s=size();const x=Math.min(Math.max(0,st.l+dx),innerWidth-s),y=Math.min(Math.max(0,st.t+dy),innerHeight-s);SF.style.left=x+'px';SF.style.top=y+'px';SF.classList.toggle('l',x+s/2>innerWidth/2);SF.classList.toggle('r',x+s/2<=innerWidth/2)});
+H.addEventListener('pointerup',e=>{if(st&&st.m){save(SF.offsetLeft,SF.offsetTop);setTimeout(()=>{H._drag=false},0)}st=null});
+document.addEventListener('click',e=>{if(!e.target.closest('#segfloat'))SF.classList.remove('open')},true);
+window.addEventListener('resize',()=>{setTimeout(()=>window.__segSync&&__segSync(),60)});
+})();
+
+/* 練習的關卡列：放到舞台左邊的隱藏按鈕裡，按了才顯示 */
+(function(){
+const G=document.createElement('div');G.id='gfloat';G.innerHTML='<button id="gfh" type="button" title="關卡選單（題號、唸題目、換一題）" aria-label="關卡選單">🎯</button><div id="gfl"></div>';document.body.appendChild(G);
+const H=document.getElementById('gfh'),L=document.getElementById('gfl');
+const cur=()=>{const sl=SL[c];if(!sl)return null;const pr=sl.querySelector('.pract:not([hidden])');return pr?pr.querySelector('.ghead'):null};
+const sig=gh=>gh?gh.querySelector('.gtt').textContent+'|'+gh.querySelector('.gdots').innerHTML+'|'+gh.querySelector('.gsc').textContent:'';
+function build(){const gh=cur();L.innerHTML='';G._sig=sig(gh);if(!gh)return;
+ const top=document.createElement('div');top.className='gft';top.innerHTML='<b>'+gh.querySelector('.gtt').textContent+'</b><span>'+gh.querySelector('.gsc').textContent+'</span>';L.appendChild(top);
+ const dots=document.createElement('div');dots.className='gfd';gh.querySelectorAll('.gd').forEach(d=>{const n=document.createElement('span');n.className=d.className;n.textContent=d.textContent;dots.appendChild(n)});L.appendChild(dots);
+ const lab=document.createElement('label');lab.className='gfa';const cb=document.createElement('input');cb.type='checkbox';cb.checked=gh.querySelector('.gar').checked;cb.addEventListener('change',()=>{const o=gh.querySelector('.gar');o.checked=cb.checked;o.dispatchEvent(new Event('change',{bubbles:true}))});lab.appendChild(cb);lab.append('自動唸題目');L.appendChild(lab);
+ [['🔊 唸題目','.spk'],['🔀 換一題','.gskip']].forEach(([t,sel])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{const o=gh.querySelector(sel);if(o)o.click();G.classList.remove('open')});L.appendChild(b)})}
+window.__gfSync=()=>{const gh=cur(),on=!!gh;G.classList.toggle('on',on);if(!on)G.classList.remove('open');G.style.setProperty('--k',Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920));if(on&&G.classList.contains('open')&&G._sig!==sig(gh))build()};
+H.addEventListener('click',()=>{const o=G.classList.toggle('open');if(o)build()});
+document.addEventListener('click',e=>{if(!e.target.closest('#gfloat'))G.classList.remove('open')},true);
+setInterval(window.__gfSync,500);window.addEventListener('resize',()=>setTimeout(window.__gfSync,60));
+})();
+/* 段落選單（已改為右側浮動）*/
 const _w=window.__wireCtrl;
 window.__wireCtrl=(root,P)=>{_w&&_w(root,P);const ph=root.closest('.part').querySelector('.phead');
- if(ph&&!ph.querySelector('.menub')){const b=document.createElement('button');b.type='button';b.className='menub';b.textContent='☰';b.title='段落選單';b.setAttribute('aria-label','段落選單');
-  b.addEventListener('click',()=>root.classList.toggle('segopen'));ph.prepend(b);
-  root.querySelector('.segs').addEventListener('click',e=>{if(e.target.closest('button'))root.classList.remove('segopen')})}};
-document.addEventListener('click',e=>{if(e.target.closest('.segs,.menub'))return;document.querySelectorAll('.vid.segopen').forEach(v=>v.classList.remove('segopen'))},true);
+ const cnt=root.querySelector('.ctrl .cnt'),barI=root.querySelector('.ctrl .bar i'),part=root.closest('.part');
+ if(ph&&cnt&&!ph.querySelector('.cntmir')){const m=document.createElement('span');m.className='cntmir';m.textContent=cnt.textContent;ph.appendChild(m);new MutationObserver(()=>{m.textContent=cnt.textContent}).observe(cnt,{childList:true,characterData:true,subtree:true})}
+ if(barI&&!part.querySelector('.barmir')){const bm=document.createElement('div');bm.className='barmir';bm.innerHTML='<i></i>';part.appendChild(bm);const bi=bm.firstChild,bar=barI,sync=()=>{bi.style.width=bar.style.width||'0'};new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style']});sync()}};
 })();
 </script>
 
