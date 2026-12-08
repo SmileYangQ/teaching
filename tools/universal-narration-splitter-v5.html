@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>通用旁白長停生稿與秒切打包工坊 v5</title>
+  <title>通用旁白長停生稿與秒切打包工坊 v6</title>
   <style>
     /* =========================================================================
-       馬卡龍粉彩黏土風 (Macaron Pastel Claymorphism) 設計系統 v5
-       100% 離線零外部依賴，支援深色外框模式 (卡片維持高對比亮粉彩)
+       馬卡龍粉彩黏土風 (Macaron Pastel Claymorphism) 設計系統 v6
+       100% 離線零外部依賴，支援深色背景切換與自動去除多餘 .mp3 副檔名
        ========================================================================= */
     :root {
       --font-scale: 1;
@@ -15,9 +15,9 @@
       --bg-surface: #FFFFFF;
       --bg-row-alt: #F7F9FF;
       --bg-row-hover: #EDF3FF;
-      --text-main: #3D3A38;
-      --text-muted: #66615D;
-      --text-soft: #8A847F;
+      --text-main: #2D3142;
+      --text-muted: #5C6073;
+      --text-soft: #81869B;
 
       --macaron-pink: #FFE6E2;
       --macaron-pink-deep: #FFB7B2;
@@ -27,33 +27,33 @@
       --macaron-mint-deep: #B5EAD7;
       --macaron-lavender: #E5E9FB;
       --macaron-lavender-deep: #C7CEEA;
-      --macaron-sky: #D9EEFF;
+      --macaron-sky: #D7ECFF;
       --macaron-sky-deep: #BDE0FE;
 
-      --clay-radius-lg: 22px;
+      --clay-radius-lg: 24px;
       --clay-radius-md: 18px;
       --clay-radius-sm: 14px;
-      --clay-shadow: 0 10px 24px rgba(145, 130, 120, 0.13),
+      --clay-shadow: 0 10px 24px rgba(130, 120, 115, 0.13),
                      inset 0 2px 5px rgba(255, 255, 255, 0.94),
-                     inset 0 -3px 6px rgba(61, 58, 56, 0.05);
-      --clay-card-shadow: 0 8px 20px rgba(145, 130, 120, 0.14),
+                     inset 0 -3px 6px rgba(45, 49, 66, 0.05);
+      --clay-card-shadow: 0 8px 20px rgba(130, 120, 115, 0.14),
                           inset 0 2px 5px rgba(255, 255, 255, 0.96),
-                          inset 0 -2px 5px rgba(61, 58, 56, 0.05);
-      --clay-btn-shadow: 0 4px 10px rgba(120, 110, 100, 0.15),
+                          inset 0 -2px 5px rgba(45, 49, 66, 0.05);
+      --clay-btn-shadow: 0 4px 10px rgba(110, 105, 100, 0.15),
                          inset 0 2px 4px rgba(255, 255, 255, 0.92),
-                         inset 0 -2px 4px rgba(61, 58, 56, 0.07);
-      --border-soft: rgba(61, 58, 56, 0.1);
+                         inset 0 -2px 4px rgba(45, 49, 66, 0.07);
+      --border-soft: rgba(45, 49, 66, 0.1);
     }
 
-    /* 深色模式：僅調暗外層頁面背景 (#1E1E2E)，所有粉彩卡片維持高對比柔和亮彩 */
+    /* 深色背景模式：僅調暗外層頁面畫布 (#1E1E2E)，所有馬卡龍粉彩卡片維持高對比亮彩 */
     body.dark-mode {
       --bg-page: #1E1E2E;
       --clay-shadow: 0 12px 28px rgba(0, 0, 0, 0.36),
                      inset 0 2px 5px rgba(255, 255, 255, 0.94),
-                     inset 0 -3px 6px rgba(61, 58, 56, 0.06);
+                     inset 0 -3px 6px rgba(45, 49, 66, 0.06);
       --clay-card-shadow: 0 10px 22px rgba(0, 0, 0, 0.28),
                           inset 0 2px 5px rgba(255, 255, 255, 0.96),
-                          inset 0 -2px 5px rgba(61, 58, 56, 0.06);
+                          inset 0 -2px 5px rgba(45, 49, 66, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -133,19 +133,20 @@
       gap: 8px;
     }
 
-    .badge-v5 {
+    .badge-v6 {
       font-size: 13.5px;
       background: #FFFFFF;
-      color: #D97706;
+      color: #0F766E;
+      border: 1.5px solid #99F6E4;
       padding: 2px 12px;
       border-radius: 999px;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(61, 58, 56, 0.08);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(45, 49, 66, 0.08);
     }
 
     .top-title-group p {
       margin: 4px 0 0;
       font-size: 15px;
-      color: #59534E;
+      color: #4A4E69;
     }
 
     .top-controls {
@@ -161,7 +162,7 @@
       padding: 4px;
       border-radius: 999px;
       gap: 4px;
-      box-shadow: inset 0 2px 4px rgba(61, 58, 56, 0.08);
+      box-shadow: inset 0 2px 4px rgba(45, 49, 66, 0.08);
     }
 
     .font-size-group button {
@@ -179,7 +180,7 @@
 
     .font-size-group button.active {
       background: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.14);
+      box-shadow: 0 3px 8px rgba(45, 49, 66, 0.14);
     }
 
     /* 頂部雙分頁切換列 */
@@ -275,7 +276,7 @@
     .btn-cream { background: linear-gradient(135deg, #FFF5DB 0%, var(--macaron-cream-deep) 100%); }
     .btn-mint { background: linear-gradient(135deg, #CCF5E7 0%, #B0EBD6 100%); }
     .btn-lavender { background: linear-gradient(135deg, #E2E6FD 0%, var(--macaron-lavender-deep) 100%); }
-    .btn-sky { background: linear-gradient(135deg, #D9EEFF 0%, var(--macaron-sky-deep) 100%); }
+    .btn-sky { background: linear-gradient(135deg, #D7ECFF 0%, var(--macaron-sky-deep) 100%); }
     .btn-sm { padding: 7px 14px; font-size: 14.5px; }
     .btn-xs { padding: 5px 10px; font-size: 13.5px; }
 
@@ -294,7 +295,7 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(61, 58, 56, 0.16), inset 0 1px 3px rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(45, 49, 66, 0.16), inset 0 1px 3px rgba(255, 255, 255, 0.9);
       transition: transform 0.15s ease;
     }
 
@@ -346,7 +347,7 @@
       font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(61, 58, 56, 0.07);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(45, 49, 66, 0.07);
     }
 
     /* =========================================================================
@@ -397,7 +398,7 @@
       border-radius: var(--clay-radius-md);
       background: rgba(255, 255, 255, 0.96);
       padding: 4px;
-      box-shadow: inset 0 2px 6px rgba(61, 58, 56, 0.08);
+      box-shadow: inset 0 2px 6px rgba(45, 49, 66, 0.08);
       border: 2.5px dashed transparent;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
@@ -424,9 +425,9 @@
 
     .id-source-preview-bar {
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 12px;
-      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 14px;
+      padding: 9px 14px;
       font-size: 14.5px;
       display: flex;
       flex-wrap: wrap;
@@ -435,8 +436,29 @@
       gap: 8px;
     }
 
+    /* 自動去除多餘 .mp3 的薄荷提示徽章 */
+    .mp3-stripped-banner {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 1.5px solid #34D399;
+      color: #065F46;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mp3-stripped-banner.visible {
+      display: flex;
+    }
+
     /* =========================================================================
-       步驟 2：3,000～3,300 字自動防當機分段 + V1 精簡白卡設計
+       步驟 2：3,000～3,300 字防當機分段 + V1 精簡白卡設計
        ========================================================================= */
     .step2-control-panel {
       background: rgba(255, 255, 255, 0.9);
@@ -482,7 +504,7 @@
     .mode-pill-btn.active {
       background: linear-gradient(135deg, #FFD8D4 0%, var(--macaron-pink-deep) 100%);
       color: var(--text-main);
-      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.14);
+      box-shadow: 0 3px 8px rgba(45, 49, 66, 0.14);
     }
 
     .pause-pill-group {
@@ -501,7 +523,7 @@
       cursor: pointer;
       background: #FFFFFF;
       color: var(--text-muted);
-      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.06);
+      box-shadow: 0 3px 8px rgba(45, 49, 66, 0.06);
       transition: all 0.15s ease;
     }
 
@@ -557,7 +579,7 @@
 
     .v1-white-card {
       background: #FFFFFF;
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 22px 24px;
       box-shadow: var(--clay-card-shadow);
       display: flex;
@@ -575,14 +597,14 @@
       margin: 0;
       font-size: 20.5px;
       font-weight: 700;
-      color: #3D3A38;
+      color: var(--text-main);
       line-height: 1.38;
     }
 
     .v1-card-meta {
       margin-top: 6px;
       font-size: 15.5px;
-      color: #66615D;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -631,7 +653,7 @@
       font-family: inherit;
       font-size: 16px;
       font-weight: 700;
-      color: #3D3A38;
+      color: var(--text-main);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -658,7 +680,7 @@
       background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F9 100%);
       box-shadow: 0 5px 12px rgba(130, 140, 160, 0.2),
                   inset 0 2px 4px rgba(255, 255, 255, 0.96),
-                  inset 0 -2px 4px rgba(61, 58, 56, 0.08);
+                  inset 0 -2px 4px rgba(45, 49, 66, 0.08);
       font-size: 18px;
       cursor: pointer;
       display: inline-flex;
@@ -682,7 +704,7 @@
       font-family: inherit;
       font-size: 16px;
       font-weight: 700;
-      color: #3D3A38;
+      color: var(--text-main);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -700,7 +722,7 @@
     }
 
     /* =========================================================================
-       步驟 3：上傳音檔、DP 智慧切分與快速 mm:ss.cc 校準
+       步驟 3：上傳音檔、智慧切分與快速校準
        ========================================================================= */
     .batch-upload-bar {
       display: flex;
@@ -740,18 +762,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 3px 8px rgba(61, 58, 56, 0.07);
-    }
-
-    .unit-map-select {
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      border-radius: 999px;
-      border: 1.5px solid #CBD5E1;
-      padding: 2px 8px;
-      background: #F8FAFC;
-      color: var(--text-main);
+      box-shadow: 0 3px 8px rgba(45, 49, 66, 0.07);
     }
 
     .dp-toolbar-row {
@@ -772,7 +783,7 @@
       border-radius: var(--clay-radius-md);
       padding: 12px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(61, 58, 56, 0.06);
+      box-shadow: 0 4px 12px rgba(45, 49, 66, 0.06);
     }
 
     .waveform-canvas-wrap {
@@ -795,7 +806,7 @@
     .timeline-card {
       background: var(--bg-surface);
       border-radius: var(--clay-radius-md);
-      box-shadow: 0 6px 16px rgba(61, 58, 56, 0.08);
+      box-shadow: 0 6px 16px rgba(45, 49, 66, 0.08);
       overflow: hidden;
     }
 
@@ -861,6 +872,12 @@
     .folder-pill.b3 { background: #FEF3C7; color: #92400E; }
     .folder-pill.b4 { background: #CCFBF1; color: #0F766E; }
 
+    .id-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .inline-edit-id {
       width: 100%;
       border: 1.5px solid transparent;
@@ -877,6 +894,12 @@
       outline: none;
       background: #FFFFFF;
       border-color: #6366F1;
+    }
+
+    .auto-cleaned-note {
+      font-size: 11px;
+      color: #0F766E;
+      font-weight: 700;
     }
 
     .inline-edit-text {
@@ -977,7 +1000,7 @@
       background: rgba(255, 255, 255, 0.94);
       border-radius: var(--clay-radius-md);
       padding: 12px 14px;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(61, 58, 56, 0.05);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(45, 49, 66, 0.05);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1026,7 +1049,7 @@
       border-radius: 999px;
       overflow: hidden;
       margin-top: 12px;
-      box-shadow: inset 0 2px 4px rgba(61, 58, 56, 0.12);
+      box-shadow: inset 0 2px 4px rgba(45, 49, 66, 0.12);
     }
 
     .zip-progress-fill {
@@ -1215,7 +1238,7 @@
       background: rgba(255, 255, 255, 0.94);
       border-radius: var(--clay-radius-md);
       padding: 16px;
-      box-shadow: 0 4px 12px rgba(61, 58, 56, 0.06);
+      box-shadow: 0 4px 12px rgba(45, 49, 66, 0.06);
     }
 
     @media (max-width: 860px) {
@@ -1306,8 +1329,8 @@
           <path d="M38 23C36 17 41 14 42 20C44 15 48 17 45 23" stroke="#F4A261" stroke-width="3" stroke-linecap="round"/>
           <rect x="13" y="34" width="8" height="15" rx="4" fill="#95D5B2" stroke="#52B788" stroke-width="2"/>
           <rect x="59" y="34" width="8" height="15" rx="4" fill="#95D5B2" stroke="#52B788" stroke-width="2"/>
-          <circle cx="33" cy="41" r="2.6" fill="#3D3A38"/>
-          <circle cx="47" cy="41" r="2.6" fill="#3D3A38"/>
+          <circle cx="33" cy="41" r="2.6" fill="#2D3142"/>
+          <circle cx="47" cy="41" r="2.6" fill="#2D3142"/>
           <circle cx="28" cy="46" r="3.2" fill="#FFB7B2" opacity="0.85"/>
           <circle cx="52" cy="46" r="3.2" fill="#FFB7B2" opacity="0.85"/>
           <path d="M37 45L43 45L40 49.5Z" fill="#F4A261"/>
@@ -1322,9 +1345,9 @@
       <div class="top-title-group">
         <h1>
           通用旁白長停生稿與秒切打包工坊
-          <span class="badge-v5">v5 防當機 3000-3300字分段版</span>
+          <span class="badge-v6">v6 防重覆副檔名 + 3000-3300字分段版</span>
         </h1>
-        <p>自動將超長逐字稿切成 <strong>3,000～3,300 字</strong> 安全段落（絕不截斷句子），貼進 ElevenLabs 順暢不當機！</p>
+        <p>自動去除代號後方多餘的 <strong>.mp3</strong>（絕不會變成 <code>.mp3.mp3</code>），並將長稿安全切成 <strong>3,000～3,300 字</strong> 段落！</p>
       </div>
     </div>
 
@@ -1392,8 +1415,14 @@
           🏷️ 編號來源偵測：尚未輸入文字
         </span>
         <span class="helper-text" style="font-size:14px;">
-          ✨ 一字不改完整保留原文（包含「貳」等國字與標點）
+          ✨ 自動剝除 <code>.mp3</code> 重覆副檔名，一字不改保留原文（含「貳」等國字）
         </span>
+      </div>
+
+      <!-- 當偵測並自動去除 .mp3 後綴時顯示的薄荷提示徽章 -->
+      <div id="mp3StrippedBanner" class="mp3-stripped-banner">
+        <span id="mp3StrippedText">✨ 已自動去除 0 筆代號後方多餘的 .mp3 副檔名，避免匯出變成 .mp3.mp3</span>
+        <span id="mp3StrippedExamples" class="num-font" style="font-size:13.5px; color:#047857;"></span>
       </div>
     </section>
 
@@ -1514,8 +1543,8 @@
           <thead>
             <tr>
               <th style="width:36px;">#</th>
-              <th style="width:92px;">資料夾</th>
-              <th style="width:124px;">檔名代號</th>
+              <th style="width:94px;">資料夾</th>
+              <th style="width:136px;">乾淨檔名代號</th>
               <th>旁白文字（可直接微調）</th>
               <th style="width:82px;">開始時間</th>
               <th style="width:184px;">結束時間 & 微調</th>
@@ -1554,12 +1583,12 @@
             <option value="mp3">無損原音 .mp3（預設推薦，幀級精準直切）</option>
             <option value="wav">通用無壓縮 .wav（16-bit PCM）</option>
           </select>
-          <div class="helper-text" style="font-size:13.5px;">MP3 直接擷取原始音訊幀，零重新編碼失真。</div>
+          <div class="helper-text" style="font-size:13.5px;">自動去除代號原附帶的 <code>.mp3</code>，確保檔名為 <code>代號.mp3</code>。</div>
         </div>
 
         <div class="setting-box">
           <label for="zipFilenameInput">ZIP 壓縮檔名：</label>
-          <input type="text" id="zipFilenameInput" class="clay-text-input num-font" value="narration-clips-v5.zip" />
+          <input type="text" id="zipFilenameInput" class="clay-text-input num-font" value="narration-clips-v6.zip" />
           <div class="helper-text" style="font-size:13.5px;">所有分夾全部打包在同一個 ZIP 中下載。</div>
         </div>
       </div>
@@ -1598,7 +1627,7 @@
       <div>
         <h2 style="margin:0; font-size:1.25rem;">📖 旁白切音工坊・操作說明與名詞白話書</h2>
         <p style="margin:4px 0 0; font-size:15.5px; color:#2D3748;">
-          用最白話的方式把 4 個步驟、防當機 3,000～3,300 字分段與每個設定欄位一次講清楚！
+          用最白話的方式把 4 個步驟、防重複 <code>.mp3</code> 清理機制、防當機 3,000～3,300 字分段與每個欄位一次講清楚！
         </p>
       </div>
       <button type="button" id="btnBackToWorkspaceTop" class="clay-btn btn-pink">
@@ -1615,7 +1644,7 @@
             <strong>貼入逐字稿</strong>
           </div>
           <p class="helper-text" style="margin:0;">
-            把逐字稿（<code>.txt</code> 或 <code>.csv</code>）貼進步驟 1。有寫 <code>[p01_s1_q]</code> 就用它當檔名；沒寫的話，會用前綴自動編號。
+            把逐字稿（<code>.txt</code> 或 <code>.csv</code>）貼進步驟 1。就算原本寫成 <code>[p01_s1_q.mp3]</code>，系統也會自動去除多餘的 <code>.mp3</code>，避免匯出變成 <code>.mp3.mp3</code>。
           </p>
         </div>
 
@@ -1655,10 +1684,27 @@
       <h3 style="margin:0 0 12px 4px; font-size:1.12rem;">💡 每個核心功能的白話解釋</h3>
       <div class="glossary-grid">
 
+        <div class="glossary-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <h4 style="margin:0; font-size:1.05rem; color:#0F766E;">
+              ✨ 1. 為什麼代號裡的「.mp3」會被自動去除？
+            </h4>
+            <span style="background:#ECFDF5; color:#0F766E; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px;">
+              v6 自動防護
+            </span>
+          </div>
+          <p style="margin:0 0 8px; font-size:15px;">
+            有些老師或團隊的逐字稿在括號裡已經把副檔名寫進去了，例如 <code>[p01_s1_q.mp3] 先聽題目。</code>。如果不先幫它去除 <code>.mp3</code>，最後匯出加上副檔名時就會變成 <code>p01_s1_q.mp3.mp3</code>！
+          </p>
+          <p class="helper-text" style="margin:0;">
+            v6 會在讀取逐字稿及手動修改代號時，自動把結尾的 <code>.mp3</code>、<code>.wav</code>、<code>.m4a</code>、<code>.ogg</code> 清理乾淨，確保下載永遠是精準的 <strong><code>p01_s1_q.mp3</code></strong>。
+          </p>
+        </div>
+
         <div id="glossaryCardPrefix" class="glossary-card highlight-focus">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <h4 style="margin:0; font-size:1.05rem; color:#B45309;">
-              🏷️ 1.「純文字自動編號前綴」是做什麼用的？
+              🏷️ 2.「純文字自動編號前綴」是做什麼用的？
             </h4>
             <span style="background:#FEF3C7; color:#B45309; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px;">
               沒寫 [代號] 時才派上用場！
@@ -1672,12 +1718,12 @@
             <div class="compare-sub has-id">
               <strong>✅ 情況 A：您的逐字稿「有寫 [代號]」</strong>
               <div class="code-mini-block">
-                [p01_s1_q] 先聽題目。<br/>
+                [p01_s1_q.mp3] 先聽題目。<br/>
                 [p01_s1_01] 這是一張色紙。
               </div>
               <div style="margin-top:6px; color:#065F46; font-weight:700;">
                 → 輸出檔名：<code>p01_s1_q.mp3</code>、<code>p01_s1_01.mp3</code><br/>
-                （前綴欄位完全不會影響！）
+                （自動去除多餘 .mp3，前綴完全不影響！）
               </div>
             </div>
 
@@ -1697,25 +1743,13 @@
 
         <div class="glossary-card">
           <h4 style="margin:0 0 8px; font-size:1.05rem;">
-            ⚡ 2. 為什麼要自動切成「3,000～3,300 字」一段？
+            ⚡ 3. 為什麼要自動切成「3,000～3,300 字」一段？
           </h4>
           <p style="margin:0 0 8px; font-size:15px;">
             當逐字稿加上雙層長停標籤（<code>[long pause] [long pause]</code>）後，若一次貼上萬字進 ElevenLabs 網頁版，瀏覽器常會運算過久甚至當機。
           </p>
           <p class="helper-text" style="margin:0;">
-            v5 會連同長停標籤精算總字元數，在 <strong>3,000～3,300 字元之間尋找最近的完整句尾</strong>自動分段，絕不會把任何一句話從中間切斷！
-          </p>
-        </div>
-
-        <div class="glossary-card">
-          <h4 style="margin:0 0 8px; font-size:1.05rem;">
-            📁 3. 為什麼「單一資料夾檔案上限」預設 98 檔？
-          </h4>
-          <p style="margin:0 0 8px; font-size:15px;">
-            GitHub 網頁版有個硬性限制：<strong>每次拖曳上傳最多只能選 100 個檔案</strong>，只要超過 100 個就會整批被擋下。
-          </p>
-          <p class="helper-text" style="margin:0;">
-            程式預設 <strong>98 檔</strong>（留 2 檔安全緩衝），並把所有分夾 <code>batch_01/</code>、<code>batch_02/</code> 打包在<strong>同一個 ZIP</strong> 裡。您只要解壓縮一次，再把每個資料夾裡的檔案分批拖進 GitHub <strong>同一個目錄</strong>上傳即可！
+            系統會連同長停標籤精算總字元數，在 <strong>3,000～3,300 字元之間尋找最近的完整句尾</strong>自動分段，絕不會把任何一句話從中間切斷！
           </p>
         </div>
 
@@ -1771,14 +1805,14 @@
   <script>
     /**
      * =========================================================================
-     * 1. 本機儲存鍵名與預設示範逐字稿（完整保留「貳」等所有用字）
+     * 1. 本機儲存鍵名與預設示範逐字稿（包含 .mp3 代號示範與完整保留「貳」字）
      * =========================================================================
      */
-    const STORAGE_KEY = 'universal_narration_splitter_v5_state';
+    const STORAGE_KEY = 'universal_narration_splitter_v6_state';
 
-    const SAMPLE_SCRIPT_V5 = `===== 第 1 單元：認識一位小數 =====
-[p01_s1_q] 先聽題目。一張色紙平分成十份，一份是幾張？
-[p01_s1_01] 這是一張正方形色紙，我們把它叫做一張。
+    const SAMPLE_SCRIPT_V6 = `===== 第 1 單元：認識一位小數 =====
+[p01_s1_q.mp3] 先聽題目。一張色紙平分成十份，一份是幾張？
+[p01_s1_01.mp3] 這是一張正方形色紙，我們把它叫做一張。
 [p01_s1_02] 把它平分成十份，每一份都一樣大。
 [p01_s1_03] 其中的一份，是十份裡的一份，就是 十分之一 張。
 [p01_s1_04] 十分之一 張，寫成小數是 零點一 張，讀作零點一張。
@@ -1789,11 +1823,26 @@
 ===== 第 2 單元：自由純文字與 CSV 混用示範 =====
 歡迎來到今天的數學互動課，請先觀察畫面上的圖形。
 這一句沒有寫方括號編號，系統會自動用前綴幫它產生序號！
-custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是旁白。`;
+custom_csv_01.mp3,也支援兩欄式 CSV 格式，逗號左邊就算帶 .mp3 也會自動清除。`;
 
     /**
      * =========================================================================
-     * 2. 應用程式全域狀態
+     * 2. 自動去除代號結尾多餘的 .mp3 / .wav / .m4a / .ogg 副檔名工具
+     * =========================================================================
+     */
+    function stripAudioExtensionFromId(rawId) {
+      const trimmed = String(rawId || '').trim();
+      // 支援連環誤植如 .mp3.mp3 或大小寫 .MP3 / .WAV / .M4A / .OGG
+      const stripped = trimmed.replace(/(\.(mp3|wav|m4a|ogg))+$/i, '');
+      return {
+        cleanId: stripped,
+        wasStripped: stripped.length !== trimmed.length && stripped.length > 0
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 3. 應用程式全域狀態
      * =========================================================================
      */
     const state = {
@@ -1807,7 +1856,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       pauseMode: 'double',       // 'double' | 'single' | 'ellipsis'
       folderLimit: 98,
       folderPrefix: 'batch',
-      zipFilename: 'narration-clips-v5.zip',
+      zipFilename: 'narration-clips-v6.zip',
 
       units: [],
       flatItems: [],
@@ -1875,6 +1924,9 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       scriptDropWrapper: document.getElementById('scriptDropWrapper'),
       rawScriptTextarea: document.getElementById('rawScriptTextarea'),
       idSourceSummaryText: document.getElementById('idSourceSummaryText'),
+      mp3StrippedBanner: document.getElementById('mp3StrippedBanner'),
+      mp3StrippedText: document.getElementById('mp3StrippedText'),
+      mp3StrippedExamples: document.getElementById('mp3StrippedExamples'),
 
       splitModeGroup: document.getElementById('splitModeGroup'),
       chunkRangeControls: document.getElementById('chunkRangeControls'),
@@ -1917,7 +1969,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 3. 通用工具函式、深色外框切換與預覽彈窗
+     * 4. 通用工具函式、深色背景切換與預覽彈窗
      * =========================================================================
      */
     function switchPage(pageName, focusGlossaryId = null) {
@@ -2150,7 +2202,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 4. 萬用旁白文字解析器（一字不改保留原文與「貳」等所有用字）
+     * 5. 萬用旁白文字解析器（自動剝除 .mp3 副檔名 + 一字不改保留原文「貳」）
      * =========================================================================
      */
     function parseUniversalScript(rawText, prefixInput) {
@@ -2163,10 +2215,20 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       let autoIdCounter = 1;
       let explicitCount = 0;
       let autoCount = 0;
+      let strippedExtCount = 0;
+      const strippedExamples = [];
       const usedIds = new Set();
 
       const makeUniqueId = (candidate) => {
-        let base = candidate.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
+        const { cleanId, wasStripped } = stripAudioExtensionFromId(candidate);
+        if (wasStripped) {
+          strippedExtCount++;
+          if (strippedExamples.length < 3) {
+            strippedExamples.push(`${candidate.trim()} → ${cleanId}`);
+          }
+        }
+
+        let base = cleanId.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
         if (!base) base = `${prefixBase}${String(autoIdCounter++).padStart(3, '0')}`;
         let unique = base;
         let suffix = 2;
@@ -2174,7 +2236,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
           unique = `${base}_${suffix++}`;
         }
         usedIds.add(unique);
-        return unique;
+        return { id: unique, wasStripped };
       };
 
       for (let i = 0; i < lines.length; i++) {
@@ -2209,25 +2271,33 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         let id = '';
         let text = '';
         let idSource = 'explicit';
+        let extStripped = false;
 
         const mBracketId = trimmed.match(/^\[([^\]]+)\]\s*(.+)$/);
         if (mBracketId) {
-          id = makeUniqueId(mBracketId[1]);
+          const res = makeUniqueId(mBracketId[1]);
+          id = res.id;
+          extStripped = res.wasStripped;
           text = mBracketId[2].trim();
           explicitCount++;
         } else {
           const mTab = trimmed.match(/^([^\t]+)\t(.+)$/);
           const mCsv = trimmed.match(/^([A-Za-z0-9_\-\.]+)\s*,\s*(.+)$/);
           if (mTab && !/^(id|檔名|編號)$/i.test(mTab[1].trim())) {
-            id = makeUniqueId(mTab[1]);
+            const res = makeUniqueId(mTab[1]);
+            id = res.id;
+            extStripped = res.wasStripped;
             text = mTab[2].trim().replace(/^"(.*)"$/, '$1');
             explicitCount++;
           } else if (mCsv && !/^(id|檔名|編號)$/i.test(mCsv[1].trim())) {
-            id = makeUniqueId(mCsv[1]);
+            const res = makeUniqueId(mCsv[1]);
+            id = res.id;
+            extStripped = res.wasStripped;
             text = mCsv[2].trim().replace(/^"(.*)"$/, '$1');
             explicitCount++;
           } else {
-            id = makeUniqueId(`${prefixBase}${String(autoIdCounter++).padStart(3, '0')}`);
+            const res = makeUniqueId(`${prefixBase}${String(autoIdCounter++).padStart(3, '0')}`);
+            id = res.id;
             text = trimmed;
             idSource = 'auto';
             autoCount++;
@@ -2239,6 +2309,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
             id,
             text,
             idSource,
+            extStripped,
             unitKey: currentUnit.unitKey,
             unitTitle: currentUnit.title
           });
@@ -2258,12 +2329,12 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         });
       });
 
-      return { units, flatItems, explicitCount, autoCount, prefixBase };
+      return { units, flatItems, explicitCount, autoCount, strippedExtCount, strippedExamples, prefixBase };
     }
 
     /**
      * =========================================================================
-     * 5. 防當機智慧句尾分段演算法（精算含長停標籤總字元數，預設 3,000～3,300 字）
+     * 6. 防當機智慧句尾分段演算法（精算含長停標籤總字元數，預設 3,000～3,300 字）
      * =========================================================================
      */
     function getPauseSeparator() {
@@ -2297,7 +2368,6 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         const it = items[i];
         const addLen = (curItems.length === 0 ? 0 : sepLen) + it.text.length;
 
-        // 若加入這句會超過上限，且目前段落已有內容，則在上一句完整句尾結束此段
         if (curItems.length > 0 && (curLen + addLen > maxLimit)) {
           const scriptText = curItems.map(x => x.text).join(sep);
           const idxNum = chunks.length + 1;
@@ -2438,7 +2508,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         });
       }
 
-      const { units, flatItems, explicitCount, autoCount, prefixBase } = parseUniversalScript(state.rawText, state.autoPrefix);
+      const { units, flatItems, explicitCount, autoCount, strippedExtCount, strippedExamples, prefixBase } = parseUniversalScript(state.rawText, state.autoPrefix);
       state.units = units;
       state.flatItems = flatItems;
 
@@ -2472,6 +2542,14 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         dom.idSourceSummaryText.textContent = `🏷️ 編號來源偵測：${parts.join(' ｜ ')}`;
       }
 
+      if (strippedExtCount > 0) {
+        dom.mp3StrippedBanner.classList.add('visible');
+        dom.mp3StrippedText.textContent = `✨ 已自動去除 ${strippedExtCount} 筆代號後方多餘的 .mp3 副檔名，避免匯出變成 .mp3.mp3`;
+        dom.mp3StrippedExamples.textContent = strippedExamples.length > 0 ? `範例：${strippedExamples.join(' ｜ ')}` : '';
+      } else {
+        dom.mp3StrippedBanner.classList.remove('visible');
+      }
+
       updateFolderDistributionPreview();
       renderV1CardsGrid();
       renderUnitFilterPills();
@@ -2482,7 +2560,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 6. MP3 無損幀級解析器 & 16-bit PCM WAV 編碼器
+     * 7. MP3 無損幀級解析器 & 16-bit PCM WAV 編碼器
      * =========================================================================
      */
     const MP3_BR_V1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
@@ -2589,7 +2667,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 7. 音檔上傳（支援卡片指定句號範圍 & 整批時間順序上傳）與 DP 靜音谷對齊
+     * 8. 音檔上傳（支援卡片指定句號範圍 & 整批時間順序上傳）與 DP 靜音谷對齊
      * =========================================================================
      */
     function ensureAudioContext() {
@@ -3015,7 +3093,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     function renderUploadedFilesStrip() {
       dom.uploadedFilesStrip.innerHTML = '';
-      state.files.forEach((f, idx) => {
+      state.files.forEach((f) => {
         const pill = document.createElement('div');
         pill.className = 'uploaded-file-pill';
         const firstId = state.flatItems[f.startIdx]?.id || '';
@@ -3033,7 +3111,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 8. 互動式 Canvas 波形預覽抽屜與試聽控制
+     * 9. 互動式 Canvas 波形預覽抽屜與試聽控制
      * =========================================================================
      */
     function stopPlayback() {
@@ -3133,7 +3211,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 9. 互動式時間軸表格渲染
+     * 10. 互動式時間軸表格渲染
      * =========================================================================
      */
     function renderUnitFilterPills() {
@@ -3220,7 +3298,12 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         tr.innerHTML = `
           <td class="num-font" style="color:var(--text-soft); font-weight:700;">${idx + 1}</td>
           <td><span class="folder-pill num-font ${batchColorClass}">${folderName ? folderName : '根目錄'}</span></td>
-          <td><input type="text" class="inline-edit-id" data-idx="${idx}" value="${escapeHtml(it.id)}" title="可直接編輯匯出檔名" /></td>
+          <td>
+            <div class="id-cell-wrap">
+              <input type="text" class="inline-edit-id" data-idx="${idx}" value="${escapeHtml(it.id)}" title="可直接編輯匯出檔名（自動去除多餘 .mp3）" />
+              ${it.extStripped ? '<span class="auto-cleaned-note">✨ 已去 .mp3</span>' : ''}
+            </div>
+          </td>
           <td><input type="text" class="inline-edit-text" data-idx="${idx}" value="${escapeHtml(it.text)}" title="可直接編輯旁白文字" /></td>
           <td class="num-font" style="font-size:14.5px; color:var(--text-muted);">${formatMMSS(seg.startSec) || '--:--.--'}</td>
           <td>
@@ -3265,7 +3348,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 10. 純前端離線 CRC-32 UTF-8 ZIP 壓縮器（支援 batch_01/xxx.mp3 子資料夾）
+     * 11. 純前端離線 CRC-32 UTF-8 ZIP 壓縮器（支援 batch_01/xxx.mp3 子資料夾）
      * =========================================================================
      */
     const CRC32_TABLE = (() => {
@@ -3357,7 +3440,9 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       state.flatItems.forEach((it, idx) => {
         const seg = state.segments[idx];
         if (seg && seg.startSec !== null && seg.endSec !== null && seg.endSec > seg.startSec) {
-          validList.push({ idx, id: it.id, startSec: seg.startSec, endSec: seg.endSec });
+          // 匯出前再次雙重保險去除任何結尾 .mp3/.wav，確保絕無 .mp3.mp3
+          const { cleanId } = stripAudioExtensionFromId(it.id);
+          validList.push({ idx, id: cleanId || it.id, startSec: seg.startSec, endSec: seg.endSec });
         }
       });
 
@@ -3401,7 +3486,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
         dom.zipProgressFill.style.width = '100%';
         const blob = buildUtf8ZipBlob(zipEntries);
-        let zipName = (dom.zipFilenameInput.value || 'narration-clips-v5.zip').trim();
+        let zipName = (dom.zipFilenameInput.value || 'narration-clips-v6.zip').trim();
         if (!zipName.toLowerCase().endsWith('.zip')) zipName += '.zip';
 
         const url = URL.createObjectURL(blob);
@@ -3427,7 +3512,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
 
     /**
      * =========================================================================
-     * 11. 事件綁定與啟動初始化
+     * 12. 事件綁定與啟動初始化
      * =========================================================================
      */
     function readScriptFile(file) {
@@ -3444,7 +3529,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
     function initApp() {
       const hasSaved = loadStateFromStorage();
       if (!hasSaved || !state.rawText.trim()) {
-        state.rawText = SAMPLE_SCRIPT_V5;
+        state.rawText = SAMPLE_SCRIPT_V6;
       }
 
       applyDarkMode(state.darkMode);
@@ -3490,7 +3575,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         closeScriptPreviewModal();
       });
 
-      // 字體縮放與深色外框切換
+      // 字體縮放與深色背景切換
       const applyFontScale = (scale, activeBtn) => {
         document.documentElement.style.setProperty('--font-scale', String(scale));
         [dom.btnFontDown, dom.btnFontReset, dom.btnFontUp].forEach(b => b.classList.remove('active'));
@@ -3517,7 +3602,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         state.pauseMode = 'double';
         state.folderLimit = 98;
         state.folderPrefix = 'batch';
-        state.zipFilename = 'narration-clips-v5.zip';
+        state.zipFilename = 'narration-clips-v6.zip';
         state.savedLocksById = {};
         state.copiedCardKeys.clear();
         state.files = [];
@@ -3528,7 +3613,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         dom.chunkMaxInput.value = '3300';
         dom.folderLimitInput.value = '98';
         dom.folderPrefixInput.value = 'batch';
-        dom.zipFilenameInput.value = 'narration-clips-v5.zip';
+        dom.zipFilenameInput.value = 'narration-clips-v6.zip';
 
         dom.splitModeGroup.querySelectorAll('.mode-pill-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.splitMode === 'chunk');
@@ -3566,10 +3651,10 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       });
 
       dom.btnLoadSample.addEventListener('click', () => {
-        state.rawText = SAMPLE_SCRIPT_V5;
+        state.rawText = SAMPLE_SCRIPT_V6;
         dom.rawScriptTextarea.value = state.rawText;
         refreshParsedScript(false);
-        showToast('✨ 已載入範例逐字稿！');
+        showToast('✨ 已載入範例逐字稿（含自動去除 .mp3 示範）！');
       });
 
       dom.btnClearScript.addEventListener('click', () => {
@@ -3671,7 +3756,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Eleven_v4_防當機3000-3300字分段生稿.txt';
+        a.download = 'eleven-v4-3000-3300-chunks.txt';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast('💾 已下載防當機分段生稿 (.txt)');
@@ -3807,8 +3892,17 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
       dom.timelineTableBody.addEventListener('change', (e) => {
         const idx = Number(e.target.dataset.idx);
         if (e.target.classList.contains('inline-edit-id')) {
-          const newId = e.target.value.trim().replace(/[\\/:*?"<>|\s]+/g, '_');
-          if (newId) state.flatItems[idx].id = newId;
+          const { cleanId, wasStripped } = stripAudioExtensionFromId(e.target.value);
+          const newId = cleanId.replace(/[\\/:*?"<>|\s]+/g, '_');
+          if (newId) {
+            state.flatItems[idx].id = newId;
+            state.flatItems[idx].extStripped = wasStripped;
+            e.target.value = newId;
+            if (wasStripped) {
+              showToast(`✨ 已自動去除代號後方多餘的 .mp3（儲存為 ${newId}）`);
+            }
+          }
+          renderTimelineRows();
           renderV1CardsGrid();
           saveStateToStorage();
         } else if (e.target.classList.contains('inline-edit-text')) {
@@ -3821,7 +3915,7 @@ custom_csv_01,也支援兩欄式 CSV 格式，逗號左邊是檔名、右邊是�
             state.segments[idx].endSec = val;
             state.segments[idx].locked = true;
             if (idx + 1 < state.segments.length && state.segments[idx + 1].startSec !== null) {
-              state.segments[idx + 1].startSec = val;
+              state.segments[index + 1].startSec = val;
             }
             renderTimelineRows();
             drawMainWaveform();
