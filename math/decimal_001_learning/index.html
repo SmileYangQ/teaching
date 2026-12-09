@@ -457,21 +457,6 @@ section.dp{overflow:visible}
 .dp .pract{max-height:none!important;overflow:visible!important}
 .dp .game .ghead{display:none!important}
 .dp .hint .hl{display:block;margin:6px 0}
-#gfloat{position:fixed;left:0;top:28%;z-index:44;display:none;--k:1;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
-#gfloat.on{display:block}
-#gfh{width:calc(72px*var(--k));height:calc(66px*var(--k));min-width:44px;min-height:40px;padding:0;border-radius:0 16px 16px 0;border:3px solid #c96a0a;border-left:0;background:#fff7ec;font-size:calc(38px*var(--k));line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-#gfl{display:none;position:absolute;top:0;left:calc(100% + 8px);width:calc(540px*var(--k));background:#fff;border:3px solid #e7c9a0;border-radius:18px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);flex-direction:column;gap:10px}
-#gfloat.open #gfl{display:flex}
-#gfl .gft{display:flex;justify-content:space-between;align-items:center;font-size:calc(34px*var(--k));font-weight:700;color:#2a2730}
-#gfl .gft span{color:#e0442f}
-#gfl .gfd{display:flex;flex-wrap:wrap;gap:6px}
-#gfl .gd{width:calc(46px*var(--k));height:calc(46px*var(--k));min-width:26px;min-height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #e7c9a0;background:#fff7ec;font-size:calc(24px*var(--k));font-weight:700}
-#gfl .gd.ok{background:#e0442f;color:#fff;border-color:#e0442f}
-#gfl .gd.mid{background:#f39a2b;color:#fff;border-color:#f39a2b}
-#gfl .gd.cur{border-color:#1d4f8b;border-width:3px}
-#gfl .gfa{font-size:calc(26px*var(--k));color:#2a2730}
-#gfl .gfa input{transform:scale(1.5);margin-right:10px}
-#gfl button{font:inherit;font-size:calc(30px*var(--k));padding:8px 16px;border-radius:14px;border:3px solid #1d4f8b;background:#fff;color:#1d4f8b;cursor:pointer;text-align:left}
 .dp .cap .capin{display:block}
 #segfloat{position:fixed;z-index:44;display:none;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif;--k:1}
 #segfloat.on{display:block}
@@ -560,13 +545,40 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .qmode .q.boff .lpick,.qmode .q.boff .lbwrap,.qmode .q.boff .qact{display:none}
 .qmode .qempty{font-size:38px;color:#7a4b00;text-align:center;padding:150px 24px;border:4px dashed #e7c9a0;border-radius:24px;background:#fffdf7;line-height:1.6}
 .qmode .qleft[hidden]{display:none}
-#gfloat.qm #gfl{position:fixed;top:10px;left:max(54px,calc(82px*var(--k)));width:calc(820px*var(--k));max-height:calc(100vh - 20px);overflow-y:auto}
-#gfl .gfd.gfq{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,11),auto);gap:calc(6px*var(--k)) calc(10px*var(--k))}
-#gfl .gq1{display:flex;align-items:center;gap:calc(8px*var(--k));font-size:max(13px,calc(24px*var(--k)));padding:calc(3px*var(--k)) calc(8px*var(--k));border-width:2px;border-radius:calc(12px*var(--k));white-space:nowrap;text-align:left}
-#gfl .gq1 i{font-style:normal;flex:none;width:calc(38px*var(--k));height:calc(38px*var(--k));min-width:22px;min-height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff7ec;border:2px solid #e7c9a0;font-weight:700;font-size:max(12px,calc(22px*var(--k)))}
-#gfl .gq1.cur{border-color:#e0442f;background:#fff0e6}
-#gfl .gq1.cur i{background:#e0442f;color:#fff;border-color:#e0442f}
-#gfl .gq1:disabled{opacity:.35;cursor:not-allowed}
+.qmode .blx{display:flex;flex-direction:column;gap:14px}
+.qmode .blbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:22px;color:#7a4b00}
+.qmode .blk{font-weight:700;color:#a88660;margin-right:2px}
+.qmode .blt{font:inherit;font-size:22px;padding:4px 14px;border-radius:14px;border:3px solid #1d4f8b;background:#fff;color:#1d4f8b;cursor:pointer;min-height:44px}
+.qmode .blt.on{background:#1d4f8b;color:#fff}
+.qmode .bltpl{display:contents}
+.qmode .blrows{display:flex;flex-direction:column;gap:14px}
+.qmode .blrow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#fff0c2;border-radius:20px;padding:12px 16px}
+.qmode .blsl{display:inline-flex;align-items:center;gap:8px}
+.qmode .bln{width:130px;height:68px;font-size:38px;text-align:center;border:4px solid #c96a0a;border-radius:16px;background:#fff;color:#16365f;font-family:inherit;box-sizing:border-box}
+.qmode .blu{min-width:110px;height:68px;font-size:32px;font-family:inherit;border:4px solid #1d4f8b;border-radius:16px;background:#fff;color:#1d4f8b;cursor:pointer;padding:0 10px;box-sizing:border-box}
+.qmode .blu.empty{border-style:dashed;background:transparent}
+.qmode .bleq{font-size:46px;color:#7a4b00;margin:0 6px}
+.qmode .blck{width:56px;height:56px;border-radius:50%;border:3px solid #2e8b57;background:#fff;color:#2e8b57;font-size:28px;cursor:pointer;margin-left:6px;padding:0}
+.qmode .blmk{font-size:28px;font-weight:700}
+.qmode .blmk.ok{color:#2e8b57}
+.qmode .blmk.no{color:#e0442f}
+.qmode .blfb{font-size:24px;color:#e0442f;min-height:30px}
+.qmode .blbd{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.qmode .blbd[hidden]{display:none}
+.qmode .blcfg{display:flex;flex-direction:column;gap:14px}
+.qmode .blcfg[hidden]{display:none}
+.qmode .lbwrap{text-align:center}
+.qmode .lenb{justify-content:center}
+.dp .game .lcell.hid0{width:0;border:0;background:none;overflow:visible}
+.dp .game .lcell.hid0 .lhd{visibility:hidden;font-size:32px;background:none}
+.dp .game .lcell.hid0 .lpt{display:none}
+.dp .game .lcell.hid0 .lc{margin-left:-190px;width:190px;caret-color:transparent;background:transparent!important}
+.dp .game .lcell.hid0::before{content:"";position:absolute;right:0;top:-20px;bottom:-20px;width:480px;cursor:text}
+.dp .game .lcell.hid0+.lcell{border-left:3px solid #8f9aa6}
+.qmode .blpick{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:24px}
+.qmode .blt.big{font-size:34px;padding:10px 34px;min-height:72px}
+.qmode .blk2{font-size:22px;color:#7a4b00;display:inline-flex;align-items:center;gap:8px;margin-left:8px}
+.qmode .blk2 input{width:24px;height:24px}
 #qrail{position:fixed;right:6px;top:40%;z-index:44;display:none;flex-direction:column;gap:calc(10px*var(--k,1));--k:1;font-family:IansuiLocal,Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 #qrail.on{display:flex}
 #qrail button{width:calc(72px*var(--k));min-width:46px;padding:calc(6px*var(--k)) 2px;border-radius:calc(14px*var(--k));border:3px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;font-family:inherit;box-shadow:0 3px 10px rgba(0,0,0,.2);line-height:1.15}
@@ -589,7 +601,10 @@ section.dp .part{position:relative;padding:10px 40px 0;height:1080px}
 .tocx .tcard{background:#fff;border-radius:24px;padding:calc(10px*var(--tz,1)) calc(16px*var(--tz,1)) calc(12px*var(--tz,1));box-shadow:0 4px 0 #e8d9b0}
 .tocx .tcard.off{opacity:.5}
 .tocx .tcard h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 calc(4px*var(--tz,1));font-size:calc(30px*var(--tz,1));color:#7a4b00;line-height:1.25}
-.tocx .tcard h3 .tt{font:inherit;font-weight:700;color:#7a4b00;border:none;background:transparent;text-align:left;padding:2px 6px;border-radius:12px;cursor:pointer}
+.tocx .tcard h3{flex-wrap:wrap}
+.tocx .tbl{font:inherit;font-size:calc(19px*var(--tz,1));padding:calc(3px*var(--tz,1)) calc(12px*var(--tz,1));border-radius:12px;border:2px solid #c96a0a;background:#fff7ec;color:#7a4b00;cursor:pointer;white-space:nowrap;margin-left:auto}
+.tocx .tbl:disabled{opacity:.3;cursor:default;border-color:#d8c9aa;background:#fff}
+.tocx .tcard h3 .tt{flex:1 1 auto;font:inherit;font-weight:700;color:#7a4b00;border:none;background:transparent;text-align:left;padding:2px 6px;border-radius:12px;cursor:pointer}
 .tocx .tcard h3 .tt:hover,.tocx .tseg:hover{background:#FFF0C2}
 .tocx .tmv{display:flex;gap:calc(12px*var(--tz,1));flex:none;margin-left:calc(8px*var(--tz,1))}
 .tocx .tmv button{font-size:calc(17px*var(--tz,1));min-width:calc(34px*var(--tz,1));height:calc(30px*var(--tz,1));border-radius:10px;border:2px solid #1d4f8b;background:#fff;color:#1d4f8b;cursor:pointer;padding:0 4px;line-height:1}
@@ -1345,7 +1360,7 @@ class Player{
   $('.endcard',this.root).hidden=true;
   this.setPlaying(play);if(play)this.run()}
  refit(){fitGlows(this.svg)}
- practice(){this.pause();$('.vbox',this.root).hidden=true;$('.pract',this.root).hidden=false;$$('.segs button[data-i]',this.root).forEach(b=>b.classList.remove('on'));$('.segs .pr',this.root).classList.add('on')}
+ practice(){this.pause();$('.vbox',this.root).hidden=true;$('.pract',this.root).hidden=false;$$('.segs button[data-i]',this.root).forEach(b=>b.classList.remove('on'));$('.segs .pr',this.root).classList.add('on');const qb0=$('.game.qmode',this.root);if(qb0&&qb0._enterPractice)qb0._enterPractice(this.si)}
  setPlaying(p){this.playing=p;$('.pl',this.root).textContent=p?'⏸️':(this.done?'🔄':'▶️');$('.bigplay',this.root).hidden=p||this.everPlayed;if(p)this.everPlayed=true}
  run(){const tok=this.tok,seg=this.segs[this.si],step=seg.steps[this.st],vq=$('.vq',this.root),S=this.svg;
   const main=()=>{if(tok!==this.tok)return;S.classList.remove('hold');vq.classList.remove('reading');this.cap.innerHTML=capHtml(step.cap);const t0=performance.now();
@@ -1561,11 +1576,11 @@ window.__lenGen=[
 ,
  ()=>{const m=R(1,9),y=R(1,9);return{w:'m',q:`${m}.${y}公尺是幾公分？`,cells:[String(m),String(y),'0'],pts:[2],hint:`${m}.${y}擠在公尺。${m}留在公尺，${y}往後移一格。小數點要移到公分的右下角。公分這一格是空的，要補 0。`}},
  ()=>{const m=R(1,9),z=R(1,9);return{w:'m',q:`${m}公尺${z}公分是幾公分？`,cells:[String(m),'0',String(z)],pts:[2],hint:`${m}公尺，${m}寫在公尺。${z}公分，${z}寫在公分。中間這一格是空的，要補 0。小數點點在公分的右下角。`}},
- ()=>{const n=lnz(R(11,29));return{w:'M',q:`${n}公尺是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0','0'],pts:[3],hint:`${n}公尺有兩位數，公尺的前面要多一格。${n%10}寫在公尺，${Math.floor(n/10)}往前移到前面那一格。小數點點在公分的右下角。中間這一格和公分都要補 0。`}},
- ()=>{const n=lnz(R(11,29)),z=R(1,9);return{w:'M',q:`${n}公尺${z}公分是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0',String(z)],pts:[3],hint:`${n}公尺有兩位數，公尺的前面要多一格。${z}公分，${z}寫在公分。中間這一格是空的，要補 0。小數點點在公分的右下角。`}}
+ ()=>{const n=lnz(R(11,29));return{w:'M',q:`${n}公尺是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0','0'],pts:[3],hint:`${n}公尺有兩位數：個位數 ${n%10} 寫在公尺這一格，十位數 ${Math.floor(n/10)} 往前寫在它的前面。小數點點在公分的右下角。中間這一格和公分都要補 0。`}},
+ ()=>{const n=lnz(R(11,29)),z=R(1,9);return{w:'M',q:`${n}公尺${z}公分是幾公分？`,cells:[String(Math.floor(n/10)),String(n%10),'0',String(z)],pts:[3],hint:`${n}公尺有兩位數：個位數 ${n%10} 寫在公尺這一格，十位數 ${Math.floor(n/10)} 往前寫在它的前面。${z}公分，${z}寫在公分。中間這一格是空的，要補 0。小數點點在公分的右下角。`}}
 ].map(g=>()=>Object.assign({custom:'len'},g()));
 function lenCard(sp,opt={}){const el=document.createElement('div');el.className='q wide';const hd=lbHead(sp.w),zn=lbNames(sp.w),pickW=sp.w==='M'?'m':sp.w;
- el.innerHTML=`<div class="qbody"><span class="tag">長度定位板</span><div class="qt">${sp.q}</div><div class="lpick"><span class="lpq">先想一想，要用哪一塊定位板？</span><button type="button" class="btn ghost lpb" data-w="m">m　×　cm</button><button type="button" class="btn ghost lpb" data-w="f">cm　mm</button></div><div class="lbwrap" hidden><div class="lbname">${sp.w==='m'||sp.w==='M'?'「尺 × 分」定位板':'「分 毫」定位板'}</div><div class="lenb">${hd.map((t,i)=>`<div class="lcell${t==='×'||t===''?' x':''}"><div class="lhd">${t||'&nbsp;'}</div><input class="lc" data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${zn[i]}"><button type="button" class="lpt" data-i="${i}" title="點小數點" aria-label="${zn[i]}右下角的小數點"></button></div>`).join('')}</div><p class="lhelp">一格寫一個數字，空格補 0；再點格子右下角的圓圈，點出小數點。</p></div><div class="qact"><button class="btn chk" type="button" disabled>檢查答案</button><span class="fb" aria-live="polite"></span></div><div class="hint" hidden><span class="hph" hidden>提示</span></div></div>${TICK}`;
+ el.innerHTML=`<div class="qbody"><span class="tag">長度定位板</span><div class="qt">${sp.q}</div><div class="lpick"><span class="lpq">先想一想，要用哪一塊定位板？</span><button type="button" class="btn ghost lpb" data-w="m">m　×　cm</button><button type="button" class="btn ghost lpb" data-w="f">cm　mm</button></div><div class="lbwrap" hidden><div class="lbname">${sp.w==='m'||sp.w==='M'?'「尺 × 分」定位板':'「分 毫」定位板'}</div><div class="lenb">${hd.map((t,i)=>`<div class="lcell${t==='×'||t===''?' x':''}${sp.w==='M'&&i===0?' hid0':''}"><div class="lhd">${t||'&nbsp;'}</div><input class="lc" data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${zn[i]}"><button type="button" class="lpt" data-i="${i}" title="點小數點" aria-label="${zn[i]}右下角的小數點"></button></div>`).join('')}</div><p class="lhelp">一格寫一個數字，空格補 0；再點格子右下角的圓圈，點出小數點。</p></div><div class="qact"><button class="btn chk" type="button" disabled>檢查答案</button><span class="fb" aria-live="polite"></span></div><div class="hint" hidden><span class="hph" hidden>提示</span></div></div>${TICK}`;
  const hdEl=$('.hint',el),hLines=sp.hints||String(sp.hint).split('。').filter(x=>x.trim()).map(x=>x+'。');let hi=0;
  const nextHint=speak=>{if(hi>=hLines.length){if(speak&&hLines.length){stopSpeech();say(toSay(hLines[hLines.length-1]))}return}const ph=hdEl.querySelector('.hph');if(ph)ph.remove();const d=document.createElement('div');d.className='hl';d.textContent=(hi+1)+'. '+hLines[hi];hdEl.appendChild(d);hdEl.hidden=false;if(speak){stopSpeech();say(toSay(hLines[hi]))}hi++};
  el.addEventListener('click',e=>{if(e.target.closest('.hintb')){e.stopPropagation();el.dataset.hinted='1';nextHint(true)}},true);
@@ -2080,26 +2095,26 @@ function gameBox(b){const box=document.createElement('div');box.className='game'
  const finish=()=>{round++;const rd=store.get('d01rounds',{});rd[b]=round;store.set('d01rounds',rd);updProg();const st=res.filter(x=>x).length;
   box.innerHTML=`<div class="gend"><h3>過關了！</h3><div class="gstars" aria-label="一次就答對 ${st} 題">${'★'.repeat(st)}<span style="color:var(--line)">${'★'.repeat(10-st)}</span></div><p>${st===10?'10 題都是一次就答對，太厲害了！':`有 ${st} 題一次就答對，其他題想一想也答對了，很棒！`}</p><button class="btn warm gbig" type="button">再挑戰 10 題（第 ${round+1} 關）</button></div>`;$('.gbig',box).onclick=start;ding(true)};
  intro();return box}
-/* ---------- 題號選題型練習（第五單元新版；不計分）---------- */
+/* ---------- 題號選題型練習（第五單元新版；不計分）＋空白題 ---------- */
 const QPOOL={};window.__QPOOL=QPOOL;
 {const G4=GAME[4],LG=window.__lenGen||[];
  const q4a=()=>{const n=R(1,9);return{fig:rulerFig,q:`${n}公分 ＝ {0} 公尺`,f:[{t:'num',a:n/100}],hint:'1公分平分成100小格，1小格是 0.01 公尺。'}};
  const q4b=()=>{const n=nz(R(11,99));return{q:`${n}公分 ＝ {0} 公尺`,f:[{t:'num',a:n/100}],hint:`${n}公分是${n}個 0.01 公尺。`}};
  QPOOL[4]=[[G4[0]],[G4[1],G4[4]],[G4[2],G4[3]],[q4a],[q4b],[G4[6],G4[10]],[G4[7],G4[8],G4[9],G4[11],G4[12]],null,...LG.map(g=>[g]),null]}
 const qbNum=a=>String(+(+a).toFixed(6));
+/* 空白題：單位換算用的資料與算法 */
+const BLU=['','公尺','公分','毫米'],BLF={'公尺':1000,'公分':10,'毫米':1};
+const BLT=[{t:'？公尺 ＝ ？公分',L:['公尺'],R:['公分']},{t:'？公分 ＝ ？毫米',L:['公分'],R:['毫米']},{t:'？公分 ＝ ？公尺',L:['公分'],R:['公尺']},{t:'？公尺？公分 ＝ ？公分',L:['公尺','公分'],R:['公分']},{t:'？公分 ＝ ？公尺？公分',L:['公分'],R:['公尺','公分']}];
+const blTot=sd=>{let t=0;for(const x of sd){if(x.n===''||x.n==='.'||!x.u)return null;t+=parseFloat(x.n)*BLF[x.u]}return Math.round(t*1e6)/1e6};
+const blFill=(sd,tot)=>{if(sd.some(x=>!x.u))return false;let rem=tot;sd.forEach((x,i)=>{const f=BLF[x.u];if(i<sd.length-1){const q=Math.floor(rem/f+1e-9);x.n=String(q);rem=Math.round((rem-q*f)*1e6)/1e6}else x.n=qbNum(rem/f)});return true};
 function qBox(b){
  const pool=QPOOL[b],N=pool.length,box=document.createElement('div');box.className='game qmode';
- let cur=-1,card=null,sp=null,solved=false,lastKey='';
- const titleOf=i=>(SEGS[b]&&SEGS[b][i]&&SEGS[b][i].t)||'';
- box.innerHTML=`<div class="ghead" data-q="1"><b class="gtt">練習題號</b><label class="gauto"><input type="checkbox" class="gar"${autoRead?' checked':''}>自動唸題目</label><div class="gdots"></div><span class="gsc"></span><button class="btn ghost spk" type="button">${SPK}唸題目</button></div><div class="gq"></div>`;
- const dots=$('.gdots',box),gq=$('.gq',box);
- const drawDots=()=>{dots.innerHTML=range(N).map(i=>`<span class="gd${pool[i]?'':' off'}${i===cur?' cur':''}" data-n="${i+1}" data-t="${titleOf(i)}">${i+1}</span>`).join('')};
+ let cur=-1,card=null,sp=null,solved=false,lastKey='',mode='q';
+ const gq=document.createElement('div');gq.className='gq';box.appendChild(gq);
  const isLen=()=>!!(sp&&sp.custom==='len');
  const readQ=()=>{if(card)say(toSay(isLen()?card.querySelector('.qt').textContent:qText(sp)))};
- $('.gar',box).onchange=e=>{autoRead=e.target.checked;store.set('d01autoread',autoRead)};
- $('.spk',box).onclick=readQ;
- const empty=()=>{gq.innerHTML='<div class="qempty">請按左邊的 🎯，選一個題號。<br>題號和影片的段落一樣：第 3 段就按 3。</div>'};
- const ask=i=>{if(!pool[i])return;cur=i;solved=false;stopSpeech();drawDots();
+ /* ===== 出題模式 ===== */
+ const ask=i=>{if(!pool[i])return;mode='q';cur=i;solved=false;stopSpeech();
   const gens=pool[i];let s0,key,tr=0;do{s0=gens[(Math.random()*gens.length)|0]();key=(s0.q||'')+JSON.stringify(s0.f||s0.cells||'')}while(key===lastKey&&++tr<8);lastKey=key;sp=s0;
   const opt={game:true,qmode:true,onWin:()=>{solved=true}};
   card=isLen()?lenCard(sp,opt):qCard(sp,b,null,opt);card.classList.add('wide');
@@ -2110,36 +2125,80 @@ function qBox(b){
   if(card.querySelector('.qfig'))card.classList.add('figoff');
   {const f=card.querySelector('.qt input,.qt select,.qt .ch');if(f&&!isLen())setTimeout(()=>f.focus({preventScroll:true}),60)}
   if(autoRead)setTimeout(readQ,350)};
+ /* ===== 空白題模式 ===== */
+ const bl={ti:0,rows:[],board:0,bw:'m',nr:1,cfg:false,hid:true};
+ const mkRow=ti=>({L:BLT[ti].L.map(u=>({n:'',u})),R:BLT[ti].R.map(u=>({n:'',u}))});
+ const blReset=ti=>{bl.ti=ti;bl.rows=range(bl.nr).map(()=>mkRow(ti))};
+ const slotHTML=(arr,s)=>arr.map((x,i)=>`<span class="blsl"><input class="bln" data-s="${s}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="數字" value="${x.n}"><button type="button" class="blu${x.u?'':' empty'}" data-a="u" data-s="${s}" data-i="${i}" title="點一下換單位">${x.u||'　　'}</button></span>`).join('');
+ const drawRows=()=>{$('.blrows',box).innerHTML=bl.rows.map((r,ri)=>`<div class="blrow" data-r="${ri}">${slotHTML(r.L,'L')}<span class="bleq">＝</span>${slotHTML(r.R,'R')}<button type="button" class="blck" data-a="ck" title="檢查這一行">✓</button><span class="blmk"></span></div>`).join('')};
+ const drawTop=()=>{$('.bltpl',box).innerHTML=BLT.map((t,i)=>`<button type="button" class="blt${i===bl.ti?' on':''}" data-a="tpl" data-ti="${i}">${t.t}</button>`).join('')};
+ const boardHTML=w=>{const hd=lbHead(w),zn=lbNames(w),cell=(t,i,hid)=>`<div class="lcell${t==='×'||t===''?' x':''}${hid?' hid0':''}"><div class="lhd">${t||'&nbsp;'}</div><input class="lc" data-i="${i}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${hid?'前面的隱藏格':zn[i]}"><button type="button" class="lpt" data-i="${i}" title="點小數點" aria-label="小數點"></button></div>`;return `<div class="lenb">${w==='m'&&bl.hid?cell('',-1,true):''}${hd.map((t,i)=>cell(t,i,false)).join('')}</div>`};
+ const drawBoard=()=>{const bd=$('.blbd',box);if(!bd)return;bd.hidden=bl.board===0;if(bl.board===0)return;
+  if(bl.board===1){bd.innerHTML='<div class="blpick"><span class="blk">要用哪一種定位板？</span><button type="button" class="blt big" data-a="bw" data-w="m">尺 × 分</button><button type="button" class="blt big" data-a="bw" data-w="f">分　毫</button></div>';return}
+  bd.innerHTML=boardHTML(bl.bw);setTimeout(()=>{const f=bd.querySelector('input.lc');if(f)f.focus({preventScroll:true})},60)};
+ const drawBw=()=>{const ck=box.querySelector('.blcfg [data-a="hid"]');if(ck)ck.checked=bl.hid};
+ const fb=t=>{const f=$('.blfb',box);if(f)f.textContent=t};
+ const clearMark=row=>{const m=row&&row.querySelector('.blmk');if(m){m.textContent='';m.className='blmk'}};
+ const markRow=(ri,ok)=>{const row=gq.querySelector('.blrow[data-r="'+ri+'"]'),m=row&&row.querySelector('.blmk');if(m){m.textContent=ok?'✓ 對了':'✗ 再想想';m.className='blmk '+(ok?'ok':'no')}};
+ const checkRow=ri=>{const r=bl.rows[ri],lt=blTot(r.L),rt=blTot(r.R);if(lt==null||rt==null){fb('兩邊的數字和單位都要填好，才能檢查。（只想看答案，就按右邊的 👁）');return}fb('');const ok=Math.abs(lt-rt)<1e-6;markRow(ri,ok);ding(ok)};
+ const peekBlank=()=>{let skip=0,any=0;bl.rows.forEach(r=>{const lt=blTot(r.L),rt=blTot(r.R),has=[...r.L,...r.R].some(x=>x.n!=='');if(has)any++;if(lt!=null&&rt!=null)return;if(lt!=null){if(!blFill(r.R,lt))skip++}else if(rt!=null){if(!blFill(r.L,rt))skip++}else if(has)skip++});drawRows();bl.rows.forEach((r,ri)=>{const a=blTot(r.L),c=blTot(r.R);if(a!=null&&c!=null)markRow(ri,Math.abs(a-c)<1e-6)});fb(skip?`有 ${skip} 行還算不出來：要先在其中一邊打上數字和單位，另一邊的單位也要選好。（用筆手寫的，我讀不到喔）`:(any?'':'還沒有打上數字喔。要先在其中一邊打上數字和單位，我才算得出另一邊。（用筆手寫的，我讀不到喔）'))};
+ const showBlank=()=>{mode='b';bl.board=0;card=null;sp=null;solved=false;stopSpeech();if(!bl.rows.length)blReset(0);
+  gq.innerHTML='<div class="blx"><div class="blcfg"'+(bl.cfg?'':' hidden')+'><div class="blbar"><span class="blk">題型</span><span class="bltpl"></span></div><div class="blbar"><span class="blk">空格</span>左邊<button type="button" class="blt" data-a="lm" title="左邊少一格">－</button><button type="button" class="blt" data-a="lp" title="左邊多一格">＋</button>　右邊<button type="button" class="blt" data-a="rm" title="右邊少一格">－</button><button type="button" class="blt" data-a="rp" title="右邊多一格">＋</button>　<span class="blk">行數</span><button type="button" class="blt" data-a="rowm" title="少一行">－</button><button type="button" class="blt" data-a="rowp" title="多一行">＋</button></div><div class="blbar"><label class="blk2"><input type="checkbox" data-a="hid"> 尺 × 分前面有隱藏格（點板子左邊的空白處，或直接打數字）</label></div></div><div class="blrows"></div><div class="blfb" aria-live="polite"></div><div class="blbd" hidden></div></div>';
+  drawTop();drawRows();drawBw();drawBoard();setTimeout(()=>{const f=gq.querySelector('.bln');if(f)f.focus({preventScroll:true})},80)};
+ gq.addEventListener('click',e=>{if(mode!=='b')return;const pt=e.target.closest('.blbd .lpt');if(pt){pt.classList.toggle('on');return}
+  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+  if(a==='u'){const row=t.closest('.blrow'),x=bl.rows[+row.dataset.r][t.dataset.s][+t.dataset.i];x.u=BLU[(BLU.indexOf(x.u)+1)%BLU.length];t.textContent=x.u||'　　';t.classList.toggle('empty',!x.u);clearMark(row);return}
+  if(a==='tpl'){blReset(+t.dataset.ti);drawTop();drawRows();fb('');return}
+  if(a==='lm'||a==='lp'||a==='rm'||a==='rp'){const s=a[0]==='l'?'L':'R',add=a[1]==='p';bl.rows.forEach(r=>{const arr=r[s];if(add){if(arr.length<3){const last=arr.length?arr[arr.length-1].u:'';arr.push({n:'',u:last==='公尺'?'公分':last==='公分'?'毫米':''})}}else if(arr.length>1)arr.pop()});drawRows();return}
+  if(a==='rowp'){if(bl.rows.length<4)bl.rows.push({L:bl.rows[0].L.map(x=>({n:'',u:x.u})),R:bl.rows[0].R.map(x=>({n:'',u:x.u}))});bl.nr=bl.rows.length;drawRows();return}
+  if(a==='rowm'){if(bl.rows.length>1)bl.rows.pop();bl.nr=bl.rows.length;drawRows();return}
+  if(a==='clr'){blReset(bl.ti);drawRows();fb('');drawBoard();return}
+  if(a==='ck'){checkRow(+t.closest('.blrow').dataset.r);return}
+  if(a==='bw'){bl.bw=t.dataset.w;bl.board=2;drawBoard();return}
+  if(a==='hid'){bl.hid=t.checked;if(bl.board===2)drawBoard();return}});
+ gq.addEventListener('input',e=>{if(mode!=='b')return;const t=e.target;
+  if(t.classList.contains('bln')){let v=t.value.replace(/[^0-9.]/g,'');const p=v.indexOf('.');if(p>=0)v=v.slice(0,p+1)+v.slice(p+1).replace(/\./g,'');v=v.slice(0,8);if(v!==t.value)t.value=v;const row=t.closest('.blrow');bl.rows[+row.dataset.r][t.dataset.s][+t.dataset.i].n=v;clearMark(row)}
+  else if(t.classList.contains('lc')){t.value=t.value.replace(/\D/g,'').slice(0,1);const ins=[...gq.querySelectorAll('input.lc')],k=ins.indexOf(t);if(t.value&&ins[k+1])ins[k+1].focus()}});
+ gq.addEventListener('keydown',e=>{if(e.key!=='Enter'||mode!=='b')return;const t=e.target;if(!t.classList||!t.classList.contains('bln'))return;e.preventDefault();e.stopPropagation();const row=t.closest('.blrow'),ins=[...row.querySelectorAll('.bln')],k=ins.indexOf(t);if(ins[k+1])ins[k+1].focus();else checkRow(+row.dataset.r)});
+ /* ===== 給右側按鈕、目次使用的操作 ===== */
  box._pick=i=>ask(i);
- box._new=()=>{if(cur>=0)ask(cur)};
- box._board=()=>{if(!card||solved)return;if(isLen())card.classList.toggle('boff');else{const l=card.querySelector('.qleft');if(l){l.hidden=!l.hidden;card.classList.toggle('hasleft',!l.hidden)}}};
- box._fig=()=>{if(card&&card.querySelector('.qfig'))card.classList.toggle('figoff')};
- box._peek=()=>{if(!card||solved)return;stopSpeech();card.dataset.hinted='1';card.dataset.peek='1';card.classList.remove('figoff');
+ box._blank=on=>{if(on)showBlank()};
+ box._toggleBlank=()=>{if(mode==='b'){if(cur>=0)ask(cur);else box._enterPractice(0)}else showBlank()};
+ box._new=()=>{if(mode==='b'){blReset(bl.ti);drawRows();fb('');drawBoard();return}if(mode==='q'&&cur>=0)ask(cur)};
+ box._board=()=>{if(mode==='b'){bl.board=bl.board===2?0:1;drawBoard();return}if(!card||solved)return;if(isLen())card.classList.toggle('boff');else{const l=card.querySelector('.qleft');if(l){l.hidden=!l.hidden;card.classList.toggle('hasleft',!l.hidden)}}};
+ box._fig=()=>{if(mode==='b'){bl.cfg=!bl.cfg;const c=$('.blcfg',box);if(c)c.hidden=!bl.cfg;return}if(mode==='q'&&card&&card.querySelector('.qfig'))card.classList.toggle('figoff')};
+ box._peek=()=>{if(mode==='b'){peekBlank();return}if(!card||solved)return;stopSpeech();card.dataset.hinted='1';card.dataset.peek='1';card.classList.remove('figoff');
   if(isLen()){card.classList.remove('boff');const pw=sp.w==='M'?'m':sp.w,pb=card.querySelector('.lpb[data-w="'+pw+'"]');if(pb&&!pb.disabled)pb.click();card.querySelectorAll('input.lc').forEach((x,k)=>{x.value=sp.cells[k];x.classList.add('good')});card.querySelectorAll('.lpt').forEach(x=>x.classList.toggle('on',sp.pts.includes(+x.dataset.i)))}
   else sp.f.forEach((f,i)=>{if(f.t==='frac'){const bx=card.querySelector('.fin[data-i="'+i+'"]');if(bx){bx.querySelector('.fd').value=f.d;bx.querySelector('.fn').value=f.n}return}
    if(f.t==='ch'){card.querySelectorAll('.chs[data-i="'+i+'"] .ch').forEach(x=>x.classList.toggle('on',x.dataset.v===f.a));return}
    const nd=card.querySelector('input.ans[data-i="'+i+'"],select.ans[data-i="'+i+'"]');if(nd){nd.value=f.t==='sel'?f.a:qbNum(f.a);nd.classList.add('good')}});
-  const fb=card.querySelector('.fb');if(fb){fb.className='fb';fb.textContent='這是答案。按 Enter 再來一題'}const c0=card.querySelector('.chk');if(c0)c0.disabled=true;solved=true};
- box._enter=()=>{if(!card)return false;if(solved){ask(cur);return true}const c0=card.querySelector('.chk');if(c0&&!c0.disabled){c0.click();return true}return false};
- box._state=()=>{const fg=card&&card.querySelector('.qfig');return{has:!!card,solved,fig:!!fg,figOn:!!(fg&&!card.classList.contains('figoff')),boardOn:!!card&&(isLen()?!card.classList.contains('boff'):!!card.querySelector('.qleft:not([hidden])'))}};
- box.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(solved){e.preventDefault();e.stopPropagation();ask(cur);return}
+  const fbx=card.querySelector('.fb');if(fbx){fbx.className='fb';fbx.textContent='這是答案。按 Enter 再來一題'}const c0=card.querySelector('.chk');if(c0)c0.disabled=true;solved=true};
+ box._enter=()=>{if(mode==='b'||!card)return false;if(solved){ask(cur);return true}const c0=card.querySelector('.chk');if(c0&&!c0.disabled){c0.click();return true}return false};
+ box._enterPractice=si=>{if(mode==='b'||cur>=0)return;for(let d=0;d<N;d++){for(const j of [si+d,si-d]){if(j>=0&&j<N&&pool[j]){ask(j);return}}}};
+ box._state=()=>{if(mode==='b')return{has:true,blank:true,solved:false,fig:true,figOn:bl.cfg,boardOn:bl.board!==0};const fg=card&&card.querySelector('.qfig');return{has:!!card,blank:false,solved,fig:!!fg,figOn:!!(fg&&!card.classList.contains('figoff')),boardOn:!!card&&(isLen()?!card.classList.contains('boff'):!!card.querySelector('.qleft:not([hidden])'))}};
+ box.addEventListener('keydown',e=>{if(e.key!=='Enter'||mode!=='q')return;if(solved){e.preventDefault();e.stopPropagation();ask(cur);return}
   if(card&&e.target.matches&&e.target.matches('input.lc')){e.preventDefault();const c0=card.querySelector('.chk');if(c0&&!c0.disabled)c0.click()}},true);
- drawDots();empty();return box}
+ gq.innerHTML='<div class="qempty">請從目次的 🎯 進來，選一段的練習。</div>';return box}
 window.__qBox=qBox;
-/* 舞台外右側：📋 定位板／🖼 圖示／🔀 換一題／👁 看答案 */
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.lcell.hid0');if(c&&e.target===c){const i=c.querySelector('input.lc');if(i)i.focus()}});
+/* 旁白設定面板：加一列「練習時自動唸題目」（左邊的關卡選單拿掉了，勾選放這裡）*/
+{const vp=document.getElementById('vpanel'),nt=document.getElementById('voiceNote');if(vp&&nt&&!document.getElementById('autoRdChk')){const r=document.createElement('div');r.className='vr';r.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="autoRdChk"> 練習時自動唸題目</label>';vp.insertBefore(r,nt);const cb=r.querySelector('input');cb.checked=!!autoRead;cb.onchange=()=>{autoRead=cb.checked;store.set('d01autoread',autoRead)}}}
+/* 舞台外右側：📋 定位板／🖼 圖示／🔀 換一題／👁 看答案／✏️ 空白題 */
 {const RL=document.createElement('div');RL.id='qrail';
- RL.innerHTML='<button type="button" id="qr-board" title="定位板"><b>📋</b><span>定位板</span></button><button type="button" id="qr-fig" title="圖示"><b>🖼</b><span>圖示</span></button><button type="button" id="qr-new" title="換一題（R）"><b>🔀</b><span>換一題</span></button><button type="button" id="qr-ans" title="看答案（老師用）"><b>👁</b><span>看答案</span></button>';
+ RL.innerHTML=[['board','📋','定位板','定位板'],['fig','🖼','圖示','圖示'],['new','🔀','換一題','換一題（R）'],['ans','👁','看答案','看答案（老師用）'],['blank','✏️','空白題','空白題：自己填數字和單位']].map(([id,e,t,tt])=>`<button type="button" id="qr-${id}" title="${tt}"><b>${e}</b><span>${t}</span></button>`).join('');
  document.body.appendChild(RL);
  const A=()=>{const sl=SL[c];return sl?sl.querySelector('.pract:not([hidden]) .game.qmode'):null},Q=id=>document.getElementById('qr-'+id);
  const sync=()=>{const bx=A();RL.classList.toggle('on',!!bx);if(!bx)return;
   RL.style.setProperty('--k',Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920));
   const s=bx._state();Q('board').disabled=!s.has||s.solved;Q('board').classList.toggle('on',s.boardOn);Q('fig').disabled=!s.fig;Q('fig').classList.toggle('on',s.figOn);Q('new').disabled=!s.has;Q('ans').disabled=!s.has||s.solved;
-  if(!bx._opened&&!s.has){const g=document.getElementById('gfloat'),h=document.getElementById('gfh');if(g&&g.classList.contains('on')){bx._opened=1;if(!g.classList.contains('open'))h.click()}}};
+  Q('blank').classList.toggle('on',s.blank);Q('blank').querySelector('span').textContent=s.blank?'回出題':'空白題';
+  Q('fig').querySelector('b').textContent=s.blank?'⚙️':'🖼';Q('fig').querySelector('span').textContent=s.blank?'題型':'圖示';Q('fig').title=s.blank?'題型、空格、行數設定':'圖示';
+  Q('new').querySelector('b').textContent=s.blank?'🧹':'🔀';Q('new').querySelector('span').textContent=s.blank?'清除':'換一題';Q('new').title=s.blank?'清除重來':'換一題（R）'};
  RL.addEventListener('mousedown',e=>e.preventDefault());
  const run=fn=>()=>{const bx=A();if(bx){bx[fn]();sync()}};
- Q('board').onclick=run('_board');Q('fig').onclick=run('_fig');Q('new').onclick=run('_new');Q('ans').onclick=run('_peek');
+ Q('board').onclick=run('_board');Q('fig').onclick=run('_fig');Q('new').onclick=run('_new');Q('ans').onclick=run('_peek');Q('blank').onclick=run('_toggleBlank');
  window.__qEnter=()=>{const bx=A();return !!(bx&&bx._enter())};
- window.__qNew=()=>{const bx=A();if(bx&&bx._state().has){bx._new();return true}return false};
+ window.__qNew=()=>{const bx=A();if(bx&&bx._state().has&&!bx._state().blank){bx._new();return true}return false};
  setInterval(sync,300);window.addEventListener('resize',()=>setTimeout(sync,60))}
 makeSheet();
 /* ---------- 接上簡報（原本的分頁改由簡報換頁處理） ---------- */
@@ -2202,6 +2261,7 @@ const tocSegs=P=>{const e=SL[PAGES.indexOf(P)],v=e&&e.querySelector('.vid[data-b
 const tocUnits=()=>{const ps=PAGES.filter(P=>P.oid!==TOCO),by={},out=[];ps.forEach(P=>by[P.id]=P);tocSt.ord.forEach(id=>{if(by[id]){out.push(by[id]);delete by[id]}});ps.forEach(P=>{if(by[P.id])out.push(P)});return out};
 const tocCard=(P,th,kk)=>{const {b,s}=tocSegs(P),pool=(window.__QPOOL||{})[b]||null,off=HID.has(P.id)?' off':'';
  let h=`<div class="tcard${off}"><h3>`+(th?`<span>${P.t}</span>`:`<button type="button" class="tt" data-act="tocgo" data-i="${P.oid}">${P.t}</button>`);
+ if(!th&&s.length)h+=`<button type="button" class="tbl" data-tc="blank" data-o="${P.oid}" title="${pool?'空白題：自己填數字和單位':'這個單元的空白題還沒做'}"${pool?'':' disabled'}>✏️ 空白題</button>`;
  if(tocEdit&&!th)h+=`<span class="tmv"><button type="button" data-tc="top" data-id="${P.id}" title="移到最前面">⤒</button><button type="button" data-tc="back" data-id="${P.id}" title="往前移一個">◀</button><button type="button" data-tc="fwd" data-id="${P.id}" title="往後移一個">▶</button></span>`;
  h+='</h3>';
  if(!s.length&&CHN[P.ch])h+=`<div class="tsub">${CHN[P.ch]}</div>`;
@@ -2219,8 +2279,8 @@ function tocHTMLnew(th){const z=tocSt.z,nc=TCOL[z],cols=Array.from({length:nc},(
   +`<div class="tcg pscroll">${cols.map(c=>`<div class="tcc" style="flex:${c.w} 1 0">${c.c.join('')}</div>`).join('')}</div></div>`}
 function tocOpen(oid,si,mode){const i=idxOf(oid);if(i<0)return;go(i);
  const run=n=>{const r=SL[i].querySelector('.vid[data-b]'),P=r&&window.__dp.players[r.dataset.b];if(!P){if(n<6)setTimeout(()=>run(n+1),120);return}
-  if(mode==='seg')P.go(si,0,true);else{P.practice();const bx=r.querySelector('.game.qmode');if(bx&&bx._pick)bx._pick(si)}};run(0)}
-function tocAct(q){const a=q.dataset.tc;if(a==='seg'||a==='pr'){tocOpen(+q.dataset.o,+q.dataset.i,a);return}
+  if(mode==='seg')P.go(si,0,true);else{P.practice();const bx=r.querySelector('.game.qmode');if(mode==='blank'){if(bx&&bx._blank)bx._blank(true)}else if(bx&&bx._pick)bx._pick(si)}};run(0)}
+function tocAct(q){const a=q.dataset.tc;if(a==='seg'||a==='pr'||a==='blank'){tocOpen(+q.dataset.o,+(q.dataset.i||0),a);return}
  if(a==='zp'){if(tocSt.z<TZS.length-1)tocSt.z++}else if(a==='zm'){if(tocSt.z>0)tocSt.z--}
  else if(a==='edit')tocEdit=!tocEdit;
  else if(a==='rst')tocSt.ord=[];
@@ -2230,7 +2290,7 @@ function tocHTML(th){if(typeof tocHTMLnew==='function')return tocHTMLnew(th);let
  CH.forEach((c,ci)=>{h+=`<div class="ch"><h3>${c}</h3><div class="cn">${CHN[ci]}</div>`;PAGES.forEach((P,i)=>{if(P.ch===ci&&P.oid!==TOCO)h+=`<button class="${HID.has(P.id)?'off':''}" data-act="tocgo" data-i="${P.oid}"><b>${i+1}</b><span>${pgLabel(P,i)}</span></button>`});h+='</div>'});
  return h+'</div></div>'}
 const buildToc=()=>{const i=idxOf(TOCO);if(i<0)return;const sec=SL[i].querySelector('section');if(sec)sec.innerHTML=tocHTML()};
-FR.addEventListener('click',e=>{if(e.target.closest('#st,button,input,select,#vpanel,#segfloat,#gfloat'))return;e.stopImmediatePropagation();nextPage()},true);
+FR.addEventListener('click',e=>{if(e.target.closest('#st,button,input,select,#vpanel,#segfloat'))return;e.stopImmediatePropagation();nextPage()},true);
 $('pgtap').addEventListener('click',e=>{e.stopPropagation();nextPage()});
 document.addEventListener('click',e=>{const q0=e.target.closest('[data-tc]');if(q0&&typeof tocAct==='function'){e.stopPropagation();tocAct(q0);return}const t=e.target.closest('[data-act="tocgo"]');if(t){e.stopPropagation();go(idxOf(+t.dataset.i));return}const r=e.target.closest('[data-act="rules"]');if(r){e.stopPropagation();showRules()}},true);
 const rad=a=>a*Math.PI/180,pt=(cx,cy,r,a)=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];
@@ -2240,7 +2300,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.className='';void e.offse
 window.xToast=toast;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 /* ---- 說明（原文）---- */
-function showRules(){$('rules').innerHTML='<div class="card"><h2>🖱 滑鼠與鍵盤怎麼用</h2><table><tr><td>下一步</td><td>滑鼠<b>左鍵</b>（點空白處）／ 鍵盤 → 、空白鍵、Enter<br><small>影片頁：下一步＝下一句，最後一句再按會進「動手練習」。最後一步再按一次會進下一頁；練習題的頁面不會自己換頁，要換頁請按 N</small></td></tr><tr><td>上一步</td><td>滑鼠<b>右鍵</b> ／ 鍵盤 ← 、Backspace</td></tr><tr><td>換頁</td><td><b>N</b>＝下一頁 ／ <b>P</b>＝上一頁<br><small>（Chromebook 沒有 PageDown、PageUp 鍵，按 N、P 就好）</small></td></tr><tr><td>點擊</td><td>舞台<b>內</b>點一下＝下一步；舞台<b>外</b>（畫面空白處）點一下＝下一頁。黑屏、白屏時不翻頁</td></tr><tr><td>右下角按鈕</td><td><b>寶箱</b>＝打開／收起畫筆工具箱（和按 <b>T</b> 一樣）<br><b>小房子</b>＝回到目次頁（和按 <b>M</b> 一樣）<br><small>小房子在目次頁和黑屏、白屏的時候不會顯示；寶箱一直都在</small></td></tr><tr><td>直尺</td><td>拖曳尺身移動；拖右端的 ↻ 轉方向</td></tr><tr><td>量角器</td><td>拖中間移動；拖邊緣旋轉；滾輪或下方滑桿放大縮小</td></tr><tr><td>三角板</td><td>拖曳移動；拖中間的 ↻ 旋轉</td></tr><tr><td>選擇題</td><td>鍵盤按 A、B、C 作答</td></tr><tr><td>動手練習</td><td><b>Enter</b>＝檢查答案；答對後再按 Enter＝再來一題 ／ <b>R</b>＝換一題<br>左邊 🎯＝選題號；右邊 📋 定位板、🖼 圖示、🔀 換一題、👁 看答案<br><small>目前先用在第五單元，其他單元還是舊的闖關練習</small></td></tr><tr><td>目次</td><td>點段落名稱＝看那一段的影片 ／ 點 🎯＝做那一段的練習（先開放第五單元）<br>右上 <b>A－ A＋</b>＝調字的大小 ／ <b>✎ 調整順序</b>＝把正在教的單元移到最前面</td></tr><tr><td>其他</td><td>M＝回目次 ／ J＝縮圖跳頁 ／ G 或 Esc＝下方工具列 ／ H 或 ?＝這份說明</td></tr><tr><td>教學工具</td><td>T 開關工具列　D 畫筆　E 橡皮擦　V 選取（框選後拖曳，Delete 刪除）<br>L 聚光燈　Z 放大鏡（滾輪調大小）　. 黑屏　, 白屏　Esc 結束工具<br><small>畫筆模式下右鍵＝復原上一筆；Ctrl+Z 也可復原</small></td></tr><tr><td>畫筆工具箱</td><td>工具列最上面的 <b>？</b>，或按 <b>K</b>，有專門一頁詳細說明<button class="rl" onclick="event.stopPropagation();showToolRules()">🖍 看畫筆工具箱說明</button></td></tr><tr><td>設定</td><td>下方工具列「匯入設定」旁邊的 <b>？</b>，有專門一頁說明<button class="rl" onclick="event.stopPropagation();showSetRules()">⚙ 看設定說明</button></td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
+function showRules(){$('rules').innerHTML='<div class="card"><h2>🖱 滑鼠與鍵盤怎麼用</h2><table><tr><td>下一步</td><td>滑鼠<b>左鍵</b>（點空白處）／ 鍵盤 → 、空白鍵、Enter<br><small>影片頁：下一步＝下一句，最後一句再按會進「動手練習」。最後一步再按一次會進下一頁；練習題的頁面不會自己換頁，要換頁請按 N</small></td></tr><tr><td>上一步</td><td>滑鼠<b>右鍵</b> ／ 鍵盤 ← 、Backspace</td></tr><tr><td>換頁</td><td><b>N</b>＝下一頁 ／ <b>P</b>＝上一頁<br><small>（Chromebook 沒有 PageDown、PageUp 鍵，按 N、P 就好）</small></td></tr><tr><td>點擊</td><td>舞台<b>內</b>點一下＝下一步；舞台<b>外</b>（畫面空白處）點一下＝下一頁。黑屏、白屏時不翻頁</td></tr><tr><td>右下角按鈕</td><td><b>寶箱</b>＝打開／收起畫筆工具箱（和按 <b>T</b> 一樣）<br><b>小房子</b>＝回到目次頁（和按 <b>M</b> 一樣）<br><small>小房子在目次頁和黑屏、白屏的時候不會顯示；寶箱一直都在</small></td></tr><tr><td>直尺</td><td>拖曳尺身移動；拖右端的 ↻ 轉方向</td></tr><tr><td>量角器</td><td>拖中間移動；拖邊緣旋轉；滾輪或下方滑桿放大縮小</td></tr><tr><td>三角板</td><td>拖曳移動；拖中間的 ↻ 旋轉</td></tr><tr><td>選擇題</td><td>鍵盤按 A、B、C 作答</td></tr><tr><td>動手練習</td><td>從目次按各段的 🎯 進來 ／ <b>Enter</b>＝檢查答案；答對後再按 Enter＝再來一題 ／ <b>R</b>＝換一題<br>右邊 📋 定位板、🖼 圖示、🔀 換一題、👁 看答案、✏️ 空白題（自己填數字和單位；這時 🖼 變成 ⚙️ 題型設定、🔀 變成 🧹 清除）<br><small>目前先用在第五單元，其他單元還是舊的闖關練習</small></td></tr><tr><td>目次</td><td>點段落名稱＝看那一段的影片 ／ 點 🎯＝做那一段的練習（先開放第五單元）<br>右上 <b>A－ A＋</b>＝調字的大小 ／ <b>✎ 調整順序</b>＝把正在教的單元移到最前面</td></tr><tr><td>其他</td><td>M＝回目次 ／ J＝縮圖跳頁 ／ G 或 Esc＝下方工具列 ／ H 或 ?＝這份說明</td></tr><tr><td>教學工具</td><td>T 開關工具列　D 畫筆　E 橡皮擦　V 選取（框選後拖曳，Delete 刪除）<br>L 聚光燈　Z 放大鏡（滾輪調大小）　. 黑屏　, 白屏　Esc 結束工具<br><small>畫筆模式下右鍵＝復原上一筆；Ctrl+Z 也可復原</small></td></tr><tr><td>畫筆工具箱</td><td>工具列最上面的 <b>？</b>，或按 <b>K</b>，有專門一頁詳細說明<button class="rl" onclick="event.stopPropagation();showToolRules()">🖍 看畫筆工具箱說明</button></td></tr><tr><td>設定</td><td>下方工具列「匯入設定」旁邊的 <b>？</b>，有專門一頁說明<button class="rl" onclick="event.stopPropagation();showSetRules()">⚙ 看設定說明</button></td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function showToolRules(){$('rules').innerHTML='<div class="card tb"><h2>🖍 畫筆工具箱怎麼用</h2><table class="tb"><tr><td>工具列</td><td>按 <b>T</b>，或點右下角的<b>寶箱</b>，開關工具列。最上面的 ⠿ 按住拖曳，可以移到畫面任何位置（會記住位置）。旁邊的 <b>？</b> 可以再看這一頁。</td></tr><tr><td>✏️ 畫筆</td><td>按 <b>D</b>，直接在畫面上寫字、畫線。右鍵或 <b>Ctrl+Z</b>＝復原上一筆。</td></tr><tr><td>顏色</td><td>點顏色，或按數字鍵 <b>1～7</b>。同一個位置＝同一個用途（黑屏和白屏的顏色不同，但位置相同）：<br>1 一般書寫（黑屏白／白屏黑）　2 重點標示（黃）　3 補充說明（天藍／深藍）　4 分類區隔（桃紅／深橘）<br>5 解題・正確（綠）　6 訂正・錯誤（紅）　7 特殊標記（紫）</td></tr><tr><td>開關</td><td>🖍 螢光筆（又寬又透明）　◼ 實心（方框、橢圓、三角形填半透明色）　┅ 虛線<br><small>按一下開、再按一下關；開著的時候，畫出來的線和圖形都會套用。</small></td></tr><tr><td>粗細</td><td>按 ＋／－ 或轉滾輪，共 12 級，預設第 5 級。橡皮擦的大小、文字的大小也跟著變。</td></tr><tr><td>線條</td><td><b>直線</b>、<b>箭頭</b>、<b>雙箭頭</b>（量長度）：按住拖到終點再放開。按住 <b>Shift</b>＝每 45° 一格。</td></tr><tr><td>彎曲箭頭</td><td>拖曳時，手往想彎的那一邊帶一點弧度，就會往那邊彎。<br>畫完後中間有一個白點，拖它可以再調彎的方向和大小。按住 <b>Shift</b>＝反向。</td></tr><tr><td>形狀</td><td><b>方框</b>、<b>橢圓</b>、<b>三角形</b>、<b>直角三角形</b>、<b>座標軸</b>、<b>方格</b>：按住拖出範圍。座標軸、方格會自動畫刻度、格線。<br><b>Shift</b>＝正方形／正圓／正三角形。三角形往上拖就倒過來；直角三角形換拖曳方向，直角就換邊。</td></tr><tr><td>A 文字</td><td>點一下想放字的位置，打字，<b>Enter</b> 完成，<b>Esc</b> 取消。字的大小用 ＋／－ 調。<br>想改字：用 ⬚ 選取工具，在文字上連點兩下（觸控筆連點兩次），或點選文字後按左上角的 ✎。</td></tr><tr><td>✓ ✗ ★</td><td>點一下就蓋章，拖曳可以調大小。預設顏色：勾＝綠、叉＝紅、星＝黃。<br>想換顏色：先點蓋章工具，再點顏色，然後蓋。</td></tr><tr><td>🧽 橡皮擦</td><td>按 <b>E</b>。預設：碰到就整個圖形擦掉。<br>開啟 ✂️ 局部：只擦碰到的那一段（文字、蓋章、實心圖形也可以）。</td></tr><tr><td>⬚ 選取</td><td>按 <b>V</b>，點一下或框選圖形：拖曳＝移動；右下角方塊＝縮放；上方圓點＝旋轉（Shift＝每 15° 一格）。<br>選取後點顏色＝換色；按 <b>Delete</b>＝刪除。</td></tr><tr><td>📏 📐 ◠ 教具</td><td>工具列的直尺、三角板、量角器，可以拖到舞台外面。拖曳＝移動；↻＝轉方向；⤢（藍框圈）＝拖曳放大縮小，滑鼠滾輪放在教具上也能放大縮小；再按一次按鈕＝收起。<br><small>畫筆開著時，要拖曳教具請先關掉畫筆（用 ↻、⤢ 不用關）；這樣才能沿著尺邊畫線。</small></td></tr><tr><td>其他按鈕</td><td>🔦 聚光燈 <b>L</b>　🔍 放大鏡 <b>Z</b>（拖曳框出一塊，整塊放大；放大時點一下＝下一步、右鍵＝上一步；按「還原」或 Esc 回原樣）　⬛ 黑屏 <b>.</b>　⬜ 白屏 <b>,</b>　↶ 復原　🗑 清除此頁筆跡　✖ 收起工具　<b>Esc</b> 結束工具</td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function showSetRules(){$('rules').innerHTML='<div class="card tb"><h2>⚙ 設定（匯出／匯入）怎麼用</h2><table class="tb"><tr><td>這是做什麼的</td><td>老師調好的設定，存在<b>這台電腦的瀏覽器</b>裡。換電腦、換瀏覽器、或清除瀏覽器資料之後，設定就不見了。<br>先「匯出」存成一個檔案，之後「匯入」就能全部還原。</td></tr><tr><td>會存哪些</td><td>頁面順序（「頁面管理」排好的順序）／隱藏的頁面（「隱藏此頁」）／畫筆寫在各頁上的筆跡（含黑屏、白屏）／教學工具列放的位置。<br><small>教材本身不在裡面：教材就是這個網頁檔案，要一起帶走。</small></td></tr><tr><td>算式：一點一個數字／一點一條</td><td>課堂裡有算式時，預設<b>點一下只出現一個數字或符號</b>，讓孩子一步一步看。<br>按這顆鈕切換成「<b>一點一條</b>」，點一下就出現整條算式。設定會記住，也會一起匯出。</td></tr><tr><td>⬇ 匯出設定</td><td>按一下，瀏覽器會下載一個 <b>lesson_settings.json</b>（通常在「下載」資料夾）。<br><small>每次匯出的檔名都一樣；重複下載時，瀏覽器可能會把檔名加上 (1)、(2)，請留最新的那一個。</small></td></tr><tr><td>⬆ 匯入設定</td><td>按一下，選剛剛那個 <b>lesson_settings.json</b>，畫面會自動重新載入，設定就回來了。</td></tr><tr><td>換電腦的步驟</td><td>① 舊電腦：按 ⬇ 匯出設定<br>② 把 lesson_settings.json 和這個網頁檔案一起帶到新電腦（隨身碟、雲端都可以）<br>③ 新電腦：打開網頁，按 ⬆ 匯入設定，選那個 json 檔</td></tr><tr><td>要注意</td><td>匯入會<b>蓋掉</b>這台電腦目前的順序、隱藏頁面和筆跡。這台有想留的筆跡，請先匯出一份備份。<br>選到不對的檔案，會出現「檔案格式不對」，不會改動任何設定。</td></tr><tr><td>建議</td><td>排好順序、上完課之後，匯出一份存起來當備份；換電腦或清除瀏覽器資料之前，再匯出一次。</td></tr><tr><td>相關按鈕</td><td><b>頁面管理</b>＝調整頁面順序、挑要上的頁（設定裡存的就是這些）。<b>隱藏此頁</b>＝這頁先不上；<b>全部顯示</b>＝恢復。</td></tr></table><div class="x">按任何鍵或點一下關閉</div></div>';$('rules').classList.add('show')}
 function hideRules(){$('rules').classList.remove('show')}
@@ -2750,22 +2810,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('#segfloat'))SF.class
 window.addEventListener('resize',()=>{setTimeout(()=>window.__segSync&&__segSync(),60)});
 })();
 
-/* 練習的關卡列：放到舞台左邊的隱藏按鈕裡，按了才顯示 */
-(function(){
-const G=document.createElement('div');G.id='gfloat';G.innerHTML='<button id="gfh" type="button" title="關卡選單（題號、唸題目、換一題）" aria-label="關卡選單">🎯</button><div id="gfl"></div>';document.body.appendChild(G);
-const H=document.getElementById('gfh'),L=document.getElementById('gfl');
-const cur=()=>{const sl=SL[c];if(!sl)return null;const pr=sl.querySelector('.pract:not([hidden])');return pr?pr.querySelector('.ghead'):null};
-const sig=gh=>gh?gh.querySelector('.gtt').textContent+'|'+gh.querySelector('.gdots').innerHTML+'|'+gh.querySelector('.gsc').textContent:'';
-function build(){const gh=cur();L.innerHTML='';G._sig=sig(gh);G.classList.toggle('qm',!!(gh&&gh.dataset.q));if(!gh)return;
- const top=document.createElement('div');top.className='gft';top.innerHTML='<b>'+gh.querySelector('.gtt').textContent+'</b><span>'+gh.querySelector('.gsc').textContent+'</span>';L.appendChild(top);
- const dots=document.createElement('div');dots.className='gfd';if(gh.dataset.q){dots.className='gfd gfq';const ds=[...gh.querySelectorAll('.gd')];dots.style.setProperty('--r',ds.length>12?Math.ceil(ds.length/2):ds.length);ds.forEach(d=>{const n=document.createElement('button');n.type='button';n.className='gq1'+(d.classList.contains('cur')?' cur':'');n.disabled=d.classList.contains('off');n.innerHTML='<i>'+d.textContent+'</i><span>'+(d.dataset.t||'')+'</span>';n.addEventListener('click',()=>{const bx=gh.closest('.game');if(bx&&bx._pick)bx._pick(+d.dataset.n-1);G.classList.remove('open')});dots.appendChild(n)})}else gh.querySelectorAll('.gd').forEach(d=>{const n=document.createElement('span');n.className=d.className;n.textContent=d.textContent;dots.appendChild(n)});L.appendChild(dots);
- const lab=document.createElement('label');lab.className='gfa';const cb=document.createElement('input');cb.type='checkbox';cb.checked=gh.querySelector('.gar').checked;cb.addEventListener('change',()=>{const o=gh.querySelector('.gar');o.checked=cb.checked;o.dispatchEvent(new Event('change',{bubbles:true}))});lab.appendChild(cb);lab.append('自動唸題目');L.appendChild(lab);
- (gh.dataset.q?[['🔊 唸題目','.spk']]:[['🔊 唸題目','.spk'],['🔀 換一題','.gskip']]).forEach(([t,sel])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{const o=gh.querySelector(sel);if(o)o.click();G.classList.remove('open')});L.appendChild(b)})}
-window.__gfSync=()=>{const gh=cur(),on=!!gh;G.classList.toggle('on',on);if(!on)G.classList.remove('open');G.style.setProperty('--k',Math.max(.6,document.getElementById('st').getBoundingClientRect().width/1920));if(on&&G.classList.contains('open')&&G._sig!==sig(gh))build()};
-H.addEventListener('click',()=>{const o=G.classList.toggle('open');if(o)build()});
-document.addEventListener('click',e=>{if(!e.target.closest('#gfloat'))G.classList.remove('open')},true);
-setInterval(window.__gfSync,500);window.addEventListener('resize',()=>setTimeout(window.__gfSync,60));
-})();
 /* 段落選單（已改為右側浮動）*/
 const _w=window.__wireCtrl;
 window.__wireCtrl=(root,P)=>{_w&&_w(root,P);const ph=root.closest('.part').querySelector('.phead');
