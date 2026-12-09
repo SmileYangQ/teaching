@@ -1589,14 +1589,78 @@ function renderTimeSegList(){
     const bPlay=document.createElement('button'); bPlay.className='pri'; bPlay.textContent='▶ 重複';
     bPlay.addEventListener('click',()=>setTimeLoops([{s:seg.s,e:seg.e,label:seg.name}]));
 
-    const bEdit=document.createElement('button'); bEdit.textContent='✎'; bEdit.title='重新命名';
+    const bEdit=document.createElement('button'); bEdit.textContent='✎'; bEdit.title='修改名稱與起訖時間';
     bEdit.addEventListener('click',()=>{
-      const inp=document.createElement('input'); inp.type='text'; inp.value=seg.name;
-      inp.style.cssText='background:#111;color:#fff;border:1px solid #4fd1a5;border-radius:4px;padding:2px 6px;font-size:14px;width:130px';
-      nm.replaceWith(inp); inp.focus(); inp.select();
-      const done=()=>{ const v=inp.value.trim(); if(v) seg.name=v; persistTimeSegs(); syncChapterLinesToStage(s); renderTimeSegList(); };
-      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') done(); });
-      inp.addEventListener('blur',done);
+      item.innerHTML='';
+      item.style.flexDirection='column';
+      item.style.alignItems='stretch';
+      item.style.gap='8px';
+      item.style.background='#1c2630';
+      item.style.borderColor='#4fd1a5';
+
+      const r1=document.createElement('div'); r1.className='tseg-row';
+      const inpName=document.createElement('input'); inpName.type='text'; inpName.className='nm-in';
+      inpName.value=seg.name; inpName.placeholder='段落名稱';
+      r1.append(inpName);
+
+      const r2=document.createElement('div'); r2.className='tseg-row';
+      const inpS=document.createElement('input'); inpS.type='text'; inpS.className='tm-in';
+      inpS.value=fmtTime(seg.s); inpS.title='起點時間（例 1:20.5 或 80.5）';
+      const btnNowS=document.createElement('button'); btnNowS.textContent='📍目前'; btnNowS.title='設為目前播放時間';
+      btnNowS.addEventListener('click',()=>{ inpS.value=fmtTime(Player.currentTime); });
+
+      const inpE=document.createElement('input'); inpE.type='text'; inpE.className='tm-in';
+      inpE.value=fmtTime(seg.e); inpE.title='終點時間（例 2:05.0 或 125）';
+      const btnNowE=document.createElement('button'); btnNowE.textContent='📍目前'; btnNowE.title='設為目前播放時間';
+      btnNowE.addEventListener('click',()=>{ inpE.value=fmtTime(Player.currentTime); });
+
+      r2.append('起', inpS, btnNowS, '終', inpE, btnNowE);
+
+      const r3=document.createElement('div'); r3.className='tseg-row'; r3.style.justifyContent='flex-end';
+      const btnCancel=document.createElement('button'); btnCancel.textContent='取消';
+      btnCancel.addEventListener('click',()=>renderTimeSegList());
+
+      const btnSave=document.createElement('button'); btnSave.className='pri'; btnSave.textContent='✔ 儲存';
+      const commitEdit=()=>{
+        let ns=parseTimeInput(inpS.value), ne=parseTimeInput(inpE.value);
+        if(isNaN(ns)||isNaN(ne)){ toast('⚠ 時間格式不正確，請輸入如 1:20.5 或 80.5'); return; }
+        ns=Math.max(0, +ns.toFixed(2));
+        ne=Math.max(0, +ne.toFixed(2));
+        if(ne<ns) [ns,ne]=[ne,ns];
+        if(ne-ns<0.2) ne=+(ns+1.0).toFixed(2);
+        const newName=inpName.value.trim() || seg.name;
+
+        seg.name=newName;
+        seg.s=ns;
+        seg.e=ne;
+
+        list.sort((a,b)=>a.s-b.s);
+        timeSegSel.clear();
+        persistTimeSegs();
+        syncChapterLinesToStage(s);
+        renderSeekTicks();
+
+        if(isPlayingThis && activeLoops.length===1){
+          setTimeLoops([{s:seg.s, e:seg.e, label:seg.name}]);
+        } else {
+          renderSeekRanges();
+          renderTimeSegList();
+        }
+        toast('✔ 已更新段落：'+newName+'（'+fmtTime(ns)+' ➔ '+fmtTime(ne)+'）');
+      };
+      btnSave.addEventListener('click', commitEdit);
+
+      [inpName, inpS, inpE].forEach(el=>{
+        el.addEventListener('keydown', e=>{
+          if(e.key==='Enter'){ e.preventDefault(); commitEdit(); }
+          else if(e.key==='Escape'){ e.preventDefault(); renderTimeSegList(); }
+        });
+      });
+
+      r3.append(btnCancel, btnSave);
+      item.append(r1, r2, r3);
+      inpName.focus();
+      inpName.select();
     });
 
     const bDel=document.createElement('button'); bDel.textContent='✕'; bDel.title='刪除此段落';
