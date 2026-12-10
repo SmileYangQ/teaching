@@ -20,10 +20,18 @@
   #goBtn:disabled { background:#333; color:#777; cursor:not-allowed; }
   .row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; }
   .row button.sec, .tools button { background:#222; color:#fff; border:1px solid #555; border-radius:8px; padding:7px 14px; font-size:16px; }
-  .opts { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; color:#ddd; font-size:18px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; align-items:center; color:#ddd; font-size:18px; width:min(980px,96vw); box-sizing:border-box; background:#111; border:1px solid #333; border-radius:12px; padding:12px 18px; }
+  .opts .optl, .bgrp .bl { font-size:15px; font-weight:700; color:#4fd1a5; }
+  .bgroups { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; width:min(980px,96vw); text-align:left; }
+  .bgrp { background:#111; border:1px solid #333; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+  .bgrp .bb { display:flex; flex-wrap:wrap; gap:8px; }
+  .bgrp button.sec { background:#222; color:#fff; border:1px solid #555; border-radius:8px; padding:8px 14px; font-size:17px; }
+  .bgrp details { color:#bbb; font-size:16px; }
+  .bgrp details summary { cursor:pointer; padding:2px 0 6px; }
+  .bgrp details .bb { margin-top:4px; }
   .opts select { background:#222; color:#fff; border:1px solid #555; border-radius:6px; padding:2px 6px; }
   #listBox { width:min(780px,96vw); text-align:left; }
-  #start.single .tools, #start.single #pickBtn, #start.single #reloadBtn, #start.single .multi, #start.single .gh { display:none; }
+  #start.single .tools, #start.single #pickBtn, #start.single #reloadBtn, #start.single .multi, #start.single .gh { display:none !important; }
   .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; color:#bbb; font-size:16px; }
   .tools .tip { flex:1 1 260px; }
   #songList { list-style:none; margin:0; padding:0; border:1px solid #333; border-radius:10px; overflow:hidden; user-select:none; -webkit-user-select:none; }
@@ -175,21 +183,28 @@
     </div>
     <ol id="songList"></ol>
   </div>
-  <div class="row">
-    <button id="goBtn" disabled>▶ 開始合唱</button>
-    <button id="pickBtn" class="sec">📂 選擇資料夾</button>
-    <button id="reloadBtn" class="sec">↻ 重新讀取</button>
-    <button id="allDlStart" class="sec" title="一次下載 list.json、sections.json 和微調過的字幕（zip），解壓縮後放進 mus 資料夾">⬇ 下載全部設定（zip）</button>
-    <button id="listDlStart" class="sec" title="把目前的歌曲順序、勾選、字幕配對存成 list.json，放進 mus 資料夾">⬇ 下載歌單檔 list.json</button>
-    <button id="secDlStart" class="sec" title="把目前所有歌曲的分段存成 sections.json，放進 mus 資料夾">⬇ 下載分段設定檔</button>
-    <button id="helpOpen" class="sec new">？使用說明</button>
-  </div>
+  <div class="row"><button id="goBtn" disabled>▶ 開始合唱</button></div>
   <div id="goWhy"></div>
   <div class="opts">
+    <span class="optl">播放設定</span>
     <label>重複方式 <select id="optRepeat"><option value="off">關（依序播完就停）</option><option value="list" selected>全部（歌單循環）</option><option value="one">單曲（一直重複同一首）</option></select></label>
     <label><input type="checkbox" id="optFade" checked> 區段重複時淡出淡入（接得比較順）</label>
     <label class="multi"><input type="checkbox" id="optNext" checked> 播完自動接下一首</label>
     <label class="multi">歌與歌之間停 <select id="optGap"><option value="0">0</option><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option></select> 秒</label>
+  </div>
+  <div class="bgroups">
+    <div class="bgrp multi"><div class="bl">歌單</div>
+      <div class="bb"><button id="pickBtn" class="sec">📂 選擇資料夾</button><button id="reloadBtn" class="sec">↻ 重新讀取</button></div></div>
+    <div class="bgrp"><div class="bl">下載（存檔、查看用）</div>
+      <div class="bb">
+        <button id="allDlStart" class="sec multi" title="一次下載 list.json、sections.json、段落時間表和微調過的字幕（zip），解壓縮後放進 mus 資料夾">⬇ 全部設定（zip）</button>
+        <button id="csvDlStart" class="sec" title="每首歌每個段落的開始與結束時間，存成 CSV（可用 Excel 開，也可以貼給其他工具）">⬇ 段落時間表（CSV）</button>
+      </div>
+      <details class="more multi"><summary>單獨下載</summary>
+        <div class="bb"><button id="listDlStart" class="sec" title="把目前的歌曲順序、勾選、字幕配對存成 list.json，放進 mus 資料夾">list.json</button><button id="secDlStart" class="sec" title="把目前所有歌曲的分段存成 sections.json，放進 mus 資料夾">sections.json</button></div>
+      </details></div>
+    <div class="bgrp"><div class="bl">說明</div>
+      <div class="bb"><button id="helpOpen" class="sec new">？使用說明</button></div></div>
   </div>
   <div id="listNote" hidden></div>
   <div id="sMsg"></div>
@@ -237,7 +252,7 @@
     <div id="rangeTab" class="rtab">
       <div id="rpHint">點第一句＝起點，再點一句＝終點（同一句點兩次＝只重複這一句）。也可以點「段落」標題，重複整段。</div>
       <div id="rpQuick"><button id="rpCur">這一句</button><button id="rpCur2">這一句＋下一句</button><button id="rpSecs" disabled>▶ 重複勾選的段落（0）</button><button id="rpClear">取消區段重複</button><button id="rpResetSec">重設為自動分段</button></div>
-      <div id="secFile"><div id="secStatus"></div><div id="secBtns"><button id="secDl">⬇ 下載分段設定檔</button><button id="secLoad">📂 載入分段設定檔</button><button id="secForce" hidden>仍要套用設定檔的分段</button><input type="file" id="secFileInput" accept=".json,application/json" hidden></div></div>
+      <div id="secFile"><div id="secStatus"></div><div id="secBtns"><button id="secDl">⬇ 下載分段設定檔</button><button id="secCsv">⬇ 段落時間表（CSV）</button><button id="secLoad">📂 載入分段設定檔</button><button id="secForce" hidden>仍要套用設定檔的分段</button><input type="file" id="secFileInput" accept=".json,application/json" hidden></div></div>
       <div id="rpList"></div>
     </div>
     <div id="adjTab" class="rtab" hidden>
@@ -348,6 +363,7 @@
   <section data-nav="疑難排解">
     <h2>疑難排解</h2>
     <div class="row"><div class="k">讀不到字幕</div><div class="v">看歌單右邊標的原因。檢查：和音樂檔同名嗎？副檔名是 .srt 或 .lrc 嗎？LRC 的時間要像 [00:12.50]。也可以用右邊的選單手動指定字幕。</div></div>
+    <div class="row"><div class="k">段落時間表</div><div class="v">按「<b>⬇ 段落時間表（CSV）</b>」（開始畫面或句子清單裡都有），會下載每首歌<b>每個段落的開始與結束時間</b>，還有起訖句、長度和第一句／最後一句歌詞。可以用 Excel 開，也可以把內容貼給其他工具或 AI，請它針對某一段重複播放。<small>時間是你微調後的最新時間；「分段來源」會標示是自動分段、手動分段還是設定檔。想改段落，先在句子清單裡用 ✂ 分段，再下載一次。</small></div></div>
     <div class="row"><div class="k">GitHub 讀取次數用完</div><div class="v">沒登入時，GitHub 每小時只讓同一個網路讀取約 60 次，學校共用網路更容易用完。本頁會先用這台電腦<b>上次讀到的歌單</b>；還是不行時，請在 mus 放 <b>list.json</b>（用「⬇ 下載全部設定（zip）」產生），就不會再用到那個次數。</div></div>
     <div class="row"><div class="k">字幕配錯</div><div class="v">看「推測配對」標籤和橘色警告，用右邊的選單改選正確的字幕檔。</div></div>
     <div class="row"><div class="k">沒有聲音／讀取失敗</div><div class="v">確認音樂檔存在、檔名沒改。「音樂放同資料夾」的單曲版，音樂檔必須和網頁放在同一個資料夾。</div></div>
@@ -507,11 +523,12 @@ function downloadAll(){
   const enc=new TextEncoder(), sec=buildSectionsFile();
   const fixed=songs.filter(s=>s.adjCount&&s.lines&&s.lines.length);
   const files=[{name:'list.json',data:enc.encode(lj.txt)},{name:'sections.json',data:enc.encode(sec)}];
+  const csv=sectionCsvText(); if(csv) files.push({name:'ChorusTap_段落時間表.csv',data:enc.encode('\uFEFF'+csv.txt)});
   fixed.forEach(s=>files.push({name:'字幕修正版/'+s.name+'.srt',data:enc.encode('\uFEFF'+srtText(s))}));
-  const readme=['ChorusTap 設定檔（'+PLAYER_BUILD+'）','','1. list.json、sections.json：放進 '+DIR+' 資料夾（和歌曲、字幕同一層），覆蓋舊的，再上傳到 GitHub。','2. 字幕修正版 資料夾：'+(fixed.length?('裡面是你微調過時間的字幕（'+fixed.length+' 首）。請放進 '+DIR+' 資料夾，覆蓋同名的字幕檔。'):'這次沒有微調過的字幕，所以沒有這個資料夾。'),'3. 上傳後等一兩分鐘，重新整理播放頁（Ctrl+Shift+R）。',''].join('\r\n');
+  const readme=['ChorusTap 設定檔（'+PLAYER_BUILD+'）','','1. list.json、sections.json：放進 '+DIR+' 資料夾（和歌曲、字幕同一層），覆蓋舊的，再上傳到 GitHub。','2. 字幕修正版 資料夾：'+(fixed.length?('裡面是你微調過時間的字幕（'+fixed.length+' 首）。請放進 '+DIR+' 資料夾，覆蓋同名的字幕檔。'):'這次沒有微調過的字幕，所以沒有這個資料夾。'),'3. ChorusTap_段落時間表.csv：每首歌每個段落的開始與結束時間（給你查看或交給其他工具用，播放頁不會讀它，不用放進 '+DIR+'）。','4. 上傳後等一兩分鐘，重新整理播放頁（Ctrl+Shift+R）。',''].join('\r\n');
   files.push({name:'請先看我.txt',data:enc.encode('\uFEFF'+readme)});
   dlBlob('ChorusTap_設定.zip',makeZip(files));
-  note('已下載 ChorusTap_設定.zip：list.json、sections.json'+(fixed.length?'、'+fixed.length+' 首修正版字幕':'')+'。解壓縮後放進 '+DIR+' 資料夾覆蓋舊的。');
+  note('已下載 ChorusTap_設定.zip：list.json、sections.json'+(csv?'、段落時間表':'')+(fixed.length?'、'+fixed.length+' 首修正版字幕':'')+'。解壓縮後放進 '+DIR+' 資料夾覆蓋舊的。');
 }
 function dlText(name,text,bom){ const b=new Blob([(bom?'\uFEFF':'')+text],{type:'text/plain;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
 let adjTarget=null, adjTime=0, curFocus=0;
@@ -555,7 +572,7 @@ try{ const sv=JSON.parse(localStorage.getItem(PK)||'{}'); Object.assign(prefs,sv
 let subPool=[], songs=[], startSong=null, playIdx=-1, L=[], items=[], active=false, inter=null;
 let selected=new Set(), anchor=null;
 let ranges=[], rIdx=0, secSel=new Set(), fileSec={}, fileSecLabel='', dataSource='', secLoadMsg='', listMode=false;
-const PLAYER_BUILD='2026-12-10 · 修訂 8';
+const PLAYER_BUILD='2026-12-10 · 修訂 9';
 let singScale=prefs.scale||1, repeat=['off','list','one'].includes(prefs.repeat)?prefs.repeat:'list', rangeOn=false, loopA=null, loopB=null, barTimer=null, toastTimer=null, fontTick=0, sig='', lastFocusKey='', rebuild=true;
 const playable=s=>!!(s&&s.on&&s.lines&&s.lines.length&&s.audio);
 function savePrefs(){ prefs.order=songs.map(s=>s.name); prefs.off=songs.filter(s=>!s.on&&!s.err).map(s=>s.name); prefs.autoNext=$('optNext').checked; prefs.repeat=repeat; prefs.fade=$('optFade').checked; prefs.gap=+$('optGap').value; prefs.scale=singScale; try{ localStorage.setItem(PK,JSON.stringify(prefs)); }catch(e){} }
@@ -751,6 +768,28 @@ function buildSectionsFile(){
     out.songs[s.name]={sig:x.sig,lh:x.lh,lines:s.lines.length,breaks:[...x.breaks].sort((a,b)=>a-b),names:x.names,updated:x.updated||0};
   });
   out.count=Object.keys(out.songs).length; return JSON.stringify(out,null,1);
+}
+function csvCell(v){ v=String(v==null?'':v); return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function clockT(t){ const m=Math.floor(t/60); let s=(t-m*60).toFixed(2); if(s.length<5) s='0'+s; return m+':'+s; }
+function sectionCsvText(){
+  const head=['歌名','段落','段落名稱','起始句','結束句','開始(秒)','結束(秒)','開始(分:秒)','結束(分:秒)','長度(秒)','第一句歌詞','最後一句歌詞','分段來源'];
+  const rows=[head]; let n=0;
+  songs.forEach(s=>{
+    if(!s.lines||!s.lines.length) return;
+    const x=getSec(s), ls=s.lines, br=[0,...[...x.breaks].filter(i=>i>0&&i<ls.length).sort((a,b)=>a-b)];
+    const src=x.src==='file'?'設定檔':x.src==='local'?'手動分段':'自動分段';
+    br.forEach((a,k)=>{
+      const b=(k+1<br.length?br[k+1]:ls.length)-1, st=ls[a].s, en=ls[b].e; n++;
+      rows.push([s.title,k+1,x.names[a]||('段落 '+(k+1)),a+1,b+1,st.toFixed(2),en.toFixed(2),clockT(st),clockT(en),(en-st).toFixed(2),ls[a].t.replace(/\n/g,' '),ls[b].t.replace(/\n/g,' '),src]);
+    });
+  });
+  return n?{txt:rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),count:n}:null;
+}
+function downloadSectionCsv(){
+  const note=m=>{ if(active) toast(m); else say(m); };
+  const c=sectionCsvText(); if(!c){ note('⚠ 還沒有可以存的歌曲。請先載入歌單（要看到歌曲清單）再下載。'); return; }
+  dlText('ChorusTap_段落時間表.csv',c.txt,true);
+  note('已下載 ChorusTap_段落時間表.csv：共 '+c.count+' 個段落，每個段落都有開始和結束時間。');
 }
 function downloadSections(){
   const note=m=>{ if(active) toast(m); else say(m); };
@@ -1102,7 +1141,7 @@ $('adjList').addEventListener('click',e=>{ const b=e.target.closest('button'); i
 $('adjAll').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.sh) shiftAll(parseFloat(b.dataset.sh)); else if(b.id==='adjResetAll') resetAll(); });
 $('dlSrtFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.srt',srtText(s),true); toast('已下載 '+s.name+'.srt（修正版）'); });
 $('dlLrcFix').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; dlText(s.name+'.lrc',lrcTextOf(s),false); toast('已下載 '+s.name+'.lrc（修正版）'); }); $('rpClose').addEventListener('click',closePanel); $('rpCur').addEventListener('click',()=>quickLine(0)); $('rpCur2').addEventListener('click',()=>quickLine(1)); $('secForce').addEventListener('click',()=>{ const s=songs[playIdx]; if(!s) return; s.secForce=true; s.sec=null; renderRangePanel(); renderSeekTicks(); renderList(); toast('已套用設定檔的分段'); });
-$('secDl').addEventListener('click',downloadSections); $('secDlStart').addEventListener('click',downloadSections); $('listDlStart').addEventListener('click',downloadListJson); $('allDlStart').addEventListener('click',downloadAll); $('verTag').textContent='播放頁版本：'+PLAYER_BUILD; $('secLoad').addEventListener('click',()=>$('secFileInput').click());
+$('secDl').addEventListener('click',downloadSections); $('csvDlStart').addEventListener('click',downloadSectionCsv); $('secCsv').addEventListener('click',downloadSectionCsv); $('secDlStart').addEventListener('click',downloadSections); $('listDlStart').addEventListener('click',downloadListJson); $('allDlStart').addEventListener('click',downloadAll); $('verTag').textContent='播放頁版本：'+PLAYER_BUILD; $('secLoad').addEventListener('click',()=>$('secFileInput').click());
 $('secFileInput').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; const n=ingestSections(await readText(f),'你載入的檔案 '+f.name); toast('已讀取 '+n+' 首歌的分段設定'); renderRangePanel(); renderSeekTicks(); e.target.value=''; });
 $('rpSecs').addEventListener('click',()=>{ const sel=computeGroups().filter(g=>secSel.has(g[0])); if(sel.length) setRanges(sel.map(g=>[g[0],g[1]])); });
 $('rpResetSec').addEventListener('click',resetSections);
