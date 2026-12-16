@@ -4,132 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>四年級數學</title>
-<meta name="claude:search" content="四年級數學目次頁。五個單元的大卡片：除法、三角形與全等、兩步驟問題與併式、二位小數、統計圖表。可以調整順序、新增網頁、隱藏，設定存在這台電腦。">
+<meta name="claude:search" content="四年級數學目次頁。上學期、下學期各十格，每格放一個單元網頁。拖拉卡片換位置，點空格新增網頁。">
 <style>
 @font-face{font-family:'huninn';src:local('jf-openhuninn-2.1'),url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@v2.1/font/jf-openhuninn-2.1.ttf');font-display:swap}
-:root{--bg:#FFF8E7;--ink:#3a2a14;--brown:#7a4b00;--card:#fff;--line:#e8d5a8}
-@media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#FFF8E7}}
+:root{--bg:#FFF8E7;--ink:#3a2a14;--brown:#7a4b00}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,2.6vw,40px) clamp(16px,4vw,72px) 0}
-h1{margin:0;font-size:clamp(40px,6vw,104px);color:var(--brown);letter-spacing:.04em}
-.sub{margin:.2em 0 0;font-size:clamp(18px,1.9vw,34px);color:#9a7a45}
-.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-button{font:inherit;cursor:pointer;border:3px solid var(--brown);background:#fff;color:var(--brown);border-radius:16px;padding:.35em .9em;font-size:clamp(16px,1.5vw,26px)}
-button:hover{background:#FFE9B8}button.on{background:var(--brown);color:#fff}
-main{padding:clamp(16px,3vw,48px) clamp(16px,4vw,72px) 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(14px,2vw,32px)}
-.card{position:relative;display:flex;gap:clamp(12px,1.6vw,28px);align-items:center;background:var(--card);border:4px solid var(--c);border-left-width:18px;border-radius:28px;padding:clamp(16px,2.2vw,36px);text-decoration:none;color:inherit;box-shadow:0 6px 0 rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(0,0,0,.1)}
-.icon{flex:none;width:clamp(64px,7vw,130px);height:clamp(64px,7vw,130px);border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:clamp(34px,3.8vw,72px)}
-.tag{display:inline-block;font-size:clamp(18px,1.9vw,34px);color:#fff;background:var(--c);border-radius:999px;padding:.05em .7em}
-.name{font-size:clamp(30px,3.6vw,66px);font-weight:700;margin:.15em 0;line-height:1.15}
-.desc{font-size:clamp(18px,1.9vw,34px);color:#7b6a4a}
-.key{position:absolute;right:18px;top:12px;font-size:clamp(16px,1.6vw,28px);color:#b7a57a}
-.ctl{display:none;position:absolute;right:12px;bottom:10px;gap:6px}
-.edit .ctl{display:flex}.edit .key{display:none}
-.ctl button{padding:.1em .6em;font-size:clamp(15px,1.4vw,24px)}
-.edit .card{cursor:grab;padding-bottom:clamp(60px,5.5vw,92px)}.card.drag{opacity:.4}.card.over{outline:6px dashed var(--c)}
-.card.hidden{opacity:.45;filter:grayscale(.8)}
-.add{display:none;align-items:center;justify-content:center;min-height:140px;border:4px dashed var(--line);border-radius:28px;font-size:clamp(24px,2.6vw,46px);color:#9a7a45;background:transparent}
-.edit .add{display:flex}
-.note{display:none;margin:0 clamp(16px,4vw,72px);padding:12px 18px;border-radius:16px;background:#FFF1A8;font-size:clamp(15px,1.5vw,26px)}
-.edit .note{display:block}
-dialog{border:5px solid var(--brown);border-radius:24px;background:#fffdf6;padding:24px 28px;width:min(92vw,720px);font-size:clamp(16px,1.6vw,26px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+body{display:flex;flex-direction:column;padding:clamp(10px,1.6vw,28px) clamp(14px,3vw,56px) 8px}
+h1{margin:0 0 clamp(8px,1.2vw,18px);font-size:clamp(34px,4.6vw,80px);color:var(--brown);letter-spacing:.04em;line-height:1.1}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,44px)}
+.sem{display:flex;flex-direction:column;min-height:0}
+.sem h2{margin:0 0 8px;font-size:clamp(22px,2.6vw,46px);color:#fff;background:var(--c);border-radius:16px;padding:.1em .7em;display:inline-block;align-self:flex-start}
+.up{--c:#C8182B}.down{--c:#1D4ED8}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:clamp(6px,.9vw,14px)}
+.slot{position:relative;display:flex;align-items:center;gap:.6em;min-height:0;padding:0 .7em;border-radius:18px;border:3px solid var(--c);background:#fff;color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.slot .n{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-size:clamp(18px,2vw,36px);font-weight:700}
+.slot .t{font-size:clamp(18px,2.1vw,40px);line-height:1.2;font-weight:700}
+.slot:hover{background:#FFF1D0}
+.empty{border-style:dashed;background:transparent;color:#b7a57a;font-size:clamp(18px,2vw,36px)}
+.empty .n{background:transparent;color:#b7a57a;border:3px dashed #d8c89a}
+.empty:hover{background:#fff6dc}
+.slot.drag{opacity:.35}.slot.over{outline:6px solid #FFB300;background:#FFF1A8}
+.edit{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:clamp(14px,1.4vw,24px);color:#b7a57a;cursor:pointer;padding:2px 6px;opacity:.5}
+.slot:hover .edit{opacity:1}
+footer{padding:6px 0 0;text-align:center;color:#b7a57a;font-size:clamp(12px,1.1vw,18px)}
+footer button{border:0;background:none;color:#9a7a45;text-decoration:underline;cursor:pointer;font:inherit}
+dialog{border:5px solid var(--brown);border-radius:24px;background:#fffdf6;padding:22px 26px;width:min(92vw,620px);font-size:clamp(16px,1.6vw,26px)}
 dialog::backdrop{background:rgba(60,40,10,.45)}
 label{display:block;margin:.6em 0 .2em;color:var(--brown);font-weight:700}
-input{width:100%;font:inherit;padding:.35em .6em;border:3px solid var(--line);border-radius:12px;background:#fff}
-.row{display:flex;gap:12px}.row>div{flex:1}
-input[type=color]{padding:0;height:2.4em}
-.btns{display:flex;gap:12px;justify-content:flex-end;margin-top:1em}
-footer{text-align:center;color:#b7a57a;font-size:clamp(14px,1.3vw,22px);padding-bottom:30px}
+input{width:100%;font:inherit;padding:.35em .6em;border:3px solid #e8d5a8;border-radius:12px;background:#fff}
+.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:1em}
+.btns button{font:inherit;cursor:pointer;border:3px solid var(--brown);background:#fff;color:var(--brown);border-radius:14px;padding:.25em .9em}
+.btns .ok{background:var(--brown);color:#fff}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;overflow:auto}.grid{grid-template-rows:repeat(5,72px)}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>四年級數學</h1><p class="sub" id="sub">點一張卡片進入單元　·　按數字鍵 1～9 也可以</p></div>
-  <div class="tools">
-    <button id="bNew" title="目前是在同一個分頁開啟">開啟：同分頁</button>
-    <button id="bEdit">✎ 編輯目次</button>
-  </div>
-</header>
-<p class="note" id="note">拖曳卡片、或按 ▲ ▼ 調整順序。「改」可修改標題與檔名，「隱藏」只是先收起來，不會刪掉檔案。設定存在這台電腦的瀏覽器裡。
-  <button id="bExp">匯出設定</button> <button id="bImp">匯入設定</button> <button id="bRst">還原預設</button></p>
-<main id="list"></main>
-<footer>放進同一個資料夾的網頁，按「＋新增網頁」就能加進目次</footer>
+<h1>四年級數學</h1>
+<div class="wrap">
+  <section class="sem up"><h2>上學期</h2><div class="grid" id="g-up"></div></section>
+  <section class="sem down"><h2>下學期</h2><div class="grid" id="g-down"></div></section>
+</div>
+<footer>拖拉卡片到想放的格子　·　點空格新增網頁　·　<button id="bExp">備份</button>　<button id="bImp">還原備份</button>　<button id="bRst">恢復預設</button></footer>
 
 <dialog id="dlg"><form method="dialog" id="frm">
   <h2 id="dT" style="margin:0;color:var(--brown)">新增網頁</h2>
-  <div class="row"><div><label>標籤（例：第十一單元）</label><input name="tag"></div><div><label>圖示（一個符號）</label><input name="icon" maxlength="2"></div></div>
-  <label>名稱</label><input name="name" required>
-  <label>簡短說明</label><input name="desc">
+  <label>名稱（例：面積）</label><input name="name" required>
   <label>檔名或網址（例：area-lesson.html）</label><input name="file" required>
-  <label>顏色</label><input type="color" name="color" value="#1D4ED8">
-  <div class="btns"><button value="cancel" type="button" id="dC">取消</button><button type="submit" class="on">儲存</button></div>
+  <div class="btns"><button type="button" id="dDel" hidden>移出這格</button><button type="button" id="dC">取消</button><button class="ok">儲存</button></div>
 </form></dialog>
 <input type="file" id="fi" accept=".json" hidden>
 
 <script>
-/* ===== 預設目次：之後要永久新增，也可以直接在這裡加一行 ===== */
+/* ===== 預設單元：要永久新增，就在這裡加一行（sem: up／down，n: 第幾格 1～10） ===== */
 const DEFAULTS=[
- {id:'u6', tag:'第六單元',name:'除法',desc:'直式、末位有 0、應用題',file:'division-lesson.html',color:'#C8182B',icon:'➗'},
- {id:'u7', tag:'第七單元',name:'三角形與全等',desc:'辨認三角形、全等、作圖',file:'triangle-review.html',color:'#1D4ED8',icon:'🔺'},
- {id:'u8', tag:'第八單元',name:'兩步驟問題與併式',desc:'先算後算、括號',file:'four-operations-lesson.html',color:'#15803D',icon:'🧮'},
- {id:'u9', tag:'第九單元',name:'二位小數',desc:'位值、比大小、加減',file:'decimal-review.html',color:'#E8710A',icon:'🔢'},
- {id:'u10',tag:'第十單元',name:'統計圖表',desc:'統計表、長條圖、折線圖',file:'statistics-lesson.html',color:'#7C3AED',icon:'📊'}
+ {id:'u6', sem:'up',n:6, name:'除法',            file:'division-lesson.html'},
+ {id:'u7', sem:'up',n:7, name:'三角形與全等',     file:'triangle-review.html'},
+ {id:'u8', sem:'up',n:8, name:'兩步驟問題與併式', file:'four-operations-lesson.html'},
+ {id:'u9', sem:'up',n:9, name:'二位小數',         file:'decimal-review.html'},
+ {id:'u10',sem:'up',n:10,name:'統計圖表',         file:'statistics-lesson.html'}
 ];
-const KEY='math4-menu-v1',$=s=>document.querySelector(s);
-let st,editing=false,cur=null;
-const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.items))return v}catch(e){}return null};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const fresh=()=>({items:DEFAULTS.map(d=>({...d,hide:0})),newTab:0});
-st=load()||fresh();
-/* 之後在程式裡新增的預設頁，會自動補進舊設定 */
-DEFAULTS.forEach(d=>{if(!st.items.some(i=>i.id===d.id))st.items.push({...d,hide:0})});
+const KEY='math4-menu-v2',$=s=>document.querySelector(s);
+const blank=()=>({up:Array(10).fill(null),down:Array(10).fill(null)});
+function fresh(){const s=blank();DEFAULTS.forEach(d=>s[d.sem][d.n-1]={id:d.id,name:d.name,file:d.file});return s}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.up&&v.down&&v.up.length===10&&v.down.length===10)return v}catch(e){}return null}
+let S=load()||fresh();
+/* 程式裡新增的預設單元：還沒出現過、而且那一格是空的，就自動補上 */
+DEFAULTS.forEach(d=>{const has=['up','down'].some(k=>S[k].some(x=>x&&x.id===d.id));if(!has&&!S[d.sem][d.n-1])S[d.sem][d.n-1]={id:d.id,name:d.name,file:d.file}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(){
-  document.body.classList.toggle('edit',editing);
-  $('#bEdit').classList.toggle('on',editing);$('#bEdit').textContent=editing?'✔ 完成':'✎ 編輯目次';
-  $('#bNew').textContent='開啟：'+(st.newTab?'新分頁':'同分頁');
-  const vis=st.items.filter(i=>editing||!i.hide);let n=0;
-  $('#list').innerHTML=vis.map(i=>{const k=!i.hide&&++n<10?`<span class="key">${n}</span>`:'';
-    return `<a class="card${i.hide?' hidden':''}" style="--c:${esc(i.color)}" data-id="${esc(i.id)}" href="${esc(i.file)}" ${st.newTab?'target="_blank" rel="noopener"':''} ${editing?'draggable="true"':''}>
-    <div class="icon">${esc(i.icon||'📘')}</div><div><span class="tag">${esc(i.tag||'')}</span><div class="name">${esc(i.name)}</div><div class="desc">${esc(i.desc||'')}</div></div>${k}
-    <div class="ctl"><button data-a="up">▲</button><button data-a="dn">▼</button><button data-a="ed">改</button><button data-a="hd">${i.hide?'顯示':'隱藏'}</button>${DEFAULTS.some(d=>d.id===i.id)?'':'<button data-a="del">刪</button>'}</div></a>`}).join('')+'<button class="add" id="bAdd">＋ 新增網頁</button>';
-  $('#bAdd').onclick=()=>openDlg(null);
+  ['up','down'].forEach(k=>{
+    $('#g-'+k).innerHTML=S[k].map((it,i)=>it
+      ?`<a class="slot" href="${esc(it.file)}" draggable="true" data-s="${k}" data-i="${i}"><span class="n">${i+1}</span><span class="t">${esc(it.name)}</span><button class="edit" data-e="1" title="修改">✎</button></a>`
+      :`<button class="slot empty" draggable="false" data-s="${k}" data-i="${i}"><span class="n">${i+1}</span><span>＋</span></button>`).join('')});
 }
-const idx=id=>st.items.findIndex(i=>i.id===id);
-const move=(id,d)=>{const a=idx(id),b=a+d;if(b<0||b>=st.items.length)return;[st.items[a],st.items[b]]=[st.items[b],st.items[a]];save();render()};
-$('#list').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');
-  if(editing){e.preventDefault()}
-  if(!b)return;e.preventDefault();e.stopPropagation();
-  const id=b.closest('.card').dataset.id,a=b.dataset.a;
-  if(a==='up')move(id,-1);else if(a==='dn')move(id,1);
-  else if(a==='hd'){st.items[idx(id)].hide^=1;save();render()}
-  else if(a==='del'){if(confirm('從目次移除這個網頁？（不會刪掉檔案）')){st.items.splice(idx(id),1);save();render()}}
-  else if(a==='ed')openDlg(id);
-});
-let dragId=null;
-$('#list').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move'});
-$('#list').addEventListener('dragover',e=>{const c=e.target.closest('.card');if(!c||!dragId)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')});
-$('#list').addEventListener('drop',e=>{const c=e.target.closest('.card');if(!c||!dragId)return;e.preventDefault();const a=idx(dragId),b=idx(c.dataset.id);if(a!==b){const [it]=st.items.splice(a,1);st.items.splice(b,0,it);save()}dragId=null;render()});
-$('#list').addEventListener('dragend',()=>{dragId=null;render()});
-/* 新增／修改 */
+let drag=null,cur=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('a.slot');if(!c)return;drag={s:c.dataset.s,i:+c.dataset.i};c.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.slot');if(!c||!drag)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.slot');if(!c||!drag)return;e.preventDefault();
+  const to={s:c.dataset.s,i:+c.dataset.i};if(to.s!==drag.s||to.i!==drag.i){const a=S[drag.s][drag.i];S[drag.s][drag.i]=S[to.s][to.i];S[to.s][to.i]=a;save()}drag=null;render()});
+document.addEventListener('dragend',()=>{drag=null;render()});
+/* 點空格＝新增；點 ✎＝修改 */
+document.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-e]');
+  if(ed){e.preventDefault();e.stopPropagation();const c=ed.closest('.slot');open({s:c.dataset.s,i:+c.dataset.i});return}
+  const em=e.target.closest('button.empty');if(em)open({s:em.dataset.s,i:+em.dataset.i})});
 const dlg=$('#dlg'),frm=$('#frm');
-function openDlg(id){cur=id;const it=id?st.items[idx(id)]:{tag:'',name:'',desc:'',file:'',color:'#1D4ED8',icon:'📘'};
-  $('#dT').textContent=id?'修改網頁':'新增網頁';['tag','icon','name','desc','file','color'].forEach(k=>frm.elements[k].value=it[k]||'');dlg.showModal()}
+function open(pos){cur=pos;const it=S[pos.s][pos.i];$('#dT').textContent=(it?'修改':'新增')+'（'+(pos.s==='up'?'上學期':'下學期')+'第 '+(pos.i+1)+' 格）';
+  frm.elements.name.value=it?it.name:'';frm.elements.file.value=it?it.file:'';$('#dDel').hidden=!it;dlg.showModal()}
 $('#dC').onclick=()=>dlg.close();
-frm.addEventListener('submit',()=>{const v=Object.fromEntries(new FormData(frm));
-  if(cur){Object.assign(st.items[idx(cur)],v)}else st.items.push({id:'c'+Date.now(),hide:0,...v});save();render()});
-/* 其他按鈕 */
-$('#bEdit').onclick=()=>{editing=!editing;render()};
-$('#bNew').onclick=()=>{st.newTab^=1;save();render()};
-$('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));a.download='math4-menu.json';a.click()};
+$('#dDel').onclick=()=>{if(confirm('把這個網頁移出這一格？（檔案不會被刪掉）')){S[cur.s][cur.i]=null;save();render();dlg.close()}};
+frm.addEventListener('submit',()=>{const old=S[cur.s][cur.i];S[cur.s][cur.i]={id:old?old.id:'c'+Date.now(),name:frm.elements.name.value.trim(),file:frm.elements.file.value.trim()};save();render()});
+$('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='math4-menu.json';a.click()};
 $('#bImp').onclick=()=>$('#fi').click();
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const v=JSON.parse(t);if(!Array.isArray(v.items))throw 0;st=v;save();render()}catch(x){alert('這不是正確的設定檔')}})};
-$('#bRst').onclick=()=>{if(confirm('還原成預設的五個單元？新增的網頁會被清掉。')){st=fresh();save();render()}};
-document.addEventListener('keydown',e=>{if(editing||dlg.open||/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(/^[1-9]$/.test(e.key)){const v=st.items.filter(i=>!i.hide)[+e.key-1];if(v){st.newTab?window.open(v.file,'_blank'):location.href=v.file}}});
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const v=JSON.parse(t);if(!(v.up&&v.down&&v.up.length===10&&v.down.length===10))throw 0;S=v;save();render()}catch(x){alert('這不是正確的備份檔')}})};
+$('#bRst').onclick=()=>{if(confirm('恢復成預設？你自己新增的網頁會被清掉。')){S=fresh();save();render()}};
 render();
 </script>
 </body>
