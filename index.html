@@ -94,7 +94,8 @@ dialog [hidden]{display:none!important}
 #f-msg{margin:10px 0 0;font-size:15px;min-height:22px;text-align:center}
 .badge.new{background:#FFB7B2;color:var(--ink)}
 .tile details.old{padding:0 18px 12px;font-size:15px}
-.tile details.old summary{cursor:pointer;opacity:.7;list-style:none}
+.tile details.old summary{cursor:pointer;list-style:none;display:inline-block;background:rgba(58,52,80,.14);border-radius:999px;padding:1px 14px}
+.tile details.old summary:hover{background:rgba(58,52,80,.24)}
 .tile details.old summary::-webkit-details-marker{display:none}
 .tile details.old summary::before{content:"▸ "}
 .tile details.old[open] summary::before{content:"▾ "}
