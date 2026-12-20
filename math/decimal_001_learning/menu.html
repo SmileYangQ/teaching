@@ -4,103 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>四年級數學</title>
-<meta name="claude:search" content="四年級數學目次頁。上學期、下學期各十格，每格放一個單元網頁。拖拉卡片換位置，點空格新增網頁。">
+<meta name="claude:search" content="數學目次頁(上課投影版)。依年級、上下學期列出單元,每個單元有「完整」「複習」兩顆按鈕。資料來自儲存庫根目錄的 custom.json(失敗時用內建備援),要新增或修改單元請到教學工具箱的編輯模式。">
 <style>
 @font-face{font-family:'huninn';src:local('jf-openhuninn-2.1'),url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@v2.1/font/jf-openhuninn-2.1.ttf');font-display:swap}
 :root{--bg:#FFF8E7;--ink:#3a2a14;--brown:#7a4b00}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
 body{display:flex;flex-direction:column;padding:clamp(10px,1.6vw,28px) clamp(14px,3vw,56px) 8px}
-h1{margin:0 0 clamp(8px,1.2vw,18px);font-size:clamp(34px,4.6vw,80px);color:var(--brown);letter-spacing:.04em;line-height:1.1}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,2vw,32px);margin:0 0 clamp(8px,1.2vw,18px)}
+h1{margin:0;font-size:clamp(34px,4.6vw,80px);color:var(--brown);letter-spacing:.04em;line-height:1.1}
+.gt{display:flex;gap:10px;flex-wrap:wrap}
+.gt button{font:inherit;font-size:clamp(18px,2vw,34px);color:var(--brown);background:#fff;border:3px solid var(--brown);border-radius:999px;padding:.05em .9em;cursor:pointer}
+.gt button.on{background:var(--brown);color:#fff}
 .wrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,44px)}
-.sem{display:flex;flex-direction:column;min-height:0}
+.sem{display:flex;flex-direction:column;min-height:0;--c:var(--brown)}
+.sem.up{--c:#C8182B}.sem.down{--c:#1D4ED8}
 .sem h2{margin:0 0 8px;font-size:clamp(22px,2.6vw,46px);color:#fff;background:var(--c);border-radius:16px;padding:.1em .7em;display:inline-block;align-self:flex-start}
-.up{--c:#C8182B}.down{--c:#1D4ED8}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:clamp(6px,.9vw,14px)}
-.slot{position:relative;display:flex;align-items:center;gap:.6em;min-height:0;padding:0 .7em;border-radius:18px;border:3px solid var(--c);background:#fff;color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer;overflow:hidden}
-.slot .n{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-size:clamp(18px,2vw,36px);font-weight:700}
-.slot .t{font-size:clamp(18px,2.1vw,40px);line-height:1.2;font-weight:700}
-.slot:hover{background:#FFF1D0}
-.empty{border-style:dashed;background:transparent;color:#b7a57a;font-size:clamp(18px,2vw,36px)}
-.empty .n{background:transparent;color:#b7a57a;border:3px dashed #d8c89a}
-.empty:hover{background:#fff6dc}
-.slot.drag{opacity:.35}.slot.over{outline:6px solid #FFB300;background:#FFF1A8}
-.edit{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:clamp(14px,1.4vw,24px);color:#b7a57a;cursor:pointer;padding:2px 6px;opacity:.5}
-.slot:hover .edit{opacity:1}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,5),minmax(0,1fr));gap:clamp(6px,.9vw,14px)}
+.slot{display:flex;align-items:center;gap:.6em;min-height:0;padding:.3em .7em;border-radius:18px;border:3px solid var(--c);background:#fff;overflow:hidden}
+.slot .n{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-size:clamp(16px,min(2vw,3.4vh),36px);font-weight:700}
+.slot .body{display:flex;flex-direction:column;justify-content:center;gap:.25em;min-width:0}
+/* 字級同時跟著視窗寬和高縮放;長名稱再小一級並平均斷行,避免撐高卡片 */
+.slot .t{font-size:clamp(16px,min(2.1vw,3.6vh),40px);line-height:1.15;font-weight:700;text-wrap:balance}
+.slot .t.long{font-size:clamp(15px,min(1.75vw,3vh),34px)}
+.vs{display:flex;gap:.5em;flex-wrap:wrap}
+.vp{font:inherit;font-size:clamp(13px,min(1.5vw,2.6vh),28px);font-weight:700;line-height:1.3;color:#166534;text-decoration:none;background:#DCFCE7;border:3px solid #166534;border-radius:999px;padding:0 .8em}
+.vp.rv{background:#E9E1FB;color:#4C3A8A;border-color:#4C3A8A}
+.vp:hover{background:#BBF7D0}
+.vp.rv:hover{background:#DDD0F8}
+.vp.ghost{background:transparent;color:#b7a57a;border:3px dashed #d8c89a;font-weight:400}
+.slot.empty{border-style:dashed;background:transparent;color:#b7a57a}
+.slot.empty .n{background:transparent;color:#b7a57a;border:3px dashed #d8c89a}
 footer{padding:6px 0 0;text-align:center;color:#b7a57a;font-size:clamp(12px,1.1vw,18px)}
-footer button{border:0;background:none;color:#9a7a45;text-decoration:underline;cursor:pointer;font:inherit}
-dialog{border:5px solid var(--brown);border-radius:24px;background:#fffdf6;padding:22px 26px;width:min(92vw,620px);font-size:clamp(16px,1.6vw,26px)}
-dialog::backdrop{background:rgba(60,40,10,.45)}
-label{display:block;margin:.6em 0 .2em;color:var(--brown);font-weight:700}
-input{width:100%;font:inherit;padding:.35em .6em;border:3px solid #e8d5a8;border-radius:12px;background:#fff}
-.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:1em}
-.btns button{font:inherit;cursor:pointer;border:3px solid var(--brown);background:#fff;color:var(--brown);border-radius:14px;padding:.25em .9em}
-.btns .ok{background:var(--brown);color:#fff}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;overflow:auto}.grid{grid-template-rows:repeat(5,72px)}}
+footer a{color:#9a7a45}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;overflow:auto}.grid{grid-template-rows:repeat(var(--rows,5),auto);grid-auto-rows:auto}.slot{padding:.5em .7em}}
 </style>
 </head>
 <body>
-<h1>四年級數學</h1>
-<div class="wrap">
-  <section class="sem up"><h2>上學期</h2><div class="grid" id="g-up"></div></section>
-  <section class="sem down"><h2>下學期</h2><div class="grid" id="g-down"></div></section>
-</div>
-<footer>拖拉卡片到想放的格子　·　點空格新增網頁　·　<button id="bExp">備份</button>　<button id="bImp">還原備份</button>　<button id="bRst">恢復預設</button></footer>
-
-<dialog id="dlg"><form method="dialog" id="frm">
-  <h2 id="dT" style="margin:0;color:var(--brown)">新增網頁</h2>
-  <label>名稱（例：面積）</label><input name="name" required>
-  <label>檔名或網址（例：area-lesson.html）</label><input name="file" required>
-  <div class="btns"><button type="button" id="dDel" hidden>移出這格</button><button type="button" id="dC">取消</button><button class="ok">儲存</button></div>
-</form></dialog>
-<input type="file" id="fi" accept=".json" hidden>
+<div class="head"><h1 id="h1">四年級數學</h1><div class="gt" id="gt"></div></div>
+<div class="wrap" id="wrap"></div>
+<footer>虛線按鈕＝還沒有那一版　·　要新增或修改單元，請回 <a href="../../index.html">教學工具箱</a> 切到「編輯中」　·　<span id="src">資料載入中…</span></footer>
 
 <script>
-/* ===== 預設單元：要永久新增，就在這裡加一行（sem: up／down，n: 第幾格 1～10） ===== */
-const DEFAULTS=[
- {id:'u6', sem:'up',n:6, name:'除法',            file:'division-lesson.html'},
- {id:'u7', sem:'up',n:7, name:'三角形與全等',     file:'triangle-review.html'},
- {id:'u8', sem:'up',n:8, name:'兩步驟問題與併式', file:'four-operations-lesson.html'},
- {id:'u9', sem:'up',n:9, name:'二位小數',         file:'decimal-review.html'},
- {id:'u10',sem:'up',n:10,name:'統計圖表',         file:'statistics-lesson.html'}
-];
-const KEY='math4-menu-v2',$=s=>document.querySelector(s);
-const blank=()=>({up:Array(10).fill(null),down:Array(10).fill(null)});
-function fresh(){const s=blank();DEFAULTS.forEach(d=>s[d.sem][d.n-1]={id:d.id,name:d.name,file:d.file});return s}
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.up&&v.down&&v.up.length===10&&v.down.length===10)return v}catch(e){}return null}
-let S=load()||fresh();
-/* 程式裡新增的預設單元：還沒出現過、而且那一格是空的，就自動補上 */
-DEFAULTS.forEach(d=>{const has=['up','down'].some(k=>S[k].some(x=>x&&x.id===d.id));if(!has&&!S[d.sem][d.n-1])S[d.sem][d.n-1]={id:d.id,name:d.name,file:d.file}});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function render(){
-  ['up','down'].forEach(k=>{
-    $('#g-'+k).innerHTML=S[k].map((it,i)=>it
-      ?`<a class="slot" href="${esc(it.file)}" draggable="true" data-s="${k}" data-i="${i}"><span class="n">${i+1}</span><span class="t">${esc(it.name)}</span><button class="edit" data-e="1" title="修改">✎</button></a>`
-      :`<button class="slot empty" draggable="false" data-s="${k}" data-i="${i}"><span class="n">${i+1}</span><span>＋</span></button>`).join('')});
+/* 備援資料:讀不到 ../../custom.json 時(例如直接用檔案開啟)才會用到 */
+const FALLBACK={
+  slots:10,
+  grades:[{id:'g3',title:'三年級'},{id:'g4',title:'四年級'}],
+  terms:[{id:'up',title:'上學期'},{id:'down',title:'下學期'}],
+  units:[
+    {grade:'g4',term:'up',no:6, name:'除法',            full:'', review:'math/decimal_001_learning/division-lesson.html'},
+    {grade:'g4',term:'up',no:7, name:'三角形與全等',     full:'', review:'math/decimal_001_learning/triangle-review.html'},
+    {grade:'g4',term:'up',no:8, name:'兩步驟問題與併式', full:'', review:'math/decimal_001_learning/four-operations-lesson.html'},
+    {grade:'g4',term:'up',no:9, name:'二位小數',         full:'math/decimal_001_learning/index.html', review:'math/decimal_001_learning/decimal-review.html'},
+    {grade:'g4',term:'up',no:10,name:'統計圖表',         full:'', review:'math/decimal_001_learning/statistics-lesson.html'}
+  ]
+};
+const $=s=>document.querySelector(s);
+const isExt=p=>/^https?:\/\//i.test(p);
+/* 最外層的位置:menu.html 放在 math/ 或 math/某資料夾/ 都找得到(依序試 ../ 與 ../../) */
+let ROOT=/\/math\/menu\.html$/i.test(location.pathname)?'../':'../../';
+const href=p=>isExt(p)?p:ROOT+p.replace(/^\.?\//,'');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let C=FALLBACK,G=null;
+
+/* 從某個單元頁按「目次」回來時,依那一頁屬於哪個年級,直接顯示該年級 */
+function gradeFromReferrer(){
+  try{
+    if(!document.referrer)return null;
+    const r=new URL(document.referrer);
+    if(r.origin!==location.origin)return null;
+    const hit=C.units.find(u=>[u.full,u.review].some(p=>p&&!isExt(p)&&new URL(href(p),location.href).pathname===r.pathname));
+    return hit?hit.grade:null;
+  }catch(e){return null}
 }
-let drag=null,cur=null;
-document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('a.slot');if(!c)return;drag={s:c.dataset.s,i:+c.dataset.i};c.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')});
-document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.slot');if(!c||!drag)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')});
-document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.slot');if(!c||!drag)return;e.preventDefault();
-  const to={s:c.dataset.s,i:+c.dataset.i};if(to.s!==drag.s||to.i!==drag.i){const a=S[drag.s][drag.i];S[drag.s][drag.i]=S[to.s][to.i];S[to.s][to.i]=a;save()}drag=null;render()});
-document.addEventListener('dragend',()=>{drag=null;render()});
-/* 點空格＝新增；點 ✎＝修改 */
-document.addEventListener('click',e=>{
-  const ed=e.target.closest('[data-e]');
-  if(ed){e.preventDefault();e.stopPropagation();const c=ed.closest('.slot');open({s:c.dataset.s,i:+c.dataset.i});return}
-  const em=e.target.closest('button.empty');if(em)open({s:em.dataset.s,i:+em.dataset.i})});
-const dlg=$('#dlg'),frm=$('#frm');
-function open(pos){cur=pos;const it=S[pos.s][pos.i];$('#dT').textContent=(it?'修改':'新增')+'（'+(pos.s==='up'?'上學期':'下學期')+'第 '+(pos.i+1)+' 格）';
-  frm.elements.name.value=it?it.name:'';frm.elements.file.value=it?it.file:'';$('#dDel').hidden=!it;dlg.showModal()}
-$('#dC').onclick=()=>dlg.close();
-$('#dDel').onclick=()=>{if(confirm('把這個網頁移出這一格？（檔案不會被刪掉）')){S[cur.s][cur.i]=null;save();render();dlg.close()}};
-frm.addEventListener('submit',()=>{const old=S[cur.s][cur.i];S[cur.s][cur.i]={id:old?old.id:'c'+Date.now(),name:frm.elements.name.value.trim(),file:frm.elements.file.value.trim()};save();render()});
-$('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='math4-menu.json';a.click()};
-$('#bImp').onclick=()=>$('#fi').click();
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const v=JSON.parse(t);if(!(v.up&&v.down&&v.up.length===10&&v.down.length===10))throw 0;S=v;save();render()}catch(x){alert('這不是正確的備份檔')}})};
-$('#bRst').onclick=()=>{if(confirm('恢復成預設？你自己新增的網頁會被清掉。')){S=fresh();save();render()}};
-render();
+function pickGrade(){
+  let g=null;
+  try{g=new URLSearchParams(location.search).get('g')}catch(e){}
+  if(!C.grades.some(x=>x.id===g))g=gradeFromReferrer();
+  if(!g){try{g=localStorage.getItem('menu-grade')}catch(e){}}
+  if(!C.grades.some(x=>x.id===g))g=C.grades[C.grades.length-1].id;
+  return g;
+}
+function pill(u,kind){
+  const p=u[kind],label=kind==='full'?'完整':'複習',cls='vp'+(kind==='review'?' rv':'');
+  if(!p)return el('span',cls+' ghost',label);
+  const a=el('a',cls,label);a.href=href(p);
+  if(isExt(p)){a.target='_blank';a.rel='noopener'}
+  return a;
+}
+function render(){
+  const gr=C.grades.find(x=>x.id===G);
+  $('#h1').textContent=gr.title+'數學';document.title=gr.title+'數學';
+  const gt=$('#gt');gt.innerHTML='';
+  C.grades.forEach(x=>{
+    const b=el('button',x.id===G?'on':'',x.title);b.type='button';
+    b.onclick=()=>{G=x.id;try{localStorage.setItem('menu-grade',G)}catch(e){}render()};
+    gt.appendChild(b);
+  });
+  const wrap=$('#wrap');wrap.innerHTML='';
+  C.terms.forEach(t=>{
+    const us=C.units.filter(u=>u.grade===G&&u.term===t.id);
+    const n=Math.max(C.slots||10,...us.map(u=>u.no));
+    const sem=el('section','sem '+t.id);
+    sem.appendChild(el('h2',null,t.title));
+    const grid=el('div','grid');grid.style.setProperty('--rows',Math.ceil(n/2));
+    for(let i=1;i<=n;i++){
+      const u=us.find(x=>x.no===i);
+      if(!u){
+        const s=el('div','slot empty');s.appendChild(el('span','n',String(i)));grid.appendChild(s);continue;
+      }
+      const s=el('div','slot');
+      s.appendChild(el('span','n',String(i)));
+      const body=el('div','body');
+      body.appendChild(el('div','t'+(u.name.length>=7?' long':''),u.name));
+      const vs=el('div','vs');vs.appendChild(pill(u,'full'));vs.appendChild(pill(u,'review'));
+      body.appendChild(vs);s.appendChild(body);grid.appendChild(s);
+    }
+    sem.appendChild(grid);wrap.appendChild(sem);
+  });
+}
+function start(c){
+  C={
+    slots:c.slots||10,
+    grades:(c.grades&&c.grades.length)?c.grades:FALLBACK.grades,
+    terms:(c.terms&&c.terms.length)?c.terms:FALLBACK.terms,
+    units:Array.isArray(c.units)?c.units:[]
+  };
+  document.querySelector('footer a').href=ROOT+'index.html';
+  G=pickGrade();render();
+}
+async function load(){
+  for(const r of ['../','../../']){
+    try{
+      const res=await fetch(r+'custom.json',{cache:'no-store'});
+      if(!res.ok)continue;
+      const j=await res.json();
+      if(j&&j.curriculum&&Array.isArray(j.curriculum.units)){ROOT=r;showSrc(true);return j.curriculum}
+    }catch(e){}
+  }
+  showSrc(false);return FALLBACK;
+}
+function showSrc(ok){
+  const s=$('#src');
+  s.textContent=ok?'資料:custom.json ✓':'⚠ 讀不到 custom.json,目前顯示的是內建備援資料(可能不是最新)';
+  s.style.color=ok?'':'#C8182B';
+}
+load().then(start);
 </script>
 </body>
 </html>
