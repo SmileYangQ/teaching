@@ -1,0 +1,52 @@
+name: update-tools-json
+
+# 只有「新增、刪除或改名」網頁時才會掃描並更新 tools.json
+# 只修改網頁內容、或只上傳音樂/照片/json 時,不會動 tools.json
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '**/*.html'
+  workflow_dispatch:   # 也可以到 Actions 頁面手動按「Run workflow」強制掃描一次
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要完整歷史才能比對與取得每個檔案的最後更新日期
+
+      - name: Check for added, deleted or renamed html
+        id: chk
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             || [ -z "$BEFORE" ] \
+             || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only --diff-filter=ADR "$BEFORE" "${{ github.sha }}" -- '*.html' | grep -q .; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "只有修改網頁內容,不需要更新 tools.json"
+          fi
+
+      - name: Scan and update tools.json
+        if: steps.chk.outputs.run == 'true'
+        run: python3 scripts/build_tools.py
+
+      - name: Commit if changed
+        if: steps.chk.outputs.run == 'true'
+        run: |
+          if [ -n "$(git status --porcelain tools.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tools.json
+            git commit -m "chore: update tools.json [skip ci]"
+            git push
+          fi
