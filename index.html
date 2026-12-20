@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SmileYangQ/teaching 入口網頁 v1:內建預設資料 + 外部 tools.json(失敗時自動使用內建) -->
+<!-- SmileYangQ/teaching 入口網頁 v2:tools.json(自動產生)+ custom.json(你自己的修改) -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -40,10 +40,24 @@ h1{margin:0;font-family:var(--f-title);font-weight:normal;font-size:clamp(64px,1
 .chips.has-sel .chip:not(.on){opacity:.42;transform:scale(.93)}
 .chip.on{transform:translateY(-4px) scale(1.07);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 0 22px 2px color-mix(in srgb,var(--c) 75%,transparent),0 12px 22px -8px color-mix(in srgb,var(--c) 80%,transparent)}
 .chip.on::after{content:"✨";position:absolute;right:-8px;top:-12px;font-size:16px}
-.meta{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font-size:16px;color:var(--muted)}
 .mini{font:inherit;font-size:16px;color:var(--text);background:#2f2b47;border:0;border-radius:999px;padding:3px 16px;cursor:pointer}
 .mini:hover{background:#3a3558}
 .mini[hidden]{display:none}
+.mini.tg{color:var(--ink);font-size:17px;padding:3px 18px;background:linear-gradient(160deg,rgba(255,255,255,.65),#B5EAD7);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.mini.tg.edit{background:linear-gradient(160deg,rgba(255,255,255,.65),#FFB7B2)}
+.editbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.editbar[hidden]{display:none}
+.mini.act{color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.65),#C7CEEA);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+
+/* 草稿提示列 */
+.dbar{width:100%;max-width:900px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;border-radius:20px;padding:10px 18px;font-size:17px;line-height:1.4;color:var(--ink);background:linear-gradient(145deg,#FFF3D6,#FFE5B4);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.dbar[hidden]{display:none}
+.dbar.warn{background:linear-gradient(145deg,#FFE3E0,#FFB7B2)}
+.dbar button{font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:999px;padding:3px 16px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.75),#B5EAD7);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.dbar button.alt{background:linear-gradient(160deg,rgba(255,255,255,.75),#C7CEEA)}
+.dbar button.cls{background:linear-gradient(160deg,rgba(255,255,255,.75),#FFB7B2)}
+.dbar .bm{flex-basis:100%;text-align:center;font-size:15px}
 
 /* 釘選與最近 */
 .quick{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
@@ -62,7 +76,9 @@ h1{margin:0;font-family:var(--f-title);font-weight:normal;font-size:clamp(64px,1
 .tile{position:relative;border-radius:18px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px -8px rgba(58,52,80,.35);transition:opacity .3s,transform .2s,background .2s}
 .tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.82)}
 .tile.dim{opacity:.3}
+.tile.hid{opacity:.5}
 .tile a.link{display:block;text-decoration:none;color:inherit;padding:14px 48px 14px 18px;border-radius:18px}
+.tile.edit a.link{padding-bottom:46px}
 .tile .t{font-size:22px;line-height:1.35}
 .tile .p{font-size:15px;opacity:.6;word-break:break-all;margin-top:2px}
 .tile .tags{font-size:15px;opacity:.8;margin-top:4px}
@@ -70,41 +86,110 @@ h1{margin:0;font-family:var(--f-title);font-weight:normal;font-size:clamp(64px,1
 .tile .n{font-size:15px;opacity:.75;margin-top:4px}
 .tile.pending{background:rgba(255,255,255,.28);box-shadow:none;border:2px dashed rgba(58,52,80,.4)}
 .tile.pending .box{padding:14px 18px}
+.tile.pending.edit .box{padding-bottom:46px}
 .badge{display:inline-block;font-size:14px;border-radius:999px;padding:0 10px;margin-left:8px;background:rgba(58,52,80,.14);vertical-align:2px}
+.badge.new{background:#FFB7B2;color:var(--ink)}
+.badge.ext{background:#BFE3F2;color:var(--ink)}
 .pin{position:absolute;right:10px;top:10px;font:inherit;font-size:22px;line-height:1;background:none;border:0;cursor:pointer;color:#8a6bb0;padding:4px}
 .pin.on{color:#d9738a}
 .pin:hover{transform:scale(1.2)}
+.tools{position:absolute;right:10px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{font:inherit;font-size:14px;color:var(--ink);background:rgba(58,52,80,.12);border:0;border-radius:999px;padding:0 12px;cursor:pointer}
+.tools button:hover{background:rgba(58,52,80,.24)}
+.tools button.go{background:#B5EAD7}
+.tile details.old{padding:0 18px 12px;font-size:15px}
+.tile details.old summary{cursor:pointer;list-style:none;display:inline-block;background:rgba(58,52,80,.14);border-radius:999px;padding:1px 14px}
+.tile details.old summary:hover{background:rgba(58,52,80,.24)}
+.tile details.old summary::-webkit-details-marker{display:none}
+.tile details.old[open] summary::before{content:"▾ "}
+.tile details.old summary::before{content:"▸ "}
+.tile details.old a.oldlink{display:block;color:inherit;text-decoration:none;opacity:.75;padding:2px 0 2px 16px;word-break:break-all}
+.tile details.old a.oldlink:hover{opacity:1;text-decoration:underline}
+.hint{margin:0;font-size:16px;opacity:.7}
 
-.tile.local a.link{padding-bottom:38px}
-.rm{position:absolute;right:12px;bottom:9px;font:inherit;font-size:14px;color:var(--ink);background:rgba(58,52,80,.12);border:0;border-radius:999px;padding:0 12px;cursor:pointer}
-.rm:hover{background:rgba(58,52,80,.22)}
+/* 數學單元表 */
+.curhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.gtabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gtab{font:inherit;font-size:24px;color:var(--ink);border:0;border-radius:999px;padding:4px 26px;cursor:pointer;background:rgba(255,255,255,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.6);opacity:.72;transition:transform .25s,opacity .25s,box-shadow .25s}
+.gtab:hover{transform:translateY(-2px)}
+.gtab.on{opacity:1;background:linear-gradient(160deg,#fff,#FFE5B4);transform:translateY(-3px) scale(1.06);box-shadow:inset 0 2px 0 #fff,0 10px 20px -8px rgba(58,52,80,.5)}
+.gtab .gn{font-size:15px;opacity:.7;margin-left:6px}
+.gmini{font:inherit;font-size:15px;color:var(--ink);border:0;border-radius:999px;padding:2px 12px;cursor:pointer;background:rgba(58,52,80,.14)}
+.gmini:hover{background:rgba(58,52,80,.26)}
+.proj{margin-left:auto;text-decoration:none;color:var(--ink);font-size:18px;border-radius:999px;padding:4px 20px;background:linear-gradient(160deg,rgba(255,255,255,.7),#FFE5B4);box-shadow:inset 0 2px 0 rgba(255,255,255,.8);transition:transform .2s}
+.proj:hover{transform:translateY(-2px)}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.term{border-radius:22px;padding:14px 16px 16px;background:rgba(255,255,255,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.term h3{margin:0 0 10px;display:inline-block;font-family:var(--f-hand);font-weight:normal;font-size:32px;line-height:1.25;border-radius:999px;padding:0 24px;background:var(--tc)}
+.urows{display:flex;flex-direction:column;gap:8px}
+.urow{display:flex;align-items:center;gap:12px;min-height:58px;border-radius:16px;padding:6px 12px;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff,0 5px 12px -8px rgba(58,52,80,.4);transition:opacity .3s}
+.urow.dim{opacity:.3}
+.urow.empty{background:rgba(255,255,255,.22);box-shadow:none;border:2px dashed rgba(58,52,80,.28);color:rgba(58,52,80,.5)}
+button.urow{font:inherit;color:inherit;width:100%;text-align:left;cursor:pointer}
+button.urow:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+.un{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tc);font-size:19px;line-height:1;color:var(--ink)}
+.urow.empty .un{background:transparent;border:2px dashed rgba(58,52,80,.28)}
+.uname{flex:1;min-width:0;font-size:23px;line-height:1.25}
+.vps{display:flex;gap:8px;flex:none}
+.vp{font:inherit;font-size:17px;color:#166534;text-decoration:none;border:0;border-radius:999px;padding:2px 16px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.7),#C9F2D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 4px 10px -6px rgba(58,52,80,.5);transition:transform .2s}
+.vp.rv{color:#4C3A8A;background:linear-gradient(160deg,rgba(255,255,255,.7),#D9C8F5)}
+.vp:hover{transform:translateY(-2px)}
+.vp.ghost{background:transparent;box-shadow:none;border:2px dashed rgba(58,52,80,.3);color:rgba(58,52,80,.45);padding:0 14px;cursor:default}
+.vp.ghost:hover{transform:none}
+.vp.ghost.act{cursor:pointer;color:var(--ink);border-color:rgba(58,52,80,.55)}
+.vp.ghost.act:hover{background:rgba(255,255,255,.5)}
+.unas{margin-top:20px}
+.unas h4{margin:0 0 8px;font-family:var(--f-hand);font-weight:normal;font-size:26px;opacity:.85}
+
+/* 對話框 */
 dialog{border:0;border-radius:26px;padding:24px 28px 20px;width:calc(100% - 32px);max-width:640px;color:var(--ink);background:linear-gradient(145deg,#F3EEFF,#C7CEEA);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 24px 60px -10px rgba(0,0,0,.6);font-family:var(--f-body);font-size:22px}
 dialog::backdrop{background:rgba(10,8,20,.62)}
 dialog h3{margin:0 0 12px;font-family:var(--f-hand);font-weight:normal;font-size:38px}
 dialog label{display:block;font-size:16px;opacity:.85;margin-top:10px}
 dialog input,dialog select,dialog textarea{display:block;width:100%;font:inherit;font-size:22px;color:var(--ink);background:rgba(255,255,255,.78);border:0;border-radius:14px;padding:8px 14px;margin-top:4px;outline:0}
 dialog input:focus,dialog select:focus,dialog textarea:focus{box-shadow:0 0 0 2px #8a6bb0}
-dialog #f-newcat{margin-top:8px}
-dialog textarea{font-size:15px;margin-top:14px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
 dialog [hidden]{display:none!important}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fmsg{margin:10px 0 0;font-size:15px;min-height:22px;text-align:center}
 .dbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .dbtn button{font:inherit;font-size:17px;color:var(--ink);border:0;border-radius:999px;padding:5px 18px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.7),#B5EAD7);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
 .dbtn button.alt{background:linear-gradient(160deg,rgba(255,255,255,.7),#FFE5B4)}
 .dbtn button.cls{background:linear-gradient(160deg,rgba(255,255,255,.7),#FFB7B2)}
-#f-msg{margin:10px 0 0;font-size:15px;min-height:22px;text-align:center}
-.badge.new{background:#FFB7B2;color:var(--ink)}
-.tile details.old{padding:0 18px 12px;font-size:15px}
-.tile details.old summary{cursor:pointer;list-style:none;display:inline-block;background:rgba(58,52,80,.14);border-radius:999px;padding:1px 14px}
-.tile details.old summary:hover{background:rgba(58,52,80,.24)}
-.tile details.old summary::-webkit-details-marker{display:none}
-.tile details.old summary::before{content:"▸ "}
-.tile details.old[open] summary::before{content:"▾ "}
-.tile details.old a.oldlink{display:block;color:inherit;text-decoration:none;opacity:.75;padding:2px 0 2px 16px;word-break:break-all}
-.tile details.old a.oldlink:hover{opacity:1;text-decoration:underline}
-.empty{text-align:center;color:var(--muted);font-size:18px;margin:0 0 18px}
+#i-hidrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+#i-hidrow label{margin:0}
+#cdlg{max-width:780px;max-height:88vh;overflow:auto}
+.crow{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;background:rgba(255,255,255,.5);border-radius:16px;padding:8px 12px;margin-top:8px}
+.crow input{margin:0;font-size:19px;padding:5px 12px}
+.crow .mv{display:flex;flex-direction:column;gap:2px}
+.crow .mv button{font:inherit;font-size:12px;line-height:1;color:var(--ink);background:rgba(58,52,80,.14);border:0;border-radius:8px;padding:3px 8px;cursor:pointer}
+.crow .mv button:disabled{opacity:.3;cursor:default}
+.sw{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw button.on{border-color:var(--ink)}
+#hdlg{max-width:800px;max-height:86vh;overflow:auto;font-size:19px;line-height:1.6}
+#hdlg h3{margin-bottom:2px}
+#hdlg .lead{margin:0 0 6px;font-size:16px;opacity:.8}
+#hdlg details{background:rgba(255,255,255,.55);border-radius:16px;padding:8px 16px;margin-top:10px}
+#hdlg summary{cursor:pointer;font-size:21px;list-style:none}
+#hdlg summary::-webkit-details-marker{display:none}
+#hdlg summary::before{content:"▸ "}
+#hdlg details[open] summary::before{content:"▾ "}
+#hdlg details>*:not(summary){margin:8px 0 6px}
+#hdlg ul,#hdlg ol{padding-left:24px}
+#hdlg li{margin:4px 0}
+#hdlg code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;background:rgba(58,52,80,.12);border-radius:6px;padding:0 6px}
+#hdlg table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+#hdlg th,#hdlg td{text-align:left;padding:5px 10px;vertical-align:top}
+#hdlg th{background:rgba(58,52,80,.16)}
+#hdlg tbody tr:nth-child(odd){background:rgba(255,255,255,.7)}
+#hdlg tbody tr:nth-child(even){background:rgba(191,227,242,.7)}
+#hdlg .dbtn{position:sticky;bottom:0;padding:10px 0 2px;margin:0;background:linear-gradient(to top,#C7CEEA 70%,transparent)}
+
 footer{margin-top:40px;text-align:center;font-size:15px;color:#7d7894}
-@media (max-width:700px){.wrap{padding:28px 18px 56px}.sec{padding:16px 14px 18px}.sec h2{font-size:38px}}
+@media (max-width:900px){.terms{grid-template-columns:1fr}}
+@media (max-width:700px){.wrap{padding:28px 18px 56px}.sec{padding:16px 14px 18px}.sec h2{font-size:38px}.row3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;font-size:13.5px;line-height:1.55;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:6px 0}
 </style>
 </head>
 <body>
@@ -116,11 +201,21 @@ footer{margin-top:40px;text-align:center;font-size:15px;color:#7d7894}
 
   <div class="toolbar">
     <div class="search">
-      <input id="q" type="search" placeholder="搜尋名稱、檔名、標籤…" autocomplete="off" aria-label="搜尋">
+      <input id="q" type="search" placeholder="搜尋名稱、檔名、標籤、單元…" autocomplete="off" aria-label="搜尋">
       <span class="kbd">/</span>
     </div>
     <div id="chips" class="chips"></div>
-    <div class="meta"><span id="count"></span><button id="clear" class="mini" hidden>清除</button><button id="add" class="mini">＋ 新增</button></div>
+    <div class="meta">
+      <span id="count"></span>
+      <button id="clear" class="mini" hidden>清除</button>
+      <button id="help" class="mini">? 使用說明</button>
+      <button id="editToggle" class="mini tg" title="切換瀏覽 / 編輯">瀏覽中 ⇄</button>
+    </div>
+    <div id="editbar" class="editbar" hidden>
+      <button id="add" class="mini act">＋ 新增網頁或連結</button>
+      <button id="cats" class="mini act">⚙ 分類</button>
+    </div>
+    <div id="dbar" class="dbar" hidden></div>
   </div>
 
   <div id="quick" class="quick"></div>
@@ -128,414 +223,990 @@ footer{margin-top:40px;text-align:center;font-size:15px;color:#7d7894}
   <footer id="foot"></footer>
 </div>
 
-<dialog id="dlg">
-  <h3>＋ 新增項目</h3>
-  <label>檔案路徑<input id="f-path" placeholder="例如 math/decimal_001_learning/new-lesson.html" autocomplete="off"></label>
-  <label>名稱<input id="f-title" autocomplete="off"></label>
-  <label>分類<select id="f-cat"></select></label>
-  <input id="f-newcat" placeholder="新分類名稱" hidden autocomplete="off">
-  <label>標籤(空白或逗號分隔)<input id="f-tags" autocomplete="off"></label>
-  <label>備註<input id="f-note" autocomplete="off"></label>
-  <textarea id="f-out" readonly rows="4"></textarea>
-  <div class="dbtn">
-    <button type="button" id="b-local">加到本機預覽</button>
-    <button type="button" id="b-copy1" class="alt">複製這一筆</button>
-    <button type="button" id="b-copyall" class="alt">複製完整 tools.json</button>
-    <button type="button" id="b-close" class="cls">關閉</button>
-  </div>
-  <p id="f-msg"></p>
+<!-- ===== 使用說明 ===== -->
+<dialog id="hdlg">
+  <h3>使用說明</h3>
+  <p class="lead">忘記怎麼用時看這裡。點標題展開或收起。</p>
+
+  <details open>
+    <summary>先認識幾個檔案(都在儲存庫 teaching 的最外層)</summary>
+    <table>
+      <thead><tr><th>檔案</th><th>做什麼</th><th>要自己改嗎</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>這個工具箱網頁本身</td><td>不用。要改版請找 Claude</td></tr>
+        <tr><td><code>tools.json</code></td><td>所有網頁的清單,由 GitHub 自動產生</td><td>不用,也不要改</td></tr>
+        <tr><td><code>custom.json</code></td><td>你自己的修改:名稱、備註、隱藏、順序、分類、外部連結、數學單元表</td><td>用網頁的「編輯中」改,再下載、上傳</td></tr>
+        <tr><td><code>math/decimal_001_learning/menu.html</code></td><td>上課投影用的數學目次,讀同一份 custom.json。每個數學單元頁左下角的「目次」鈕會回到它</td><td>不用,<b>也不要搬位置</b>(見下一節)</td></tr>
+        <tr><td><code>scripts/build_tools.py</code>、<code>.github/workflows/update-tools.yml</code></td><td>自動更新清單的程式與設定</td><td>不用,也不要刪</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <details>
+    <summary>★ 我想做什麼 → 看哪一節(速查)</summary>
+    <table>
+      <thead><tr><th>我想…</th><th>看哪一節</th></tr></thead>
+      <tbody>
+        <tr><td>上傳一個新的數學網頁(完整版或複習版)</td><td>「新增一個數學單元」</td></tr>
+        <tr><td>上傳新網頁到工具、音樂等其他分類</td><td>「我做了新網頁,要放進來」</td></tr>
+        <tr><td>網頁有音檔,要放在哪裡</td><td>「資料夾與檔名怎麼放」</td></tr>
+        <tr><td>改名稱、備註、順序、隱藏</td><td>「改名稱、備註…(以及怎麼存檔)」</td></tr>
+        <tr><td>放別人做的網頁</td><td>「放別人做的網頁」</td></tr>
+        <tr><td>工具箱網頁本身想改版、加功能</td><td>請找 Claude,拿到新的 <code>index.html</code> 後,上傳到儲存庫最外層覆蓋舊的</td></tr>
+        <tr><td>某個網頁打不開、清單沒更新</td><td>「出問題時」</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <details>
+    <summary>資料夾與檔名怎麼放(音檔也看這裡)</summary>
+<pre class="tree">teaching/                         ← 儲存庫最外層
+├─ index.html                     工具箱本身
+├─ tools.json                     自動產生,不要改
+├─ custom.json                    你的修改(下載、上傳覆蓋)
+├─ math/
+│   ├─ division-full.html         新的數學網頁都放在 math/ 這一層
+│   ├─ division-review.html
+│   ├─ division-audio/            這個單元的音檔資料夾
+│   │    └─ p01_s1_q.mp3
+│   └─ decimal_001_learning/      舊的小數那一組,維持原樣不搬
+│        ├─ menu.html             上課投影目次(位置固定)
+│        ├─ decimal-lesson-artifact.html
+│        ├─ decimal-review.html
+│        └─ audio/
+├─ tools/、music/、social/、FieldTrip/、Exam/ …</pre>
+    <ul>
+      <li><b>網頁檔名</b>:<code>主題-full.html</code>(完整版)、<code>主題-review.html</code>(複習版)。全小寫英文,用連字號,不放年級、學期、單元編號,因為「第幾單元」會因教科書版本改變,位置只記在工具箱的數學單元表裡。重新做的版本加 <code>-v2</code>、<code>-v3</code>。</li>
+      <li><b>音檔</b>:每個單元一個資料夾,叫 <code>主題-audio</code>(例如 <code>division-audio</code>),放在 <code>math/</code> 裡。網頁裡寫相對路徑 <code>division-audio/p01_s1_q.mp3</code>,<b>不要</b>開頭加斜線,也不要寫完整網址。</li>
+      <li><b>用旁白工具做音檔</b>:步驟 4 的「音檔資料夾名稱」填 <code>division-audio</code>,下載 ZIP 解壓後,把 <code>division-audio</code> 整個資料夾拖進 GitHub 的 <code>math/</code> 就好。超過 98 檔時會分成 <code>upload-01</code>、<code>upload-02</code> 幾包,依序各拖一次,同名資料夾會自動合併。</li>
+      <li><b>Windows 解壓縮</b>:「解壓縮全部」可能多包一層同名資料夾,要拖裡面那個。</li>
+      <li><b>GitHub 區分大小寫</b>:<code>Audio</code> 和 <code>audio</code> 是不同資料夾。檔名一律小寫,不要空格、不要中文。</li>
+      <li><b>menu.html 的位置</b>:放在 <code>math/decimal_001_learning/</code>,不要搬。舊的小數頁面左下角的「目次」鈕連到同一資料夾的 <code>menu.html</code>。它會自己往上找最外層的 <code>custom.json</code>(<code>../</code> 或 <code>../../</code> 都找得到),所以放在 <code>math/</code> 或 <code>math/某資料夾/</code> 都能讀到資料,但上一層以上就不行。</li>
+      <li><b>新網頁的「目次」鈕</b>:新網頁放在 <code>math/</code>,連結要寫 <code>href="decimal_001_learning/menu.html"</code>(而不是 <code>menu.html</code>),才回得去。請 Claude 做新單元頁時,說一句「目次連到 decimal_001_learning/menu.html」。</li>
+      <li><b>確認 menu.html 有讀到資料</b>:打開它,頁尾顯示「資料:custom.json ✓」就對了;顯示紅字,表示它讀不到,畫面是內建的備用資料,不會跟著更新。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>新增一個數學單元(完整版或複習版)</summary>
+    <ol>
+      <li>把網頁放進 GitHub 的 <code>math/</code>,檔名照規則:例如 <code>division-full.html</code>。</li>
+      <li>如果有音檔,把 <code>division-audio</code> 資料夾也拖進 <code>math/</code>(網頁裡的路徑寫 <code>division-audio/…</code>)。</li>
+      <li>等約 1~2 分鐘,<code>update-tools-json</code> 自動把網頁加進清單;再重新整理工具箱(Ctrl+Shift+R)。</li>
+      <li>數學區最下面「還沒放進單元表的網頁」會出現它。切到「編輯中」,按「放進單元」,選年級、學期、第幾格,填單元名稱,按存。</li>
+      <li>同一個單元的另一版(完整或複習)做好後,照同樣步驟上傳,再按單元上虛線的「＋完整」或「＋複習」把它接上去。</li>
+      <li>按「⬇ 下載 custom.json」,到 GitHub 最外層上傳覆蓋。完成後,工具箱和上課投影版就都會更新。</li>
+    </ol>
+    <ul>
+      <li>如果它沒出現在清單:到 GitHub → Actions → update-tools-json → Run workflow,手動跑一次。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>平常怎麼用</summary>
+    <ul>
+      <li>點上方的分類按鈕,頁面只顯示那個分類;再點一次(或按「清除」)回到全部。</li>
+      <li>搜尋框可搜名稱、檔名、標籤、備註,也搜得到數學單元(輸入「複習」會找出有複習版的單元)。按 <code>/</code> 跳到搜尋框,<code>Esc</code> 清除。不符合的會淡化,但仍看得到。</li>
+      <li>卡片右上角的 ☆ 是釘選,釘選和最近開啟的會顯示在最上面一列(選了分類時不顯示)。釘選只存在這台瀏覽器。</li>
+      <li>粉色「新」:更新日期在最近 14 天內。藍色「外部」:不在這個儲存庫裡,用新分頁開。</li>
+      <li>「舊版 N」:同一個網頁檔名帶 <code>-v數字</code> 的舊版本收在這裡,卡片本身是最新版。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>我做了新網頁,要放進來</summary>
+    <ol>
+      <li>把 <code>.html</code> 上傳到儲存庫對應的資料夾(GitHub → Add file → Upload files → Commit changes)。</li>
+      <li>GitHub 的 <code>update-tools-json</code> 會自動執行(約 1 分鐘),把它加進 <code>tools.json</code>:名稱取自網頁的 <code>&lt;title&gt;</code>,分類取自第一層資料夾(全新的資料夾會自動建立新分類)。</li>
+      <li>等網站更新後,按 Ctrl+Shift+R(Mac 是 Cmd+Shift+R)重新整理。</li>
+      <li>如果是數學網頁:它會先出現在數學區最下面的「還沒放進單元表的網頁」。切到「編輯中」,按它的「放進單元」,選年級、學期、第幾格。</li>
+    </ol>
+    <ul>
+      <li>只改網頁內容、或只傳音樂、照片、json,不會更新清單(也不需要)。</li>
+      <li>想立刻強制更新一次:GitHub → Actions → update-tools-json → Run workflow。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>改名稱、備註、標籤、隱藏、順序、分類(以及怎麼存檔)</summary>
+    <ol>
+      <li>右上角「瀏覽中 ⇄」按一下,變成「編輯中」。</li>
+      <li>卡片下方出現小按鈕:「✎ 編輯」改名稱、標籤、備註、分類;「顯示中 ⇄」按一下變「已隱藏」;「◀ 前」「後 ▶」調整同一分類裡的順序。「⚙ 分類」可改分類的名稱、副標、顏色、先後順序,也能新增分類。</li>
+      <li>改完,上方會出現「有尚未保存的修改」。這時修改<b>只存在這台瀏覽器</b>,別台電腦看不到。</li>
+      <li>按「⬇ 下載 custom.json」,選好存放位置。</li>
+      <li>到 GitHub 儲存庫最外層 → Add file → Upload files → 把 <code>custom.json</code> 拖進去 → Commit changes。同名檔案會直接取代舊的。</li>
+      <li>等 1~2 分鐘網站更新,Ctrl+Shift+R 重新整理。提示列自動消失,就表示成功了。</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>數學單元表(年級、學期、完整版 / 複習版)</summary>
+    <ul>
+      <li>數學區上方選年級;下面左邊是上學期、右邊是下學期,每個單元一列:編號、名稱、「完整」、「複習」兩顆按鈕。</li>
+      <li>虛線的按鈕表示還沒有那一版。</li>
+      <li><b>新增單元</b>:編輯中 → 按空格的「＋ 新增單元」→ 選年級、學期、第幾格 → 填單元名稱、完整版、複習版(可從清單挑,或直接貼路徑)。其中一版可以先空著,之後再補。</li>
+      <li><b>補上另一版</b>:編輯中 → 按那顆虛線的「＋完整」或「＋複習」。</li>
+      <li><b>改單元</b>:按該列的 ✎,可以換名稱、換路徑、換格子(那一格若已有單元,兩個會對調),也可以刪除單元。刪除只是從表上拿掉,網頁檔案不會被刪。</li>
+      <li><b>年級</b>:編輯中,按「＋ 年級」新增(例如五年級),「✎ 改名」改名稱。</li>
+      <li>「🖥 上課投影版」會開 <code>menu.html</code>:全螢幕、字大,給上課投影用。資料和這裡同一份,要改單元請回工具箱改。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>放別人做的網頁(外部連結)</summary>
+    <ol>
+      <li>編輯中 → 「＋ 新增網頁或連結」→ 路徑欄貼完整網址(<code>https://…</code>)→ 填名稱、選分類 → 儲存。</li>
+      <li>然後和上面一樣:下載 custom.json → 上傳到 GitHub 覆蓋。</li>
+    </ol>
+    <ul>
+      <li>外部網頁會有藍色「外部」標記,用新分頁開。因為看不到對方的更新時間,不會有「新」標記。</li>
+      <li>如果要把對方的檔案複製進自己的儲存庫,請先確認對方允許轉載,而且它是單一檔案(圖片、js 另外放會壞掉)。</li>
+      <li>也可以直接把檔案放進儲存庫,走「我做了新網頁」那一套。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>隱藏與刪除</summary>
+    <ul>
+      <li><b>隱藏</b>:編輯該項目 → 「顯示中 ⇄」按一下變「已隱藏」→ 存檔上傳。編輯中仍看得到(淡色),瀏覽時就不見。</li>
+      <li>想讓網頁檔案留在儲存庫、但不出現在工具箱,就用隱藏。在 <code>tools.json</code> 刪掉沒有用,下次自動更新會加回來。</li>
+      <li><b>刪除</b>只有自己新增的外部連結才有:編輯該項目 → 刪除。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>出問題時</summary>
+    <ul>
+      <li><b>修改不見了</b>:通常是還沒「下載再上傳」,或是在別台電腦改的。沒上傳的修改只在原本那台瀏覽器的草稿裡。</li>
+      <li><b>出現「網站上的 custom.json 在你修改後又被更新過」</b>:表示線上版本在你開始修改之後變了(可能在別台電腦改過)。選「仍用我的修改」會以你這台為準;「放棄我的修改」則回到線上版本。</li>
+      <li><b>網站沒更新</b>:等 1~2 分鐘,再 Ctrl+Shift+R。</li>
+      <li><b>標題字型沒出現</b>:確認儲存庫有 <code>fonts/</code> 資料夾,或 <code>smileyangq.github.io/fonts/</code> 網址打得開。</li>
+      <li><b>會不會花錢</b>:公開儲存庫的自動更新免費;而且只有新增、刪除、改名網頁時才會真的執行。</li>
+    </ul>
+  </details>
+
+  <div class="dbtn"><button type="button" id="h-close" class="cls">關閉</button></div>
 </dialog>
 
-<script id="default-data" type="application/json">
-{"version":1,"site":{"title":"教學工具箱","subtitle":"SmileYangQ / teaching"},"categories":[{"id":"math","title":"數學","sub":"小數單元學習","color":"#B5EAD7"},{"id":"tools","title":"工具","sub":"備課與課堂小幫手","color":"#C7CEEA"},{"id":"music","title":"音樂","sub":"歌曲與合唱播放","color":"#FFB7B2"},{"id":"social","title":"社會","sub":"","color":"#FFE5B4"},{"id":"fieldtrip","title":"戶外教學","sub":"","color":"#BFE3F2"},{"id":"exam","title":"考卷","sub":"待補","color":"#FFDAC1"}],"items":[{"title":"數學選單","path":"math/decimal_001_learning/menu.html","category":"math","tags":["入口","小數"],"status":"active","note":"數學區入口,固定排最前面"},{"title":"小數學習首頁","path":"math/decimal_001_learning/index.html","category":"math","tags":["小數"],"status":"active"},{"title":"小數複習","path":"math/decimal_001_learning/decimal-review.html","category":"math","tags":["小數","複習"],"status":"active"},{"title":"除法課","path":"math/decimal_001_learning/division-lesson.html","category":"math","tags":["除法","課程"],"status":"active"},{"title":"四則運算課","path":"math/decimal_001_learning/four-operations-lesson.html","category":"math","tags":["四則運算","課程"],"status":"active"},{"title":"統計課","path":"math/decimal_001_learning/statistics-lesson.html","category":"math","tags":["統計","課程"],"status":"active"},{"title":"三角形複習","path":"math/decimal_001_learning/triangle-review.html","category":"math","tags":["三角形","複習"],"status":"active"},{"title":"作業規劃","path":"tools/homework-planner.html","category":"tools","tags":["作業"],"status":"active"},{"title":"學生證核對","path":"tools/student-card-verifier.html","category":"tools","tags":["學生證"],"status":"active"},{"title":"旁白分段工具 v5","path":"tools/universal-narration-splitter-v5.html","category":"tools","tags":["旁白","影片"],"status":"active"},{"title":"Ready to Depart","path":"music/ready-to-depart.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"We Are the Day","path":"music/we-are-the-day.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"ChorusTap","path":"music/ChorusTap_Player/ChorusTap.html","category":"music","tags":["合唱","ChorusTap"],"status":"active"},{"title":"ChorusTap Player","path":"music/ChorusTap_Player/ChorusTap_Player.html","category":"music","tags":["合唱","播放器"],"status":"active"},{"title":"ChorusTap Video Player","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player.html","category":"music","tags":["合唱","影片"],"status":"active"},{"title":"ChorusTap Video Player v3","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player-v3.html","category":"music","tags":["合唱","影片","v3"],"status":"active"},{"title":"台灣地圖繪製","path":"social/taiwan-draw-map.html","category":"social","tags":["地圖","台灣"],"status":"active"},{"title":"老鍋米粉","path":"FieldTrip/laoguo_mifen.html","category":"fieldtrip","tags":["校外教學","簡報"],"status":"active"},{"title":"考卷(待補)","path":"Exam/","category":"exam","tags":[],"status":"pending","note":"請補上 Exam/ 內的檔名"}]}
-</script>
+<!-- ===== 編輯項目 / 新增網頁或連結 ===== -->
+<dialog id="idlg">
+  <h3 id="i-h">編輯項目</h3>
+  <label>檔案路徑或完整網址<input id="i-path" placeholder="例如 music/new-song.html 或 https://…" autocomplete="off"></label>
+  <label>名稱<input id="i-title" autocomplete="off"></label>
+  <label>分類<select id="i-cat"></select></label>
+  <label>標籤(空白或逗號分隔)<input id="i-tags" autocomplete="off"></label>
+  <label>備註<input id="i-note" autocomplete="off"></label>
+  <div id="i-hidrow"><label>顯示狀態</label><button type="button" id="i-hid" class="mini tg">顯示中 ⇄</button></div>
+  <p id="i-msg" class="fmsg"></p>
+  <div class="dbtn">
+    <button type="button" id="i-save">儲存</button>
+    <button type="button" id="i-reset" class="alt">還原成自動</button>
+    <button type="button" id="i-del" class="cls">刪除</button>
+    <button type="button" id="i-cancel" class="cls">取消</button>
+  </div>
+</dialog>
+
+<!-- ===== 分類管理 ===== -->
+<dialog id="cdlg">
+  <h3>⚙ 分類管理</h3>
+  <p class="fmsg" style="text-align:left;margin:0">改名稱、副標、顏色,用 ▲▼ 調整先後(也就是畫面上由上到下、按鈕由左到右的順序)。</p>
+  <div id="clist"></div>
+  <div class="dbtn">
+    <button type="button" id="c-add" class="alt">＋ 新分類</button>
+    <button type="button" id="c-save">儲存</button>
+    <button type="button" id="c-cancel" class="cls">取消</button>
+  </div>
+</dialog>
+
+<!-- ===== 數學單元 ===== -->
+<dialog id="udlg">
+  <h3 id="u-h">單元</h3>
+  <div class="row3">
+    <label>年級<select id="u-g"></select></label>
+    <label>學期<select id="u-t"></select></label>
+    <label>第幾格<select id="u-n"></select></label>
+  </div>
+  <label>單元名稱<input id="u-name" placeholder="例如:面積" autocomplete="off"></label>
+  <label>完整版(檔案路徑或網址,沒有就留空)<input id="u-full" list="plist" autocomplete="off"></label>
+  <label>複習版(檔案路徑或網址,沒有就留空)<input id="u-review" list="plist" autocomplete="off"></label>
+  <datalist id="plist"></datalist>
+  <p id="u-msg" class="fmsg"></p>
+  <div class="dbtn">
+    <button type="button" id="u-save">儲存</button>
+    <button type="button" id="u-del" class="cls">刪除單元</button>
+    <button type="button" id="u-cancel" class="cls">取消</button>
+  </div>
+</dialog>
+
+<!-- ===== 年級 ===== -->
+<dialog id="gdlg">
+  <h3 id="g-h">年級</h3>
+  <label>年級名稱<input id="g-name" placeholder="例如:五年級" autocomplete="off"></label>
+  <p id="g-msg" class="fmsg"></p>
+  <div class="dbtn">
+    <button type="button" id="g-save">儲存</button>
+    <button type="button" id="g-del" class="cls">刪除年級</button>
+    <button type="button" id="g-cancel" class="cls">取消</button>
+  </div>
+</dialog>
+
+<script id="default-data" type="application/json">{"version":1,"site":{"title":"教學工具箱","subtitle":"SmileYangQ / teaching"},"categories":[{"id":"math","title":"數學","sub":"小數單元學習","color":"#B5EAD7"},{"id":"tools","title":"工具","sub":"備課與課堂小幫手","color":"#C7CEEA"},{"id":"music","title":"音樂","sub":"歌曲與合唱播放","color":"#FFB7B2"},{"id":"social","title":"社會","sub":"","color":"#FFE5B4"},{"id":"fieldtrip","title":"戶外教學","sub":"","color":"#BFE3F2"},{"id":"exam","title":"考卷","sub":"待補","color":"#FFDAC1"}],"items":[{"title":"數學選單","path":"math/decimal_001_learning/menu.html","category":"math","tags":["入口","小數"],"status":"active","note":"數學區入口,固定排最前面"},{"title":"小數學習首頁","path":"math/decimal_001_learning/index.html","category":"math","tags":["小數"],"status":"active"},{"title":"小數複習","path":"math/decimal_001_learning/decimal-review.html","category":"math","tags":["小數","複習"],"status":"active"},{"title":"除法課","path":"math/decimal_001_learning/division-lesson.html","category":"math","tags":["除法","課程"],"status":"active"},{"title":"四則運算課","path":"math/decimal_001_learning/four-operations-lesson.html","category":"math","tags":["四則運算","課程"],"status":"active"},{"title":"統計課","path":"math/decimal_001_learning/statistics-lesson.html","category":"math","tags":["統計","課程"],"status":"active"},{"title":"三角形複習","path":"math/decimal_001_learning/triangle-review.html","category":"math","tags":["三角形","複習"],"status":"active"},{"title":"作業規劃","path":"tools/homework-planner.html","category":"tools","tags":["作業"],"status":"active"},{"title":"學生證核對","path":"tools/student-card-verifier.html","category":"tools","tags":["學生證"],"status":"active"},{"title":"旁白分段工具 v5","path":"tools/universal-narration-splitter-v5.html","category":"tools","tags":["旁白","影片"],"status":"active"},{"title":"Ready to Depart","path":"music/ready-to-depart.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"We Are the Day","path":"music/we-are-the-day.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"ChorusTap","path":"music/ChorusTap_Player/ChorusTap.html","category":"music","tags":["合唱","ChorusTap"],"status":"active"},{"title":"ChorusTap Player","path":"music/ChorusTap_Player/ChorusTap_Player.html","category":"music","tags":["合唱","播放器"],"status":"active"},{"title":"ChorusTap Video Player","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player.html","category":"music","tags":["合唱","影片"],"status":"active"},{"title":"ChorusTap Video Player v3","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player-v3.html","category":"music","tags":["合唱","影片","v3"],"status":"active"},{"title":"台灣地圖繪製","path":"social/taiwan-draw-map.html","category":"social","tags":["地圖","台灣"],"status":"active"},{"title":"老鍋米粉","path":"FieldTrip/laoguo_mifen.html","category":"fieldtrip","tags":["校外教學","簡報"],"status":"active"},{"title":"考卷(待補)","path":"Exam/","category":"exam","tags":[],"status":"pending","note":"請補上 Exam/ 內的檔名"}]}</script>
+<script id="default-custom" type="application/json">{"version":1,"site":{},"categories":[],"overrides":{},"extra":[],"order":[],"curriculum":{"category":"math","slots":10,"grades":[{"id":"g3","title":"三年級"},{"id":"g4","title":"四年級"}],"terms":[{"id":"up","title":"上學期"},{"id":"down","title":"下學期"}],"units":[{"grade":"g4","term":"up","no":6,"name":"除法","full":"","review":"math/decimal_001_learning/division-lesson.html"},{"grade":"g4","term":"up","no":7,"name":"三角形與全等","full":"","review":"math/decimal_001_learning/triangle-review.html"},{"grade":"g4","term":"up","no":8,"name":"兩步驟問題與併式","full":"","review":"math/decimal_001_learning/four-operations-lesson.html"},{"grade":"g4","term":"up","no":9,"name":"二位小數","full":"math/decimal_001_learning/decimal-lesson-artifact.html","review":"math/decimal_001_learning/decimal-review.html"},{"grade":"g4","term":"up","no":10,"name":"統計圖表","full":"","review":"math/decimal_001_learning/statistics-lesson.html"}]}}</script>
 
 <script>
 (function(){
-  var $ = function(s){ return document.querySelector(s); };
-  var LS = {
-    get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
-    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+'use strict';
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const PALETTE = ['#B5EAD7','#C7CEEA','#FFB7B2','#FFE5B4','#BFE3F2','#FFDAC1','#E6D4F5','#D4F0C8'];
+const TERM_COLORS = { up:'#FFD6D2', down:'#D3E3FF' };
+const DEFAULT_BASE = JSON.parse($('#default-data').textContent);
+const DEFAULT_CUSTOM = JSON.parse($('#default-custom').textContent);
+
+/* S.base = tools.json(自動產生)  S.pub = 網站上的 custom.json  S.cus = 目前工作中的 custom(可能含未保存修改) */
+const S = {
+  base:null, pub:null, cus:null, d:null, draftBase:'', conflict:false, edit:false, barMsg:'',
+  sel:new Set(), q:'', pins:LS.get('tq_pins', []), recent:LS.get('tq_recent', []), grade:LS.get('tq_grade', null),
+  srcBase:'', srcCustom:''
+};
+
+function stable(v){
+  if(Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+  return JSON.stringify(v);
+}
+function isFlat(v){
+  return Object.keys(v).every(k => { const x = v[k]; return x === null || typeof x !== 'object' || (Array.isArray(x) && x.every(y => y === null || typeof y !== 'object')); });
+}
+function fmt(v, ind){
+  const pad = ind + '  ';
+  if(Array.isArray(v)){
+    if(!v.length) return '[]';
+    if(v.every(x => x && typeof x === 'object')) return '[\n' + v.map(x => pad + JSON.stringify(x)).join(',\n') + '\n' + ind + ']';
+    return JSON.stringify(v);
+  }
+  if(v && typeof v === 'object'){
+    const ks = Object.keys(v);
+    if(!ks.length) return '{}';
+    if(ind.length >= 2 && isFlat(v)) return JSON.stringify(v);
+    return '{\n' + ks.map(k => pad + JSON.stringify(k) + ': ' + fmt(v[k], pad)).join(',\n') + '\n' + ind + '}';
+  }
+  return JSON.stringify(v);
+}
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function isExt(p){ return /^https?:\/\//i.test(p || ''); }
+function normPath(s){ s = (s || '').trim(); return isExt(s) ? s : s.replace(/^\.?\//, ''); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+/* 按一次變成「再按一次確定」,3 秒內再按才執行(取代 confirm) */
+function armed(btn, fn){
+  const label = btn.textContent; let t = null;
+  btn.addEventListener('click', () => {
+    if(t){ clearTimeout(t); t = null; btn.textContent = label; fn(); return; }
+    btn.textContent = '再按一次確定';
+    t = setTimeout(() => { t = null; btn.textContent = label; }, 3000);
+  });
+}
+
+function normalize(c){
+  c = (c && typeof c === 'object' && !Array.isArray(c)) ? c : {};
+  const o = Object.assign({}, c);
+  const dc = DEFAULT_CUSTOM.curriculum;
+  o.version = o.version || 1;
+  o.site = (o.site && typeof o.site === 'object' && !Array.isArray(o.site)) ? o.site : {};
+  o.categories = Array.isArray(o.categories) ? o.categories.filter(x => x && x.id) : [];
+  o.overrides = (o.overrides && typeof o.overrides === 'object' && !Array.isArray(o.overrides)) ? o.overrides : {};
+  o.extra = Array.isArray(o.extra) ? o.extra.filter(x => x && x.path) : [];
+  o.order = Array.isArray(o.order) ? o.order : [];
+  const cu = (o.curriculum && typeof o.curriculum === 'object') ? o.curriculum : {};
+  o.curriculum = {
+    category: cu.category || 'math',
+    slots: cu.slots || 10,
+    grades: (Array.isArray(cu.grades) && cu.grades.length) ? cu.grades : clone(dc.grades),
+    terms: (Array.isArray(cu.terms) && cu.terms.length) ? cu.terms : clone(dc.terms),
+    units: Array.isArray(cu.units) ? cu.units.filter(u => u && u.grade && u.term && u.no) : []
   };
-  var state = {
-    data:null, raw:null, sel:new Set(), q:'', pins:LS.get('tq_pins', []), recent:LS.get('tq_recent', []), src:'',
-    local:(function(){ var l = LS.get('tq_local', null); return (l && Array.isArray(l.items) && Array.isArray(l.cats)) ? l : { cats:[], items:[] }; })()
-  };
+  return o;
+}
+function validBase(d){ return d && Array.isArray(d.categories) && d.categories.length && Array.isArray(d.items); }
 
-  function valid(d){ return d && Array.isArray(d.categories) && d.categories.length && Array.isArray(d.items); }
+/* ===== 載入 ===== */
+function fetchJson(url){ return fetch(url, { cache:'no-store' }).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }); }
+Promise.all([
+  fetchJson('tools.json').then(d => { if(!validBase(d)) throw 0; return { d:d, src:'tools.json' }; }).catch(() => ({ d:DEFAULT_BASE, src:'內建預設' })),
+  fetchJson('custom.json').then(d => ({ d:normalize(d), src:'custom.json' })).catch(() => ({ d:normalize(clone(DEFAULT_CUSTOM)), src:'內建預設' }))
+]).then(init);
 
-  function load(){
-    var fallback = JSON.parse($('#default-data').textContent);
-    return fetch('tools.json', { cache:'no-store' })
-      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
-      .then(function(d){ if(!valid(d)) throw new Error('shape'); state.src = 'tools.json'; return d; })
-      .catch(function(){ state.src = '內建預設'; return fallback; });
+function init(res){
+  S.base = res[0].d; S.srcBase = res[0].src;
+  S.pub = res[1].d; S.srcCustom = res[1].src;
+  S.draftBase = stable(S.pub);
+  const d = LS.get('tq_draft', null);
+  if(d && d.data && typeof d.base === 'string'){
+    const dn = normalize(d.data);
+    if(stable(dn) === S.draftBase){ LS.del('tq_draft'); S.cus = clone(S.pub); }   // 草稿已經上傳成功了
+    else { S.cus = dn; S.draftBase = d.base; S.conflict = d.base !== stable(S.pub); }
+  } else S.cus = clone(S.pub);
+  wire();
+  rebuild();
+}
+
+/* 任何修改之後呼叫:存草稿、重新畫面 */
+function touch(){
+  S.barMsg = '';
+  if(stable(S.cus) === stable(S.pub)){ LS.del('tq_draft'); S.draftBase = stable(S.pub); S.conflict = false; }
+  else LS.set('tq_draft', { base:S.draftBase, data:S.cus });
+  rebuild();
+}
+
+/* ===== 合併 tools.json + custom.json ===== */
+const VER_RE = /[-_ ]v(\d+(?:\.\d+)*)(?=\.[a-z0-9]+$)/i;
+function verOf(it){ if(typeof it.version === 'number') return it.version; const m = it.path.match(VER_RE); return m ? parseFloat(m[1]) : 0; }
+function groupKey(it){
+  if(it.group === false || it.status === 'pending' || it.hidden) return null;
+  if(typeof it.group === 'string' && it.group) return it.category + '|' + it.group;
+  return it.path.replace(VER_RE, '');
+}
+function groupVersions(items){
+  const map = {};
+  items.forEach(it => { const k = groupKey(it); if(k) (map[k] = map[k] || []).push(it); });
+  Object.keys(map).forEach(k => {
+    const g = map[k];
+    if(g.length < 2) return;
+    g.sort((a, b) => verOf(b) - verOf(a));
+    g[0]._olds = g.slice(1);
+    g.slice(1).forEach(o => { o._old = true; });
+  });
+  return items;
+}
+function rebuild(){
+  const b = S.base, c = S.cus;
+  const baseCats = b.categories || [];
+  const byId = {}; baseCats.forEach(x => { byId[x.id] = x; });
+  const cats = [], seen = {};
+  c.categories.forEach(x => { if(seen[x.id]) return; seen[x.id] = 1; cats.push(Object.assign({ sub:'', color:'#C7CEEA' }, byId[x.id] || {}, x)); });
+  baseCats.forEach(x => { if(!seen[x.id]){ seen[x.id] = 1; cats.push(Object.assign({ sub:'', color:'#C7CEEA' }, x)); } });
+  const ids = {}; cats.forEach(x => { ids[x.id] = 1; });
+  const rank = {}; c.order.forEach((p, i) => { if(!(p in rank)) rank[p] = i; });
+  let list = (b.items || []).map(it => Object.assign({ tags:[], status:'active', note:'' }, it, { _base:true }));
+  c.extra.forEach((it, i) => list.push(Object.assign({ tags:[], status:'active', note:'' }, it, { _extra:true, _xi:i })));
+  list.forEach(it => { const o = it._extra ? null : c.overrides[it.path]; if(o){ Object.assign(it, o); it._ov = true; } });
+  list.forEach(it => {
+    if(!ids[it.category]){
+      if(!ids._other){ cats.push({ id:'_other', title:'其他', sub:'', color:'#E6E0F0' }); ids._other = 1; }
+      it.category = '_other';
+    }
+  });
+  list.sort((a, z) => (rank[a.path] === undefined ? 1e9 : rank[a.path]) - (rank[z.path] === undefined ? 1e9 : rank[z.path]));
+  if(!S.edit) list = list.filter(it => !it.hidden);
+  S.d = { site:Object.assign({}, b.site || {}, c.site || {}), cats:cats, items:groupVersions(list) };
+  const s = S.d.site;
+  if(s.title){ $('#title').textContent = s.title; document.title = s.title; }
+  $('#subtitle').textContent = s.subtitle || '';
+  $('#foot').textContent = '資料來源:' + S.srcBase + ' + ' + S.srcCustom;
+  render();
+}
+function catOf(id){ return S.d.cats.filter(c => c.id === id)[0] || { title:id, color:'#C7CEEA' }; }
+function allPaths(){
+  return (S.base.items || []).map(i => i.path).concat(S.cus.extra.map(i => i.path));
+}
+
+/* ===== 搜尋 ===== */
+function tokens(){ return S.q.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+function textMatch(it){
+  const t = tokens();
+  if(!t.length) return true;
+  const hay = [it.title, it.path, (it.tags || []).join(' '), it.note, catOf(it.category).title].join(' ').toLowerCase();
+  return t.every(x => hay.indexOf(x) > -1);
+}
+function hit1(it){ return (S.sel.size === 0 || S.sel.has(it.category)) && textMatch(it); }
+function isHit(it){ return hit1(it) || !!(it._olds && it._olds.some(hit1)); }
+function unitHit(u){
+  const t = tokens();
+  if(!t.length) return true;
+  const cu = S.cus.curriculum;
+  const gr = cu.grades.find(x => x.id === u.grade), tm = cu.terms.find(x => x.id === u.term);
+  const hay = [u.name, u.full, u.review, u.full ? '完整' : '', u.review ? '複習' : '', gr && gr.title, tm && tm.title, '第' + u.no + '單元'].join(' ').toLowerCase();
+  return t.every(x => hay.indexOf(x) > -1);
+}
+
+/* ===== 新標記 ===== */
+function newestDate(it){
+  const ds = [it.updated].concat((it._olds || []).map(o => o.updated)).filter(Boolean).sort();
+  return ds.length ? ds[ds.length - 1] : '';
+}
+function isNew(it){
+  const d = newestDate(it);
+  if(!d) return false;
+  const days = (S.d.site && S.d.site.newDays) || 14;
+  const t = Date.parse(d);
+  return !isNaN(t) && (Date.now() - t) < days * 86400000;
+}
+
+/* ===== 釘選、最近 ===== */
+function togglePin(path){
+  const i = S.pins.indexOf(path);
+  if(i > -1) S.pins.splice(i, 1); else S.pins.push(path);
+  LS.set('tq_pins', S.pins);
+  render();
+}
+function noteOpen(path){
+  S.recent = [path].concat(S.recent.filter(p => p !== path)).slice(0, 6);
+  LS.set('tq_recent', S.recent);
+}
+function byPath(p){ return S.d.items.filter(it => it.path === p && it.status !== 'pending' && !it.hidden)[0]; }
+function openAttrs(a, p){ if(isExt(p)){ a.target = '_blank'; a.rel = 'noopener'; } }
+
+/* ===== 畫面 ===== */
+function render(){
+  const filtering = S.sel.size > 0 || S.q.trim() !== '';
+  const scope = S.d.items.filter(it => !it._old && (S.sel.size === 0 || S.sel.has(it.category)));
+  const n = scope.filter(isHit).length;
+  const label = S.sel.size ? ('「' + catOf(Array.from(S.sel)[0]).title + '」') : '';
+  $('#count').textContent = S.q.trim() ? ('符合 ' + n + ' / ' + scope.length + (n === 0 && !S.cus.curriculum.units.some(unitHit) ? ',沒有符合的項目(其餘已淡化顯示)' : '')) : (label + '共 ' + scope.length + ' 個項目');
+  $('#clear').hidden = !filtering;
+  const tg = $('#editToggle');
+  tg.textContent = S.edit ? '編輯中 ⇄' : '瀏覽中 ⇄';
+  tg.classList.toggle('edit', S.edit);
+  $('#editbar').hidden = !S.edit;
+  renderBar();
+  renderChips();
+  renderQuick();
+  renderSections(filtering);
+}
+
+function renderBar(){
+  const bar = $('#dbar'); bar.innerHTML = '';
+  const dirty = stable(S.cus) !== stable(S.pub);
+  bar.hidden = !dirty;
+  if(!dirty) return;
+  bar.className = 'dbar' + (S.conflict ? ' warn' : '');
+  const btn = (txt, cls, fn) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); bar.appendChild(b); return b; };
+  if(S.conflict){
+    bar.appendChild(el('span', null, '⚠ 網站上的 custom.json 在你開始修改之後又被更新過(可能在別台電腦改過)。'));
+    btn('仍用我的修改', 'alt', () => { S.draftBase = stable(S.pub); S.conflict = false; touch(); });
+    armed(btn('放棄我的修改', 'cls', () => {}), discard);
+  } else {
+    bar.appendChild(el('span', null, '✏ 有尚未保存的修改(目前只存在這台瀏覽器)'));
   }
-
-  function el(tag, cls, text){
-    var e = document.createElement(tag);
-    if(cls) e.className = cls;
-    if(text != null) e.textContent = text;
-    return e;
+  btn('⬇ 下載 custom.json', '', download);
+  if(!S.conflict) armed(btn('放棄修改', 'cls', () => {}), discard);
+  if(S.barMsg) bar.appendChild(el('div', 'bm', S.barMsg));
+}
+function discard(){
+  S.cus = clone(S.pub); S.conflict = false; S.draftBase = stable(S.pub); S.barMsg = '';
+  LS.del('tq_draft');
+  rebuild();
+}
+async function download(){
+  const text = fmt(S.cus, '') + '\n';
+  if(window.showSaveFilePicker){
+    try {
+      const h = await window.showSaveFilePicker({ suggestedName:'custom.json', types:[{ description:'JSON', accept:{ 'application/json':['.json'] } }] });
+      const w = await h.createWritable(); await w.write(text); await w.close();
+      S.barMsg = '已存檔。接著把它上傳到 GitHub 儲存庫最外層,覆蓋舊的 custom.json(做法見「使用說明」)。';
+      renderBar(); return;
+    } catch(e){
+      if(e && e.name === 'AbortError') return;
+    }
   }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type:'application/json' }));
+  a.download = 'custom.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  S.barMsg = '已下載到瀏覽器的「下載」資料夾(這個瀏覽器或目前的開啟方式不能自選位置;Chrome 可在 設定 → 下載 開啟「下載前先詢問儲存位置」)。接著上傳到 GitHub 覆蓋舊的 custom.json。';
+  renderBar();
+}
 
-  function prep(d){
-    var loc = state.local;
-    var cats = d.categories.concat(loc.cats.filter(function(c){ return !d.categories.some(function(x){ return x.id === c.id; }); }));
-    var ids = {}; cats.forEach(function(c){ ids[c.id] = 1; });
-    var have = {}; d.items.forEach(function(it){ have[it.path] = 1; });
-    var all = d.items.concat(loc.items.filter(function(it){ return !have[it.path]; }).map(function(it){ return Object.assign({}, it, { _local:true }); }));
-    var items = all.map(function(it){
-      var o = Object.assign({ tags:[], status:'active', note:'' }, it);
-      if(!ids[o.category]){
-        if(!ids._other){ cats.push({ id:'_other', title:'其他', sub:'', color:'#E6E0F0' }); ids._other = 1; }
-        o.category = '_other';
-      }
-      return o;
+function renderChips(){
+  const box = $('#chips'); box.innerHTML = '';
+  box.classList.toggle('has-sel', S.sel.size > 0);
+  S.d.cats.forEach(c => {
+    const has = S.d.items.some(it => it.category === c.id) || (c.id === S.cus.curriculum.category && S.cus.curriculum.units.length);
+    if(!has && !S.edit) return;
+    const b = el('button', 'chip' + (S.sel.has(c.id) ? ' on' : ''), c.title);
+    b.type = 'button';
+    b.style.setProperty('--c', c.color);
+    b.addEventListener('click', () => {
+      if(S.sel.has(c.id)) S.sel.clear(); else { S.sel.clear(); S.sel.add(c.id); }
+      render();
     });
-    return { site:d.site || {}, cats:cats, items:groupVersions(items) };
+    box.appendChild(b);
+  });
+}
+function pill(it){
+  const a = el('a', 'pill', it.title);
+  a.href = it.path; openAttrs(a, it.path);
+  a.style.setProperty('--c', catOf(it.category).color);
+  a.addEventListener('click', () => noteOpen(it.path));
+  return a;
+}
+function renderQuick(){
+  const box = $('#quick'); box.innerHTML = '';
+  if(S.sel.size) return;
+  function row(label, paths){
+    const items = paths.map(byPath).filter(Boolean);
+    if(!items.length) return;
+    const r = el('div', 'qrow');
+    r.appendChild(el('span', 'qlabel', label));
+    items.forEach(it => r.appendChild(pill(it)));
+    box.appendChild(r);
   }
+  row('📌 釘選', S.pins);
+  row('🕘 最近開啟', S.recent);
+}
 
-  function catOf(id){ return state.d.cats.filter(function(c){ return c.id === id; })[0]; }
-
-  /* 舊版收合:檔名帶 -v數字 的多個版本只顯示最新版,其餘收在「舊版」裡。
-     可用欄位 group(字串=手動指定同一組,false=不要收合)與 version(數字)覆寫自動判斷 */
-  var VER_RE = /[-_ ]v(\d+(?:\.\d+)*)(?=\.[a-z0-9]+$)/i;
-  function verOf(it){
-    if(typeof it.version === 'number') return it.version;
-    var m = it.path.match(VER_RE);
-    return m ? parseFloat(m[1]) : 0;
-  }
-  function groupKey(it){
-    if(it.group === false || it.status === 'pending') return null;
-    if(typeof it.group === 'string' && it.group) return it.category + '|' + it.group;
-    return it.path.replace(VER_RE, '');
-  }
-  function groupVersions(items){
-    var map = {};
-    items.forEach(function(it){ var k = groupKey(it); if(k) (map[k] = map[k] || []).push(it); });
-    Object.keys(map).forEach(function(k){
-      var g = map[k];
-      if(g.length < 2) return;
-      g.sort(function(a, b){ return verOf(b) - verOf(a); });
-      g[0]._olds = g.slice(1);
-      g.slice(1).forEach(function(o){ o._old = true; });
-    });
-    return items;
-  }
-
-  /* 「新」標記:updated 在 site.newDays(預設 14)天內 */
-  function todayStr(){
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-  function newestDate(it){
-    var ds = [it.updated].concat((it._olds || []).map(function(o){ return o.updated; })).filter(Boolean).sort();
-    return ds.length ? ds[ds.length - 1] : '';
-  }
-  function isNew(it){
-    var d = newestDate(it);
-    if(!d) return false;
-    var days = (state.d.site && state.d.site.newDays) || 14;
-    var t = Date.parse(d);
-    return !isNaN(t) && (Date.now() - t) < days * 86400000;
-  }
-
-  function textMatch(it){
-    var tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if(!tokens.length) return true;
-    var hay = [it.title, it.path, (it.tags||[]).join(' '), it.note, catOf(it.category).title].join(' ').toLowerCase();
-    return tokens.every(function(t){ return hay.indexOf(t) > -1; });
-  }
-  function hit1(it){
-    return (state.sel.size === 0 || state.sel.has(it.category)) && textMatch(it);
-  }
-  function isHit(it){
-    return hit1(it) || !!(it._olds && it._olds.some(hit1));
-  }
-
-  function togglePin(path){
-    var i = state.pins.indexOf(path);
-    if(i > -1) state.pins.splice(i, 1); else state.pins.push(path);
-    LS.set('tq_pins', state.pins);
-    render();
-  }
-  function noteOpen(path){
-    state.recent = [path].concat(state.recent.filter(function(p){ return p !== path; })).slice(0, 6);
-    LS.set('tq_recent', state.recent);
-  }
-
-  function byPath(p){ return state.d.items.filter(function(it){ return it.path === p && it.status !== 'pending'; })[0]; }
-
-  function pill(it){
-    var a = el('a', 'pill', it.title);
-    a.href = it.path;
-    a.style.setProperty('--c', catOf(it.category).color);
-    a.addEventListener('click', function(){ noteOpen(it.path); });
-    return a;
-  }
-
-  function renderChips(){
-    var box = $('#chips'); box.innerHTML = '';
-    box.classList.toggle('has-sel', state.sel.size > 0);
-    state.d.cats.forEach(function(c){
-      if(!state.d.items.some(function(it){ return it.category === c.id; })) return;
-      var b = el('button', 'chip' + (state.sel.has(c.id) ? ' on' : ''), c.title);
-      b.type = 'button';
-      b.style.setProperty('--c', c.color);
-      b.addEventListener('click', function(){
-        if(state.sel.has(c.id)) state.sel.clear(); else { state.sel.clear(); state.sel.add(c.id); }
-        render();
-      });
-      box.appendChild(b);
-    });
-  }
-
-  function renderQuick(){
-    var box = $('#quick'); box.innerHTML = '';
-    if(state.sel.size) return;
-    function row(label, paths){
-      var items = paths.map(byPath).filter(Boolean);
-      if(!items.length) return;
-      var r = el('div', 'qrow');
-      r.appendChild(el('span', 'qlabel', label));
-      items.forEach(function(it){ r.appendChild(pill(it)); });
-      box.appendChild(r);
-    }
-    row('📌 釘選', state.pins);
-    row('🕘 最近開啟', state.recent);
-  }
-
-  function tile(it, dim){
-    var t = el('div', 'tile' + (dim ? ' dim' : '') + (it.status === 'pending' ? ' pending' : '') + (it._local ? ' local' : ''));
-    if(it.status === 'pending'){
-      var box = el('div', 'box');
-      var tt = el('div', 't', it.title);
-      tt.appendChild(el('span', 'badge', '待補'));
-      box.appendChild(tt);
-      box.appendChild(el('div', 'p', it.path));
-      if(it.note) box.appendChild(el('div', 'n', it.note));
-      t.appendChild(box);
-      return t;
-    }
-    var a = el('a', 'link');
-    a.href = it.path;
-    var tt = el('div', 't', it.title);
-    if(isNew(it)){ var nb = el('span', 'badge new', '新'); nb.title = '更新於 ' + newestDate(it); tt.appendChild(nb); }
-    a.appendChild(tt);
-    a.appendChild(el('div', 'p', it.path));
-    if(it.tags && it.tags.length){
-      var tg = el('div', 'tags');
-      it.tags.forEach(function(x){ tg.appendChild(el('span', null, '#' + x)); });
-      a.appendChild(tg);
-    }
-    if(it.note) a.appendChild(el('div', 'n', it.note));
-    a.addEventListener('click', function(){ noteOpen(it.path); });
-    if(it._local) a.firstChild.appendChild(el('span', 'badge', '本機'));
-    t.appendChild(a);
-    if(it._olds){
-      var det = el('details', 'old');
-      if(state.q.trim() && !textMatch(it) && it._olds.some(textMatch)) det.open = true;
-      det.appendChild(el('summary', null, '舊版 ' + it._olds.length));
-      it._olds.forEach(function(o){
-        var oa = el('a', 'oldlink', o.title);
-        oa.href = o.path; oa.title = o.path;
-        oa.addEventListener('click', function(){ noteOpen(o.path); });
-        det.appendChild(oa);
-      });
-      t.appendChild(det);
-    }
-    var pinned = state.pins.indexOf(it.path) > -1;
-    var p = el('button', 'pin' + (pinned ? ' on' : ''), pinned ? '★' : '☆');
-    p.type = 'button';
-    p.title = pinned ? '取消釘選' : '釘選';
-    p.setAttribute('aria-label', p.title);
-    p.addEventListener('click', function(e){ e.preventDefault(); togglePin(it.path); });
-    t.appendChild(p);
-    if(it._local){
-      var rm = el('button', 'rm', '移除本機');
-      rm.type = 'button';
-      rm.addEventListener('click', function(e){
-        e.preventDefault();
-        state.local.items = state.local.items.filter(function(x){ return x.path !== it.path; });
-        saveLocal(); rebuild();
-      });
-      t.appendChild(rm);
-    }
+function tools(it, opts){
+  const d = el('div', 'tools');
+  const mk = (txt, title, fn, cls) => { const b = el('button', cls || null, txt); b.type = 'button'; b.title = title; b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); fn(); }); d.appendChild(b); };
+  if(opts && opts.unit) mk('放進單元', '放進數學單元表', () => openUnit(null, opts.unit(it)), 'go');
+  mk('◀ 前', '往前移', () => moveItem(it, -1));
+  mk('後 ▶', '往後移', () => moveItem(it, 1));
+  mk('✎ 編輯', '編輯', () => openItem(it));
+  return d;
+}
+function tile(it, dim, opts){
+  const t = el('div', 'tile' + (dim ? ' dim' : '') + (it.status === 'pending' ? ' pending' : '') + (it.hidden ? ' hid' : '') + (S.edit ? ' edit' : ''));
+  if(it.status === 'pending'){
+    const box = el('div', 'box');
+    const tt = el('div', 't', it.title);
+    tt.appendChild(el('span', 'badge', '待補'));
+    if(it.hidden) tt.appendChild(el('span', 'badge', '隱藏'));
+    box.appendChild(tt);
+    box.appendChild(el('div', 'p', it.path));
+    if(it.note) box.appendChild(el('div', 'n', it.note));
+    t.appendChild(box);
+    if(S.edit) t.appendChild(tools(it, opts));
     return t;
   }
-
-  function renderSections(filtering){
-    var box = $('#sections'); box.innerHTML = '';
-    var groups = state.d.cats.map(function(c, i){
-      var items = state.d.items.filter(function(it){ return it.category === c.id && !it._old; });
-      return { c:c, i:i, items:items, hits:items.filter(isHit) };
-    }).filter(function(g){ return g.items.length && (state.sel.size === 0 || state.sel.has(g.c.id)); });
-    if(filtering){
-      groups.sort(function(a, b){ return ((b.hits.length > 0) - (a.hits.length > 0)) || (a.i - b.i); });
-    }
-    groups.forEach(function(g){
-      var sec = el('section', 'sec' + (filtering && !g.hits.length ? ' dim' : ''));
-      sec.style.setProperty('--c', g.c.color);
-      var h = el('h2', null, g.c.title);
-      if(g.c.sub) h.appendChild(el('small', null, g.c.sub));
-      sec.appendChild(h);
-      var grid = el('div', 'grid');
-      var ordered = filtering
-        ? g.hits.concat(g.items.filter(function(it){ return g.hits.indexOf(it) < 0; }))
-        : g.items;
-      ordered.forEach(function(it){ grid.appendChild(tile(it, filtering && g.hits.indexOf(it) < 0)); });
-      sec.appendChild(grid);
-      box.appendChild(sec);
+  const a = el('a', 'link');
+  a.href = it.path; openAttrs(a, it.path);
+  const tt = el('div', 't', it.title);
+  if(isExt(it.path)) tt.appendChild(el('span', 'badge ext', '外部'));
+  if(isNew(it)){ const nb = el('span', 'badge new', '新'); nb.title = '更新於 ' + newestDate(it); tt.appendChild(nb); }
+  if(it.hidden) tt.appendChild(el('span', 'badge', '隱藏'));
+  a.appendChild(tt);
+  a.appendChild(el('div', 'p', it.path));
+  if(it.tags && it.tags.length){
+    const tg = el('div', 'tags');
+    it.tags.forEach(x => tg.appendChild(el('span', null, '#' + x)));
+    a.appendChild(tg);
+  }
+  if(it.note) a.appendChild(el('div', 'n', it.note));
+  a.addEventListener('click', () => noteOpen(it.path));
+  t.appendChild(a);
+  if(it._olds){
+    const det = el('details', 'old');
+    if(S.q.trim() && !textMatch(it) && it._olds.some(textMatch)) det.open = true;
+    det.appendChild(el('summary', null, '舊版 ' + it._olds.length));
+    it._olds.forEach(o => {
+      const oa = el('a', 'oldlink', o.title);
+      oa.href = o.path; oa.title = o.path; openAttrs(oa, o.path);
+      oa.addEventListener('click', () => noteOpen(o.path));
+      det.appendChild(oa);
     });
+    t.appendChild(det);
   }
+  const pinned = S.pins.indexOf(it.path) > -1;
+  const p = el('button', 'pin' + (pinned ? ' on' : ''), pinned ? '★' : '☆');
+  p.type = 'button';
+  p.title = pinned ? '取消釘選' : '釘選';
+  p.setAttribute('aria-label', p.title);
+  p.addEventListener('click', e => { e.preventDefault(); togglePin(it.path); });
+  t.appendChild(p);
+  if(S.edit) t.appendChild(tools(it, opts));
+  return t;
+}
+function gridOf(items, filtering, opts){
+  const grid = el('div', 'grid');
+  const hits = items.filter(isHit);
+  const ordered = filtering ? hits.concat(items.filter(it => hits.indexOf(it) < 0)) : items;
+  ordered.forEach(it => grid.appendChild(tile(it, filtering && hits.indexOf(it) < 0, opts)));
+  return grid;
+}
 
-  function render(){
-    var filtering = state.sel.size > 0 || state.q.trim() !== '';
-    var scope = state.d.items.filter(function(it){ return !it._old && (state.sel.size === 0 || state.sel.has(it.category)); });
-    var total = scope.length;
-    var n = scope.filter(isHit).length;
-    var label = state.sel.size ? ('「' + catOf(Array.from(state.sel)[0]).title + '」') : '';
-    $('#count').textContent = state.q.trim() ? ('符合 ' + n + ' / ' + total + (n === 0 ? ',沒有符合的項目(其餘已淡化顯示)' : '')) : (label + '共 ' + total + ' 個項目');
-    $('#clear').hidden = !filtering;
-    renderChips();
-    renderQuick();
-    renderSections(filtering);
+/* ===== 數學單元表 ===== */
+function activeGrade(){
+  const grades = S.cus.curriculum.grades, units = S.cus.curriculum.units;
+  if(!grades.length) return null;
+  let g = grades.some(x => x.id === S.grade) ? S.grade : grades[grades.length - 1].id;
+  if(S.q.trim()){
+    const hits = id => units.filter(u => u.grade === id && unitHit(u)).length;
+    if(!hits(g)){ const alt = grades.find(x => hits(x.id) > 0); if(alt) g = alt.id; }
   }
-
-  load().then(function(raw){
-    state.raw = raw;
-    // tools.json 已收錄的路徑,就從本機暫存移除,避免重複
-    var have = {}; raw.items.forEach(function(it){ have[it.path] = 1; });
-    state.local.items = state.local.items.filter(function(it){ return !have[it.path]; });
-    saveLocal();
-    state.d = prep(raw);
-    var s = state.d.site;
-    if(s.title){ $('#title').textContent = s.title; document.title = s.title; }
-    $('#subtitle').textContent = s.subtitle || '';
-    $('#foot').textContent = '資料來源:' + state.src;
-    render();
-  });
-
-  /* ===== 新增項目(本機預覽 + 產生 JSON) ===== */
-  var PALETTE = ['#B5EAD7','#C7CEEA','#FFB7B2','#FFE5B4','#BFE3F2','#FFDAC1','#E6D4F5','#D4F0C8'];
-  var dlg = $('#dlg'), fPath = $('#f-path'), fTitle = $('#f-title'), fCat = $('#f-cat'), fNew = $('#f-newcat');
-  var fTags = $('#f-tags'), fNote = $('#f-note'), out = $('#f-out'), msg = $('#f-msg');
-  var titleTouched = false, newId = '';
-
-  function saveLocal(){ LS.set('tq_local', state.local); }
-  function rebuild(){ state.d = prep(state.raw); render(); }
-
-  function fillCats(){
-    fCat.innerHTML = '';
-    state.d.cats.forEach(function(c){ var o = el('option', null, c.title); o.value = c.id; fCat.appendChild(o); });
-    var n = el('option', null, '＋ 新分類…'); n.value = '__new'; fCat.appendChild(n);
+  return g;
+}
+function verPill(u, kind){
+  const p = u[kind], label = kind === 'full' ? '完整' : '複習', cls = 'vp' + (kind === 'review' ? ' rv' : '');
+  if(p){
+    const a = el('a', cls, label);
+    a.href = p; openAttrs(a, p);
+    a.addEventListener('click', () => noteOpen(p));
+    return a;
   }
-
-  function build(){
-    var path = fPath.value.trim().replace(/^\.?\//, '');
-    var title = fTitle.value.trim();
-    var isNew = fCat.value === '__new';
-    fNew.hidden = !isNew;
-    var newName = fNew.value.trim();
-    var catId = isNew ? newId : fCat.value;
-    var tags = fTags.value.split(/[\s,，、]+/).filter(Boolean);
-    var item = { title:title, path:path, category:catId, tags:tags, status:'active', updated:todayStr() };
-    if(fNote.value.trim()) item.note = fNote.value.trim();
-    var cat = null;
-    if(isNew && newName){ cat = { id:newId, title:newName, sub:'', color:PALETTE[state.d.cats.length % PALETTE.length] }; }
-    out.value = cat
-      ? ('分類(貼進 categories):\n' + JSON.stringify(cat) + '\n\n項目(貼進 items):\n' + JSON.stringify(item))
-      : JSON.stringify(item);
-    return { item:item, cat:cat, ok:!!(path && title && (!isNew || newName)) };
+  if(S.edit){
+    const b = el('button', cls + ' ghost act', '＋' + label);
+    b.type = 'button'; b.title = '補上' + label + '版';
+    b.addEventListener('click', () => openUnit(u, { focus:kind }));
+    return b;
   }
-
-  function copy(text, okMsg){
-    function done(ok){ msg.textContent = ok ? okMsg : '複製失敗,請手動選取上方文字複製'; }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch(e){}
-      document.body.removeChild(ta);
-      done(ok);
+  const s = el('span', cls + ' ghost', label);
+  s.title = '尚未有' + label + '版';
+  return s;
+}
+function unitRow(gid, tid, no, u, q){
+  const dim = q && (!u || !unitHit(u));
+  if(!u){
+    if(S.edit){
+      const b = el('button', 'urow empty'); b.type = 'button';
+      b.appendChild(el('span', 'un', String(no)));
+      b.appendChild(el('span', 'uname', '＋ 新增單元'));
+      b.addEventListener('click', () => openUnit(null, { grade:gid, term:tid, no:no }));
+      return b;
     }
-    try {
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
-        return;
-      }
-    } catch(e){}
-    fallback();
+    const r = el('div', 'urow empty' + (dim ? ' dim' : ''));
+    r.appendChild(el('span', 'un', String(no)));
+    r.appendChild(el('span', 'uname', '—'));
+    return r;
   }
-
-  function fullJson(){
-    var raw = state.raw;
-    var extraCats = state.local.cats.filter(function(c){ return !raw.categories.some(function(x){ return x.id === c.id; }); });
-    var have = {}; raw.items.forEach(function(it){ have[it.path] = 1; });
-    var extraItems = state.local.items.filter(function(it){ return !have[it.path]; });
-    return JSON.stringify({
-      version: raw.version || 1,
-      site: raw.site || {},
-      categories: raw.categories.concat(extraCats),
-      items: raw.items.concat(extraItems)
-    }, null, 2);
+  const r = el('div', 'urow' + (dim ? ' dim' : ''));
+  r.appendChild(el('span', 'un', String(no)));
+  r.appendChild(el('span', 'uname', u.name));
+  const vps = el('div', 'vps');
+  vps.appendChild(verPill(u, 'full'));
+  vps.appendChild(verPill(u, 'review'));
+  r.appendChild(vps);
+  if(S.edit){
+    const e = el('button', 'gmini', '✎'); e.type = 'button'; e.title = '編輯單元';
+    e.addEventListener('click', () => openUnit(u));
+    r.appendChild(e);
   }
+  return r;
+}
+function renderCurriculum(){
+  const cu = S.cus.curriculum, q = S.q.trim() !== '';
+  const wrap = el('div', 'cur');
+  const gid = activeGrade();
+  const head = el('div', 'curhead');
+  const tabs = el('div', 'gtabs');
+  cu.grades.forEach(gr => {
+    const b = el('button', 'gtab' + (gr.id === gid ? ' on' : ''), gr.title);
+    b.type = 'button';
+    if(q) b.appendChild(el('span', 'gn', '(' + cu.units.filter(u => u.grade === gr.id && unitHit(u)).length + ')'));
+    b.addEventListener('click', () => { S.grade = gr.id; LS.set('tq_grade', gr.id); render(); });
+    tabs.appendChild(b);
+  });
+  if(S.edit){
+    const cur = cu.grades.find(x => x.id === gid);
+    if(cur){ const e = el('button', 'gmini', '✎ 改名'); e.type = 'button'; e.addEventListener('click', () => openGrade(cur)); tabs.appendChild(e); }
+    const a = el('button', 'gmini', '＋ 年級'); a.type = 'button'; a.addEventListener('click', () => openGrade(null)); tabs.appendChild(a);
+  }
+  head.appendChild(tabs);
+  const menu = S.d.items.find(x => x.category === cu.category && /(^|\/)menu\.html$/i.test(x.path) && !x._old && !x.hidden);
+  if(menu){
+    const a = el('a', 'proj', '🖥 上課投影版');
+    a.href = menu.path + (gid ? '?g=' + encodeURIComponent(gid) : '');
+    a.addEventListener('click', () => noteOpen(menu.path));
+    head.appendChild(a);
+  }
+  wrap.appendChild(head);
+  const terms = el('div', 'terms');
+  cu.terms.forEach(t => {
+    const panel = el('div', 'term');
+    panel.style.setProperty('--tc', TERM_COLORS[t.id] || '#E6E0F0');
+    panel.appendChild(el('h3', null, t.title));
+    const rows = el('div', 'urows');
+    const us = cu.units.filter(u => u.grade === gid && u.term === t.id);
+    const maxNo = Math.max.apply(null, [cu.slots].concat(us.map(u => u.no)));
+    for(let n = 1; n <= maxNo; n++) rows.appendChild(unitRow(gid, t.id, n, us.find(u => u.no === n), q));
+    panel.appendChild(rows);
+    terms.appendChild(panel);
+  });
+  wrap.appendChild(terms);
+  const assigned = new Set();
+  cu.units.forEach(u => { if(u.full) assigned.add(u.full); if(u.review) assigned.add(u.review); });
+  const un = S.d.items.filter(x => x.category === cu.category && !x._old && x !== menu && !assigned.has(x.path) && x.status !== 'pending');
+  if(un.length){
+    const box = el('div', 'unas');
+    box.appendChild(el('h4', null, '還沒放進單元表的網頁'));
+    if(!S.edit) box.appendChild(el('p', 'hint', '切到「編輯中」,按卡片上的「放進單元」就能歸類。'));
+    box.appendChild(gridOf(un, q, { unit: it => ({
+      grade: gid, name: '', focus: null,
+      full: /review|複習/i.test(it.path + it.title) ? '' : it.path,
+      review: /review|複習/i.test(it.path + it.title) ? it.path : ''
+    }) }));
+    wrap.appendChild(box);
+  }
+  return wrap;
+}
 
-  $('#add').addEventListener('click', function(){
-    fillCats();
-    newId = 'c' + Date.now().toString(36);
-    [fPath, fTitle, fNew, fTags, fNote].forEach(function(i){ i.value = ''; });
-    titleTouched = false; msg.textContent = '';
-    build();
-    dlg.showModal();
-    fPath.focus();
+function renderSections(filtering){
+  const box = $('#sections'); box.innerHTML = '';
+  const cu = S.cus.curriculum;
+  const groups = S.d.cats.map((c, i) => {
+    const all = S.d.items.filter(it => it.category === c.id);
+    const items = all.filter(it => !it._old);
+    const isCur = c.id === cu.category;
+    return { c:c, i:i, all:all, items:items, hits:items.filter(isHit), isCur:isCur, uh:isCur ? cu.units.filter(unitHit).length : 0 };
+  }).filter(g => (g.all.length || (g.isCur && cu.units.length) || S.edit) && (S.sel.size === 0 || S.sel.has(g.c.id)));
+  if(filtering) groups.sort((a, b) => (((b.hits.length + b.uh) > 0) - ((a.hits.length + a.uh) > 0)) || (a.i - b.i));
+  groups.forEach(g => {
+    const sec = el('section', 'sec' + (filtering && !g.hits.length && !g.uh ? ' dim' : ''));
+    sec.style.setProperty('--c', g.c.color);
+    const h = el('h2', null, g.c.title);
+    if(g.c.sub) h.appendChild(el('small', null, g.c.sub));
+    sec.appendChild(h);
+    if(g.isCur) sec.appendChild(renderCurriculum());
+    else if(g.items.length) sec.appendChild(gridOf(g.items, filtering));
+    else sec.appendChild(el('p', 'hint', '(這個分類還沒有網頁)'));
+    box.appendChild(sec);
   });
-  fPath.addEventListener('input', function(){
-    var p = fPath.value.trim().replace(/^\.?\//, '');
-    if(!titleTouched){
-      var base = p.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
-      fTitle.value = base;
-    }
-    var seg = p.split('/')[0].toLowerCase();
-    state.d.cats.forEach(function(c){ if(c.id.toLowerCase() === seg && fCat.value !== '__new') fCat.value = c.id; });
-    build();
-  });
-  fTitle.addEventListener('input', function(){ titleTouched = true; build(); });
-  [fCat, fNew, fTags, fNote].forEach(function(i){ i.addEventListener('input', build); });
-  fCat.addEventListener('change', function(){ build(); if(fCat.value === '__new') fNew.focus(); });
+}
 
-  $('#b-copy1').addEventListener('click', function(){
-    var r = build();
-    if(!r.ok){ msg.textContent = '請先填好路徑、名稱(新分類要填分類名稱)'; return; }
-    copy(out.value, '已複製。貼進 tools.json 對應的 items(新分類也要貼進 categories)');
-  });
-  $('#b-copyall').addEventListener('click', function(){
-    copy(fullJson(), '已複製完整 tools.json,整份貼回檔案取代即可');
-  });
-  $('#b-local').addEventListener('click', function(){
-    var r = build();
-    if(!r.ok){ msg.textContent = '請先填好路徑、名稱(新分類要填分類名稱)'; return; }
-    if(state.d.items.some(function(it){ return it.path === r.item.path; })){ msg.textContent = '這個路徑已經在清單裡了'; return; }
-    if(r.cat) state.local.cats.push(r.cat);
-    state.local.items.push(r.item);
-    saveLocal(); rebuild(); fillCats();
-    fCat.value = r.item.category; fNew.value = '';
-    [fPath, fTitle, fTags, fNote].forEach(function(i){ i.value = ''; });
-    titleTouched = false; build();
-    msg.textContent = '已加到本機預覽(只有這台瀏覽器看得到)。要永久保存,請按「複製完整 tools.json」貼回檔案。';
-  });
-  $('#b-close').addEventListener('click', function(){ dlg.close(); });
+/* ===== 編輯:排序 ===== */
+function moveItem(it, dir){
+  const items = S.d.items.filter(x => x.category === it.category && !x._old);
+  const i = items.findIndex(x => x.path === it.path), j = i + dir;
+  if(i < 0 || j < 0 || j >= items.length) return;
+  const t = items[i]; items[i] = items[j]; items[j] = t;
+  const paths = new Set(S.d.items.filter(x => x.category === it.category).map(x => x.path));
+  S.cus.order = S.cus.order.filter(p => !paths.has(p)).concat(items.map(x => x.path));
+  touch();
+}
 
-  var q = $('#q');
-  q.addEventListener('input', function(){ state.q = q.value; render(); });
-  $('#clear').addEventListener('click', function(){ state.sel.clear(); state.q = ''; q.value = ''; render(); });
-  document.addEventListener('keydown', function(e){
-    var tag = (e.target && e.target.tagName) || '';
-    if(e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !dlg.open){ e.preventDefault(); q.focus(); q.select(); }
-    else if(e.key === 'Escape' && e.target === q){ state.q = ''; q.value = ''; q.blur(); render(); }
+/* ===== 編輯:項目 ===== */
+let curItem = null, titleTouched = false;
+function fillCatSelect(sel){
+  sel.innerHTML = '';
+  S.d.cats.filter(c => c.id !== '_other').forEach(c => { const o = el('option', null, c.title); o.value = c.id; sel.appendChild(o); });
+}
+function paintHid(){
+  const b = $('#i-hid');
+  b.textContent = curItem.hidden ? '已隱藏 ⇄' : '顯示中 ⇄';
+  b.classList.toggle('edit', curItem.hidden);
+}
+function imsg(t){ $('#i-msg').textContent = t || ''; }
+function openItem(it){
+  curItem = it ? { mode: it._extra ? 'extra' : 'base', it:it, hidden:!!it.hidden } : { mode:'new', it:null, hidden:false };
+  fillCatSelect($('#i-cat'));
+  $('#i-h').textContent = it ? '編輯項目' : '＋ 新增網頁或連結';
+  $('#i-path').value = it ? it.path : '';
+  $('#i-path').readOnly = !!(it && !it._extra);
+  $('#i-title').value = it ? it.title : '';
+  $('#i-cat').value = it ? it.category : (S.sel.size ? Array.from(S.sel)[0] : S.d.cats[0].id);
+  $('#i-tags').value = (it ? it.tags : []).join(' ');
+  $('#i-note').value = it ? it.note : '';
+  titleTouched = !!it;
+  $('#i-hidrow').hidden = !it;
+  $('#i-reset').hidden = !(it && it._base && it._ov);
+  $('#i-del').hidden = !(it && it._extra);
+  paintHid(); imsg('');
+  $('#idlg').showModal();
+}
+function saveItem(){
+  const path = normPath($('#i-path').value), title = $('#i-title').value.trim();
+  if(!path || !title){ imsg('請填好路徑(或網址)與名稱'); return; }
+  const cat = $('#i-cat').value;
+  const tags = $('#i-tags').value.split(/[\s,，、]+/).filter(Boolean);
+  const note = $('#i-note').value.trim();
+  const m = curItem.mode;
+  if(m === 'new'){
+    if(allPaths().indexOf(path) > -1){ imsg('這個路徑已經在清單裡了'); return; }
+    const x = { title:title, path:path, category:cat, tags:tags, status:'active' };
+    if(note) x.note = note;
+    S.cus.extra.push(x);
+  } else if(m === 'extra'){
+    const x = S.cus.extra[curItem.it._xi];
+    if(path !== x.path && allPaths().indexOf(path) > -1){ imsg('這個路徑已經在清單裡了'); return; }
+    Object.assign(x, { title:title, path:path, category:cat, tags:tags });
+    if(note) x.note = note; else delete x.note;
+    if(curItem.hidden) x.hidden = true; else delete x.hidden;
+  } else {
+    const base = S.base.items.find(b => b.path === curItem.it.path) || {};
+    const o = {};
+    if(title !== base.title) o.title = title;
+    if(cat !== base.category && !(cat === '_other' && !S.d.cats.some(x => x.id === base.category))) o.category = cat;
+    if(stable(tags) !== stable(base.tags || [])) o.tags = tags;
+    if(note !== (base.note || '')) o.note = note;
+    if(curItem.hidden) o.hidden = true;
+    if(Object.keys(o).length) S.cus.overrides[curItem.it.path] = o; else delete S.cus.overrides[curItem.it.path];
+  }
+  $('#idlg').close(); touch();
+}
+
+/* ===== 編輯:分類 ===== */
+let cwork = null;
+function openCats(){
+  cwork = S.d.cats.filter(c => c.id !== '_other').map(c => ({ id:c.id, title:c.title, sub:c.sub || '', color:c.color }));
+  renderClist();
+  $('#cdlg').showModal();
+}
+function renderClist(){
+  const box = $('#clist'); box.innerHTML = '';
+  cwork.forEach((c, i) => {
+    const row = el('div', 'crow');
+    const mv = el('div', 'mv');
+    const up = el('button', null, '▲'); up.type = 'button'; up.disabled = i === 0; up.title = '往前';
+    up.addEventListener('click', () => { const t = cwork[i]; cwork[i] = cwork[i - 1]; cwork[i - 1] = t; renderClist(); });
+    const dn = el('button', null, '▼'); dn.type = 'button'; dn.disabled = i === cwork.length - 1; dn.title = '往後';
+    dn.addEventListener('click', () => { const t = cwork[i]; cwork[i] = cwork[i + 1]; cwork[i + 1] = t; renderClist(); });
+    mv.appendChild(up); mv.appendChild(dn); row.appendChild(mv);
+    const ti = el('input'); ti.value = c.title; ti.placeholder = '名稱'; ti.addEventListener('input', () => { c.title = ti.value; });
+    const su = el('input'); su.value = c.sub; su.placeholder = '副標(可留空)'; su.addEventListener('input', () => { c.sub = su.value; });
+    row.appendChild(ti); row.appendChild(su);
+    const sw = el('div', 'sw');
+    const colors = PALETTE.indexOf(c.color) > -1 ? PALETTE : PALETTE.concat([c.color]);
+    colors.forEach(col => {
+      const b = el('button', col === c.color ? 'on' : ''); b.type = 'button'; b.style.background = col; b.title = col;
+      b.addEventListener('click', () => { c.color = col; renderClist(); });
+      sw.appendChild(b);
+    });
+    row.appendChild(sw);
+    box.appendChild(row);
   });
+}
+function saveCats(){
+  S.cus.categories = cwork.map(c => ({ id:c.id, title:c.title.trim() || c.id, sub:c.sub.trim(), color:c.color }));
+  $('#cdlg').close(); touch();
+}
+
+/* ===== 編輯:數學單元 ===== */
+let curUnit = null;
+function umsg(t){ $('#u-msg').textContent = t || ''; }
+function firstFree(g, t){
+  const cu = S.cus.curriculum, used = new Set(cu.units.filter(u => u.grade === g && u.term === t).map(u => u.no));
+  for(let n = 1; n <= cu.slots; n++) if(!used.has(n)) return n;
+  return cu.slots;
+}
+function openUnit(u, pre){
+  pre = pre || {};
+  const cu = S.cus.curriculum;
+  curUnit = u || null;
+  const gSel = $('#u-g'), tSel = $('#u-t'), nSel = $('#u-n');
+  gSel.innerHTML = ''; cu.grades.forEach(g => { const o = el('option', null, g.title); o.value = g.id; gSel.appendChild(o); });
+  tSel.innerHTML = ''; cu.terms.forEach(t => { const o = el('option', null, t.title); o.value = t.id; tSel.appendChild(o); });
+  const N = Math.max.apply(null, [cu.slots].concat(cu.units.map(x => x.no)));
+  nSel.innerHTML = ''; for(let n = 1; n <= N; n++){ const o = el('option', null, '第 ' + n + ' 格'); o.value = String(n); nSel.appendChild(o); }
+  const g = u ? u.grade : (pre.grade || activeGrade()), t = u ? u.term : (pre.term || cu.terms[0].id);
+  gSel.value = g; tSel.value = t; nSel.value = String(u ? u.no : (pre.no || firstFree(g, t)));
+  $('#u-name').value = u ? u.name : (pre.name || '');
+  $('#u-full').value = u ? (u.full || '') : (pre.full || '');
+  $('#u-review').value = u ? (u.review || '') : (pre.review || '');
+  const dl = $('#plist'); dl.innerHTML = '';
+  S.d.items.filter(x => x.category === cu.category && x.status !== 'pending').forEach(x => { const o = el('option'); o.value = x.path; o.label = x.title; dl.appendChild(o); });
+  $('#u-h').textContent = u ? '編輯單元' : '＋ 新增單元';
+  $('#u-del').hidden = !u;
+  umsg('');
+  $('#udlg').showModal();
+  if(pre.focus) $('#u-' + pre.focus).focus(); else if(!u) $('#u-name').focus();
+}
+function saveUnit(){
+  const g = $('#u-g').value, t = $('#u-t').value, n = parseInt($('#u-n').value, 10);
+  const name = $('#u-name').value.trim(), full = normPath($('#u-full').value), review = normPath($('#u-review').value);
+  if(!name){ umsg('請填單元名稱'); return; }
+  const cu = S.cus.curriculum;
+  const occ = cu.units.find(x => x !== curUnit && x.grade === g && x.term === t && x.no === n);
+  if(curUnit){
+    if(occ){ occ.grade = curUnit.grade; occ.term = curUnit.term; occ.no = curUnit.no; }
+    Object.assign(curUnit, { grade:g, term:t, no:n, name:name, full:full, review:review });
+  } else {
+    if(occ){ umsg('這一格已經有「' + occ.name + '」,請選別的格(或先去修改那個單元)'); return; }
+    cu.units.push({ grade:g, term:t, no:n, name:name, full:full, review:review });
+  }
+  const gi = id => cu.grades.findIndex(x => x.id === id), ti = id => cu.terms.findIndex(x => x.id === id);
+  cu.units.sort((a, b) => (gi(a.grade) - gi(b.grade)) || (ti(a.term) - ti(b.term)) || (a.no - b.no));
+  S.grade = g; LS.set('tq_grade', g);
+  $('#udlg').close(); touch();
+}
+function deleteUnit(){
+  const cu = S.cus.curriculum;
+  cu.units = cu.units.filter(x => x !== curUnit);
+  $('#udlg').close(); touch();
+}
+
+/* ===== 編輯:年級 ===== */
+let curGrade = null;
+function gmsg(t){ $('#g-msg').textContent = t || ''; }
+function openGrade(gr){
+  const cu = S.cus.curriculum;
+  curGrade = gr || null;
+  $('#g-h').textContent = gr ? '年級改名' : '＋ 新增年級';
+  $('#g-name').value = gr ? gr.title : '';
+  const used = gr ? cu.units.some(u => u.grade === gr.id) : false;
+  $('#g-del').hidden = !gr || used || cu.grades.length < 2;
+  gmsg(gr && used ? '這個年級還有單元,要先刪掉單元才能刪除年級。' : '');
+  $('#gdlg').showModal(); $('#g-name').focus();
+}
+function saveGrade(){
+  const name = $('#g-name').value.trim();
+  if(!name){ gmsg('請填年級名稱'); return; }
+  const cu = S.cus.curriculum;
+  if(curGrade) curGrade.title = name;
+  else { const id = 'g' + Date.now().toString(36); cu.grades.push({ id:id, title:name }); S.grade = id; LS.set('tq_grade', id); }
+  $('#gdlg').close(); touch();
+}
+function deleteGrade(){
+  const cu = S.cus.curriculum;
+  cu.grades = cu.grades.filter(x => x !== curGrade);
+  if(S.grade === curGrade.id) S.grade = null;
+  $('#gdlg').close(); touch();
+}
+
+/* ===== 事件 ===== */
+function wire(){
+  const q = $('#q');
+  q.addEventListener('input', () => { S.q = q.value; render(); });
+  $('#clear').addEventListener('click', () => { S.sel.clear(); S.q = ''; q.value = ''; render(); });
+  $('#help').addEventListener('click', () => $('#hdlg').showModal());
+  $('#h-close').addEventListener('click', () => $('#hdlg').close());
+  $('#editToggle').addEventListener('click', () => { S.edit = !S.edit; rebuild(); });
+  $('#add').addEventListener('click', () => openItem(null));
+  $('#cats').addEventListener('click', openCats);
+
+  $('#i-path').addEventListener('input', () => {
+    if(titleTouched) return;
+    const p = $('#i-path').value.trim().split('?')[0];
+    $('#i-title').value = p.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ');
+  });
+  $('#i-title').addEventListener('input', () => { titleTouched = true; });
+  $('#i-hid').addEventListener('click', () => { curItem.hidden = !curItem.hidden; paintHid(); });
+  $('#i-save').addEventListener('click', saveItem);
+  $('#i-cancel').addEventListener('click', () => $('#idlg').close());
+  $('#i-reset').addEventListener('click', () => { delete S.cus.overrides[curItem.it.path]; $('#idlg').close(); touch(); });
+  armed($('#i-del'), () => { S.cus.extra.splice(curItem.it._xi, 1); $('#idlg').close(); touch(); });
+
+  $('#c-add').addEventListener('click', () => {
+    cwork.push({ id:'c' + Date.now().toString(36), title:'新分類', sub:'', color:PALETTE[cwork.length % PALETTE.length] });
+    renderClist();
+    const ins = $('#clist').querySelectorAll('.crow input'); if(ins.length) { const t = ins[ins.length - 2]; t.focus(); t.select(); }
+  });
+  $('#c-save').addEventListener('click', saveCats);
+  $('#c-cancel').addEventListener('click', () => $('#cdlg').close());
+
+  $('#u-save').addEventListener('click', saveUnit);
+  $('#u-cancel').addEventListener('click', () => $('#udlg').close());
+  armed($('#u-del'), deleteUnit);
+
+  $('#g-save').addEventListener('click', saveGrade);
+  $('#g-cancel').addEventListener('click', () => $('#gdlg').close());
+  armed($('#g-del'), deleteGrade);
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if(e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.querySelector('dialog[open]')){ e.preventDefault(); q.focus(); q.select(); }
+    else if(e.key === 'Escape' && e.target === q){ S.q = ''; q.value = ''; q.blur(); render(); }
+  });
+}
 })();
 </script>
 </body>

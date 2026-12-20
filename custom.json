@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "site": {},
+ "categories": [],
+ "overrides": {},
+ "extra": [],
+ "order": [],
+ "curriculum": {
+  "category": "math",
+  "slots": 10,
+  "grades": [
+   {
+    "id": "g3",
+    "title": "三年級"
+   },
+   {
+    "id": "g4",
+    "title": "四年級"
+   }
+  ],
+  "terms": [
+   {
+    "id": "up",
+    "title": "上學期"
+   },
+   {
+    "id": "down",
+    "title": "下學期"
+   }
+  ],
+  "units": [
+   {
+    "grade": "g4",
+    "term": "up",
+    "no": 6,
+    "name": "除法",
+    "full": "",
+    "review": "math/decimal_001_learning/division-lesson.html"
+   },
+   {
+    "grade": "g4",
+    "term": "up",
+    "no": 7,
+    "name": "三角形與全等",
+    "full": "",
+    "review": "math/decimal_001_learning/triangle-review.html"
+   },
+   {
+    "grade": "g4",
+    "term": "up",
+    "no": 8,
+    "name": "兩步驟問題與併式",
+    "full": "",
+    "review": "math/decimal_001_learning/four-operations-lesson.html"
+   },
+   {
+    "grade": "g4",
+    "term": "up",
+    "no": 9,
+    "name": "二位小數",
+    "full": "math/decimal_001_learning/decimal-lesson-artifact.html",
+    "review": "math/decimal_001_learning/decimal-review.html"
+   },
+   {
+    "grade": "g4",
+    "term": "up",
+    "no": 10,
+    "name": "統計圖表",
+    "full": "",
+    "review": "math/decimal_001_learning/statistics-lesson.html"
+   }
+  ]
+ }
+}
