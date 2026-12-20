@@ -23,7 +23,6 @@
     {"title": "作業規劃", "path": "tools/homework-planner.html", "category": "tools", "tags": ["作業"], "status": "active", "updated": "2026-12-05"},
     {"title": "學生證核對", "path": "tools/student-card-verifier.html", "category": "tools", "tags": ["學生證"], "status": "active", "updated": "2026-12-05"},
     {"title": "旁白分段工具 v5", "path": "tools/universal-narration-splitter-v5.html", "category": "tools", "tags": ["旁白", "影片"], "status": "active", "updated": "2026-12-20"},
-    {"title": "universal-narration-splitter-v8", "path": "tools/universal_narration_splitter_v8.html", "category": "tools", "tags": [], "status": "active", "updated": "2026-12-20"},
     {"title": "Ready to Depart", "path": "music/ready-to-depart.html", "category": "music", "tags": ["歌曲"], "status": "active", "updated": "2026-12-05"},
     {"title": "We Are the Day", "path": "music/we-are-the-day.html", "category": "music", "tags": ["歌曲"], "status": "active", "updated": "2026-12-05"},
     {"title": "ChorusTap", "path": "music/ChorusTap_Player/ChorusTap.html", "category": "music", "tags": ["合唱", "ChorusTap"], "status": "active", "updated": "2026-12-11"},
