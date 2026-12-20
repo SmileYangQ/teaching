@@ -2825,7 +2825,7 @@ function polysOf(s){const t=s.t;if(!t||t=='pen')return[s.p];let P=[];const[[x1,y
 function splitStroke(s,x,y,R){const out=[];polysOf(s).forEach(pl=>{let run=[];const flush=()=>{if(run.length>=2)out.push({id:uid++ +Date.now(),c:s.c,w:s.w,h:s.h,d:s.d,p:run});run=[]};dens(pl).forEach(p=>{if(Math.hypot(p[0]-x,p[1]-y)>R)run.push(p);else flush()});flush()});return out}
 function erase(x,y){const R=Math.max((12+wid*1.6)/ZS(),bigR),out=[];let ch=false;
  for(let s of L()){if(!hit(x,y,R)(s)){out.push(s);continue}ch=true;
-  if(!eMode)continue;
+  if(!(eMode||prevTool))continue;
   if(partialable(s))out.push(...splitStroke(s,x,y,R+(s.w||0)/2));
   else{const m=s.m||[];if(!m.some(c=>Math.hypot(c[0]-x,c[1]-y)<R*.3&&c[2]>=R*.9))s={...s,m:[...m,[x,y,R]]};out.push(s)}}
  if(ch){INK[pid()]=out;draw()}}
