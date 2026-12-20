@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "site": { "title": "教學工具箱", "subtitle": "SmileYangQ / teaching" },
+  "categories": [
+    { "id": "math", "title": "數學", "sub": "小數單元學習", "color": "#B5EAD7" },
+    { "id": "tools", "title": "工具", "sub": "備課與課堂小幫手", "color": "#C7CEEA" },
+    { "id": "music", "title": "音樂", "sub": "歌曲與合唱播放", "color": "#FFB7B2" },
+    { "id": "social", "title": "社會", "sub": "", "color": "#FFE5B4" },
+    { "id": "fieldtrip", "title": "戶外教學", "sub": "", "color": "#BFE3F2" },
+    { "id": "exam", "title": "考卷", "sub": "待補", "color": "#FFDAC1" }
+  ],
+  "items": [
+    { "title": "數學選單", "path": "math/decimal_001_learning/menu.html", "category": "math", "tags": ["入口", "小數"], "status": "active", "note": "數學區入口,固定排最前面" },
+    { "title": "小數學習首頁", "path": "math/decimal_001_learning/index.html", "category": "math", "tags": ["小數"], "status": "active" },
+    { "title": "小數複習", "path": "math/decimal_001_learning/decimal-review.html", "category": "math", "tags": ["小數", "複習"], "status": "active" },
+    { "title": "除法課", "path": "math/decimal_001_learning/division-lesson.html", "category": "math", "tags": ["除法", "課程"], "status": "active" },
+    { "title": "四則運算課", "path": "math/decimal_001_learning/four-operations-lesson.html", "category": "math", "tags": ["四則運算", "課程"], "status": "active" },
+    { "title": "統計課", "path": "math/decimal_001_learning/statistics-lesson.html", "category": "math", "tags": ["統計", "課程"], "status": "active" },
+    { "title": "三角形複習", "path": "math/decimal_001_learning/triangle-review.html", "category": "math", "tags": ["三角形", "複習"], "status": "active" },
+
+    { "title": "作業規劃", "path": "tools/homework-planner.html", "category": "tools", "tags": ["作業"], "status": "active" },
+    { "title": "學生證核對", "path": "tools/student-card-verifier.html", "category": "tools", "tags": ["學生證"], "status": "active" },
+    { "title": "旁白分段工具 v5", "path": "tools/universal-narration-splitter-v5.html", "category": "tools", "tags": ["旁白", "影片"], "status": "active" },
+
+    { "title": "Ready to Depart", "path": "music/ready-to-depart.html", "category": "music", "tags": ["歌曲"], "status": "active" },
+    { "title": "We Are the Day", "path": "music/we-are-the-day.html", "category": "music", "tags": ["歌曲"], "status": "active" },
+    { "title": "ChorusTap", "path": "music/ChorusTap_Player/ChorusTap.html", "category": "music", "tags": ["合唱", "ChorusTap"], "status": "active" },
+    { "title": "ChorusTap Player", "path": "music/ChorusTap_Player/ChorusTap_Player.html", "category": "music", "tags": ["合唱", "播放器"], "status": "active" },
+    { "title": "ChorusTap Video Player", "path": "music/ChorusTap_Video_Player/ChorusTap_Video_Player.html", "category": "music", "tags": ["合唱", "影片"], "status": "active" },
+    { "title": "ChorusTap Video Player v3", "path": "music/ChorusTap_Video_Player/ChorusTap_Video_Player-v3.html", "category": "music", "tags": ["合唱", "影片", "v3"], "status": "active" },
+
+    { "title": "台灣地圖繪製", "path": "social/taiwan-draw-map.html", "category": "social", "tags": ["地圖", "台灣"], "status": "active" },
+
+    { "title": "老鍋米粉", "path": "FieldTrip/laoguo_mifen.html", "category": "fieldtrip", "tags": ["校外教學", "簡報"], "status": "active" },
+
+    { "title": "考卷(待補)", "path": "Exam/", "category": "exam", "tags": [], "status": "pending", "note": "請補上 Exam/ 內的檔名" }
+  ]
+}
