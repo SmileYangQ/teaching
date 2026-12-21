@@ -189,6 +189,55 @@ footer{margin-top:40px;text-align:center;font-size:15px;color:#7d7894}
 @media (max-width:900px){.terms{grid-template-columns:1fr}}
 @media (max-width:700px){.wrap{padding:28px 18px 56px}.sec{padding:16px 14px 18px}.sec h2{font-size:38px}.row3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tile.edit a.link{padding-left:46px}
+.tile.pending.edit .box{padding-left:46px}
+.pk{position:absolute;left:10px;top:12px;z-index:2;width:26px;height:26px;border-radius:8px;border:2px solid rgba(58,52,80,.45);background:rgba(255,255,255,.85);color:#fff;font:inherit;font-size:17px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+.tile.picked{outline:3px solid #8a6bb0;outline-offset:-1px}
+.tile.picked .pk{background:#8a6bb0;border-color:#8a6bb0}
+.tile[draggable="true"]{cursor:grab}
+.tile.dragging,.urow.dragging{opacity:.35}
+.tile.dropb::before,.tile.dropa::before{content:"";position:absolute;top:6px;bottom:6px;width:6px;border-radius:3px;background:#8a6bb0;z-index:3}
+.tile.dropb::before{left:-10px}
+.tile.dropa::before{right:-10px}
+.sec.dropt{outline:3px dashed #8a6bb0;outline-offset:4px}
+.chip.dropt{outline:3px dashed #8a6bb0;outline-offset:3px;transform:scale(1.08)}
+body.dnd .chip{opacity:1}
+.urow.picked{outline:3px solid #8a6bb0;outline-offset:-1px}
+.urow.picked .un{background:#8a6bb0;color:#fff}
+.urow.dropt{outline:3px dashed #8a6bb0;outline-offset:-1px;background:rgba(255,255,255,.9)}
+.urow[draggable="true"]{cursor:grab}
+.urow.edit .un{cursor:pointer}
+.urow.act{cursor:pointer}
+.urow.act:hover{background:rgba(255,255,255,.55);color:var(--ink)}
+.pickbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;max-width:min(980px,94vw);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;border-radius:22px;padding:10px 18px;font-size:17px;color:var(--ink);background:linear-gradient(145deg,#EFE6FF,#C7CEEA);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 14px 30px -10px rgba(0,0,0,.55)}
+.pickbar[hidden]{display:none}
+.pickbar .pn{font-weight:600}
+.pickbar select{font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.8)}
+.pickbar button{font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:999px;padding:3px 16px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.75),#B5EAD7);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+.pickbar button.alt{background:linear-gradient(160deg,rgba(255,255,255,.75),#FFE5B4)}
+.pickbar button.cls{background:linear-gradient(160deg,rgba(255,255,255,.75),#FFB7B2)}
+.pickbar .sep{width:1px;height:22px;background:rgba(58,52,80,.3)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;max-width:min(760px,92vw);padding:10px 20px;border-radius:18px;font-size:17px;line-height:1.45;color:var(--ink);background:linear-gradient(145deg,#FFE3E0,#FFB7B2);box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
+.toast[hidden]{display:none}
+.sec h2 .gmini{margin-left:12px;vertical-align:middle}
+#hdlg a.go{color:#4C3A8A;font-weight:600;text-decoration:underline;cursor:pointer}
+#hdlg details.flash{animation:hflash 1.2s ease}
+@keyframes hflash{0%{box-shadow:0 0 0 4px #8a6bb0}100%{box-shadow:0 0 0 0 transparent}}
+.etabs{display:flex;align-items:center;gap:8px;margin-right:14px}
+.etabs .elabel{font-size:16px;opacity:.7}
+.etab{font:inherit;font-size:19px;color:var(--ink);border:2px solid rgba(58,52,80,.35);border-radius:999px;padding:1px 18px;cursor:pointer;background:rgba(255,255,255,.35);opacity:.8}
+.etab:hover{opacity:1}
+.etab.on{opacity:1;background:#fff;border-color:var(--ink);font-weight:600}
+.etab .gn{font-size:14px;opacity:.7;margin-left:5px}
+.vp.bad{background:#FFE3E0;color:#9D2450;border-color:#9D2450}
+.warnpill{font-size:15px;border-radius:999px;padding:2px 14px;background:#FFE3E0;color:#9D2450}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:16px}
+.bulk select{font:inherit;font-size:16px;color:var(--ink);border:0;border-radius:999px;padding:2px 12px;background:rgba(255,255,255,.8)}
+.editbar .mini:disabled{opacity:.35;cursor:default}
+.etab.dropt{outline:3px dashed #8a6bb0;outline-offset:2px;background:#fff}
+.term h3 .gmini{margin-left:12px;vertical-align:middle}
+dialog label.chk{display:flex;align-items:center;gap:10px;margin-top:10px}
+dialog label.chk input{width:auto;margin:0}
 pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;font-size:13.5px;line-height:1.55;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:6px 0}
 </style>
 </head>
@@ -214,6 +263,8 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     <div id="editbar" class="editbar" hidden>
       <button id="add" class="mini act">＋ 新增網頁或連結</button>
       <button id="cats" class="mini act">⚙ 分類</button>
+      <button id="undo" class="mini act" title="復原(Ctrl+Z)">↶ 復原</button>
+      <button id="redo" class="mini act" title="重做(Ctrl+Y)">↷ 重做</button>
     </div>
     <div id="dbar" class="dbar" hidden></div>
   </div>
@@ -222,13 +273,15 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
   <main id="sections" class="sections"></main>
   <footer id="foot"></footer>
 </div>
+<div id="pickbar" class="pickbar" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <!-- ===== 使用說明 ===== -->
 <dialog id="hdlg">
   <h3>使用說明</h3>
   <p class="lead">忘記怎麼用時看這裡。點標題展開或收起。</p>
 
-  <details open>
+  <details id="h-files" open>
     <summary>先認識幾個檔案(都在儲存庫 teaching 的最外層)</summary>
     <table>
       <thead><tr><th>檔案</th><th>做什麼</th><th>要自己改嗎</th></tr></thead>
@@ -242,67 +295,75 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </table>
   </details>
 
-  <details>
-    <summary>★ 我想做什麼 → 看哪一節(速查)</summary>
+    <details id="h-quick" open>
+    <summary>★ 我想做什麼 → 點下去直接跳到那一節</summary>
     <table>
-      <thead><tr><th>我想…</th><th>看哪一節</th></tr></thead>
+      <thead><tr><th>我想…</th><th>看哪一節(可以點)</th></tr></thead>
       <tbody>
-        <tr><td>上傳一個新的數學網頁(完整版或複習版)</td><td>「新增一個數學單元」</td></tr>
-        <tr><td>上傳新網頁到工具、音樂等其他分類</td><td>「我做了新網頁,要放進來」</td></tr>
-        <tr><td>網頁有音檔,要放在哪裡</td><td>「資料夾與檔名怎麼放」</td></tr>
-        <tr><td>改名稱、備註、順序、隱藏</td><td>「改名稱、備註…(以及怎麼存檔)」</td></tr>
-        <tr><td>放別人做的網頁</td><td>「放別人做的網頁」</td></tr>
-        <tr><td>工具箱網頁本身想改版、加功能</td><td>請找 Claude,拿到新的 <code>index.html</code> 後,上傳到儲存庫最外層覆蓋舊的</td></tr>
-        <tr><td>某個網頁打不開、清單沒更新</td><td>「出問題時」</td></tr>
+        <tr><td>上傳一個新的數學網頁(完整版或複習版)</td><td><a href="#" class="go" data-go="h-newunit">新增一個數學單元</a></td></tr>
+        <tr><td>新網頁放進工具、音樂等其他分類</td><td><a href="#" class="go" data-go="h-newpage">我做了新網頁,要放進來</a></td></tr>
+        <tr><td>網頁有音檔,要放在哪裡</td><td><a href="#" class="go" data-go="h-folder">資料夾與檔名怎麼放</a></td></tr>
+        <tr><td>用拖曳、點選、多選來移動(網頁或數學單元)</td><td><a href="#" class="go" data-go="h-drag">拖曳、點選、多選</a></td></tr>
+        <tr><td>改名稱、備註、標籤、隱藏,以及存檔</td><td><a href="#" class="go" data-go="h-edit">改名稱、備註…(以及怎麼存檔)</a></td></tr>
+        <tr><td>新增教科書版本、把單元複製到另一個版本</td><td><a href="#" class="go" data-go="h-math">數學單元表</a></td></tr>
+        <tr><td>換教科書版本(翰林、康軒、南一)</td><td><a href="#" class="go" data-go="h-math">數學單元表</a></td></tr>
+        <tr><td>移動錯了,想回上一步</td><td><a href="#" class="go" data-go="h-drag">拖曳、點選、多選</a>(最後的「復原」)</td></tr>
+        <tr><td>調整數學的年級、學期、完整版 / 複習版</td><td><a href="#" class="go" data-go="h-math">數學單元表</a></td></tr>
+        <tr><td>放別人做的網頁</td><td><a href="#" class="go" data-go="h-ext">放別人做的網頁(外部連結)</a></td></tr>
+        <tr><td>工具箱本身想改版、加功能</td><td><a href="#" class="go" data-go="h-update">更新工具箱本身</a></td></tr>
+        <tr><td>打不開、清單沒更新、修改不見了</td><td><a href="#" class="go" data-go="h-trouble">出問題時</a></td></tr>
       </tbody>
     </table>
   </details>
 
-  <details>
+    <details id="h-folder">
     <summary>資料夾與檔名怎麼放(音檔也看這裡)</summary>
 <pre class="tree">teaching/                         ← 儲存庫最外層
 ├─ index.html                     工具箱本身
 ├─ tools.json                     自動產生,不要改
 ├─ custom.json                    你的修改(下載、上傳覆蓋)
 ├─ math/
-│   ├─ division-full.html         新的數學網頁都放在 math/ 這一層
-│   ├─ division-review.html
-│   ├─ division-audio/            這個單元的音檔資料夾
-│   │    └─ p01_s1_q.mp3
-│   └─ decimal_001_learning/      舊的小數那一組,維持原樣不搬
+│   └─ decimal_001_learning/      數學的網頁全部放這一個資料夾
 │        ├─ menu.html             上課投影目次(位置固定)
+│        ├─ division-full.html    完整版
+│        ├─ division-review.html  複習版
+│        ├─ division-audio/       這個單元的音檔資料夾
+│        │    └─ p01_s1_q.mp3
 │        ├─ decimal-lesson-artifact.html
 │        ├─ decimal-review.html
-│        └─ audio/
+│        └─ audio/               小數舊的音檔,維持原樣
 ├─ tools/、music/、social/、FieldTrip/、Exam/ …</pre>
     <ul>
-      <li><b>網頁檔名</b>:<code>主題-full.html</code>(完整版)、<code>主題-review.html</code>(複習版)。全小寫英文,用連字號,不放年級、學期、單元編號,因為「第幾單元」會因教科書版本改變,位置只記在工具箱的數學單元表裡。重新做的版本加 <code>-v2</code>、<code>-v3</code>。</li>
-      <li><b>音檔</b>:每個單元一個資料夾,叫 <code>主題-audio</code>(例如 <code>division-audio</code>),放在 <code>math/</code> 裡。網頁裡寫相對路徑 <code>division-audio/p01_s1_q.mp3</code>,<b>不要</b>開頭加斜線,也不要寫完整網址。</li>
-      <li><b>用旁白工具做音檔</b>:步驟 4 的「音檔資料夾名稱」填 <code>division-audio</code>,下載 ZIP 解壓後,把 <code>division-audio</code> 整個資料夾拖進 GitHub 的 <code>math/</code> 就好。超過 98 檔時會分成 <code>upload-01</code>、<code>upload-02</code> 幾包,依序各拖一次,同名資料夾會自動合併。</li>
+      <li><b>數學網頁都放 <code>math/decimal_001_learning/</code></b>:這樣每一頁左下角的「目次」鈕都寫 <code>href="menu.html"</code> 就回得去,不用另外處理。資料夾名稱不用改,它只是個放檔案的地方。</li>
+      <li><b>網頁檔名</b>:<code>主題-full.html</code>(完整版)、<code>主題-review.html</code>(複習版)。全小寫英文,用連字號,不放年級、學期、單元編號。因為「第幾單元」會隨教科書版本改變,位置只記在工具箱的數學單元表裡。重新做的版本加 <code>-v2</code>、<code>-v3</code>。</li>
+      <li><b>音檔</b>:每個單元一個資料夾,叫 <code>主題-audio</code>(例如 <code>division-audio</code>),放在網頁旁邊。網頁裡寫相對路徑 <code>division-audio/p01_s1_q.mp3</code>,<b>不要</b>開頭加斜線,也不要寫完整網址。</li>
+      <li><b>用旁白工具做音檔</b>:步驟 4 的「音檔資料夾名稱」填 <code>division-audio</code>,下載 ZIP 解壓後,把 <code>division-audio</code> 整個資料夾拖進 GitHub 的 <code>math/decimal_001_learning/</code> 就好。超過 98 檔時會分成 <code>upload-01</code>、<code>upload-02</code> 幾包,依序各拖一次,同名資料夾會自動合併。</li>
       <li><b>Windows 解壓縮</b>:「解壓縮全部」可能多包一層同名資料夾,要拖裡面那個。</li>
       <li><b>GitHub 區分大小寫</b>:<code>Audio</code> 和 <code>audio</code> 是不同資料夾。檔名一律小寫,不要空格、不要中文。</li>
-      <li><b>menu.html 的位置</b>:放在 <code>math/decimal_001_learning/</code>,不要搬。舊的小數頁面左下角的「目次」鈕連到同一資料夾的 <code>menu.html</code>。它會自己往上找最外層的 <code>custom.json</code>(<code>../</code> 或 <code>../../</code> 都找得到),所以放在 <code>math/</code> 或 <code>math/某資料夾/</code> 都能讀到資料,但上一層以上就不行。</li>
-      <li><b>新網頁的「目次」鈕</b>:新網頁放在 <code>math/</code>,連結要寫 <code>href="decimal_001_learning/menu.html"</code>(而不是 <code>menu.html</code>),才回得去。請 Claude 做新單元頁時,說一句「目次連到 decimal_001_learning/menu.html」。</li>
-      <li><b>確認 menu.html 有讀到資料</b>:打開它,頁尾顯示「資料:custom.json ✓」就對了;顯示紅字,表示它讀不到,畫面是內建的備用資料,不會跟著更新。</li>
+      <li><b>menu.html 不要搬</b>:它放在數學網頁旁邊,會自己往上找最外層的 <code>custom.json</code>。要確認有讀到資料:打開它,頁尾顯示「資料:custom.json ✓」就對了;顯示紅字,表示讀不到,畫面是內建的備用資料,不會跟著更新。</li>
+      <li><b>其他分類</b>(工具、音樂、社會…):放進各自的資料夾就好。第一層資料夾就是分類;全新的資料夾會自動長出一個新分類。</li>
     </ul>
   </details>
 
-  <details>
+    <details id="h-newunit">
     <summary>新增一個數學單元(完整版或複習版)</summary>
+    <p><b>先回答一個常見的疑問:它怎麼知道這個網頁是哪個年級、哪個單元?</b>它不知道,也刻意不讓檔名記這件事,因為換教科書版本,「第幾單元」就會變。年級、學期、第幾格只記在工具箱的單元表(<code>custom.json</code>)裡,所以新網頁要你<b>拖一次</b>放進格子。不過它會幫你省掉兩件事:同一個主題的 <code>-full</code> 和 <code>-review</code> 會自動配成同一個單元,單元名稱也會從網頁標題帶出來。</p>
     <ol>
-      <li>把網頁放進 GitHub 的 <code>math/</code>,檔名照規則:例如 <code>division-full.html</code>。</li>
-      <li>如果有音檔,把 <code>division-audio</code> 資料夾也拖進 <code>math/</code>(網頁裡的路徑寫 <code>division-audio/…</code>)。</li>
+      <li>把網頁放進 GitHub 的 <code>math/decimal_001_learning/</code>,檔名照規則,例如 <code>division-full.html</code>、<code>division-review.html</code>。</li>
+      <li>有音檔的話,把 <code>division-audio</code> 資料夾也拖進同一個位置(網頁裡的路徑寫 <code>division-audio/…</code>)。</li>
       <li>等約 1~2 分鐘,<code>update-tools-json</code> 自動把網頁加進清單;再重新整理工具箱(Ctrl+Shift+R)。</li>
-      <li>數學區最下面「還沒放進單元表的網頁」會出現它。切到「編輯中」,按「放進單元」,選年級、學期、第幾格,填單元名稱,按存。</li>
-      <li>同一個單元的另一版(完整或複習)做好後,照同樣步驟上傳,再按單元上虛線的「＋完整」或「＋複習」把它接上去。</li>
+      <li>數學區最下面「還沒放進單元表的網頁」會出現它。切到「編輯中」,<b>把卡片拖到上面你要的格子</b>(哪個年級、上或下學期、第幾格)。<code>-full</code> 和 <code>-review</code> 會一起進同一格。</li>
+      <li>要一次放好幾個:先勾選(卡片左上角的方格),再拖,或用畫面下方的操作列選「年級、學期、第幾格起」按「放進單元」。它會從那一格起,依序放進空格,跳過已有單元的格子。</li>
+      <li>如果只有完整版或複習版其中一版,另一版之後做好,上傳後把卡片<b>拖到那個單元</b>上就接好了。</li>
       <li>按「⬇ 下載 custom.json」,到 GitHub 最外層上傳覆蓋。完成後,工具箱和上課投影版就都會更新。</li>
     </ol>
     <ul>
+      <li>放錯了沒關係,直接把單元拖到別格;名稱不對,按該列的 ✎ 改。</li>
       <li>如果它沒出現在清單:到 GitHub → Actions → update-tools-json → Run workflow,手動跑一次。</li>
     </ul>
   </details>
 
-  <details>
+  <details id="h-daily">
     <summary>平常怎麼用</summary>
     <ul>
       <li>點上方的分類按鈕,頁面只顯示那個分類;再點一次(或按「清除」)回到全部。</li>
@@ -313,7 +374,7 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </ul>
   </details>
 
-  <details>
+  <details id="h-newpage">
     <summary>我做了新網頁,要放進來</summary>
     <ol>
       <li>把 <code>.html</code> 上傳到儲存庫對應的資料夾(GitHub → Add file → Upload files → Commit changes)。</li>
@@ -327,7 +388,22 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </ul>
   </details>
 
-  <details>
+    <details id="h-drag">
+    <summary>拖曳、點選、多選(編輯中才有)</summary>
+    <p>先按右上角「瀏覽中 ⇄」切到「編輯中」。</p>
+    <ul>
+      <li><b>選取</b>:卡片左上角的方格點一下就選取(再點取消);數學單元則點左邊的編號圓圈。按住 <code>Ctrl</code>(Mac 是 <code>Cmd</code>)再點卡片或單元,也可以選取。可以選很多個。分類標題旁的「☑ 全選」會選取整個分類。<code>Esc</code> 取消全部選取。</li>
+      <li><b>拖曳網頁</b>:把卡片拖到另一張卡片的左半邊或右半邊,就插在它前面或後面;拖到另一個分類的區塊空白處,就移進那個分類(放在最後);也可以拖到最上面的分類按鈕上。已選取的一起拖,沒選取的就只拖那一張。</li>
+      <li><b>拖曳數學單元</b>:把單元拖到任何一格(空格或有單元的格)。放到有單元的格會互換位置。選好幾個一起拖時,會從放開的那一格起連續排放。</li>
+      <li><b>放進單元</b>:「還沒放進單元表的網頁」可以直接拖到格子(見「新增一個數學單元」)。</li>
+      <li><b>不想拖</b>:選取之後,畫面下方會出現操作列:可以選分類按「移到分類」、按「隱藏」或「取消隱藏」,數學的話選「年級、學期、第幾格起」按「移到這裡」。</li>
+      <li>每一次移動都只是改畫面和草稿。要保存,還是要「下載 custom.json」再上傳(見「改名稱、備註…」)。</li>
+      <li>舊的「◀ 前」「後 ▶」按鈕還在,想用一格一格的方式也可以。</li>
+      <li><b>復原</b>:編輯中,工具列的「↶ 復原」「↷ 重做」(或 <code>Ctrl+Z</code>、<code>Ctrl+Y</code>),可以一步一步退回、再前進,最多 60 步。重新整理頁面後,步驟會歸零,但已有的修改仍保留。</li>
+    </ul>
+  </details>
+
+  <details id="h-edit">
     <summary>改名稱、備註、標籤、隱藏、順序、分類(以及怎麼存檔)</summary>
     <ol>
       <li>右上角「瀏覽中 ⇄」按一下,變成「編輯中」。</li>
@@ -339,20 +415,27 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </ol>
   </details>
 
-  <details>
+    <details id="h-math">
     <summary>數學單元表(年級、學期、完整版 / 複習版)</summary>
     <ul>
+      <li><b>教科書版本</b>:最上面有「版本」三顆按鈕:翰林、康軒、南一。每個版本各有自己一整張單元表,預設是<b>翰林</b>。同一個網頁檔可以放進不同版本(例如翰林的第 9 格和康軒的第 7 格都指向同一個 <code>decimal-review.html</code>)。上課投影版 <code>menu.html</code> 也有同樣的版本按鈕。</li>
+      <li><b>新增、改名、排順序、刪除版本</b>:編輯中,版本按鈕旁有「✎」(改名、往前往後排、設為預設、刪除)和「＋ 版本」。新增時可以直接選「複製『翰林』的全部單元」,新版本一開始就有整張表,再去微調單元編號和路徑就好。刪除版本只是從單元表拿掉那個版本的單元,網頁檔案不會被刪。</li>
+      <li><b>把單元複製到另一個版本(最快的三種方法)</b>:①把單元<b>直接拖到上面的版本按鈕</b>;②勾選單元(或按「☑ 全選」選整個學期、整個年級),再按畫面下方的「複製到版本」;③新增版本時選「複製全部單元」。原位置有別的單元時,會放到同學期第一個空格,已經一模一樣的會自動略過。</li>
+      <li>單元的 ✎ 裡也能直接改它所屬的版本(那是「搬過去」,不是複製)。</li>
+      <li><b>一次排好</b>:編輯中,「還沒放進單元表的網頁」上方有「全部依主題名稱排進這一學期」,選好年級和學期,按一下就從第 1 格起依序放進空格。</li>
+      <li><b>⚠ 標記</b>:編輯中,如果某顆「完整」或「複習」按鈕指向的檔案在清單裡找不到(檔名打錯、檔案被刪,或自動更新還沒跑),按鈕會變粉紅並出現 ⚠,上面也會顯示總數。</li>
       <li>數學區上方選年級;下面左邊是上學期、右邊是下學期,每個單元一列:編號、名稱、「完整」、「複習」兩顆按鈕。</li>
       <li>虛線的按鈕表示還沒有那一版。</li>
+      <li><b>移動單元</b>:編輯中,拖曳或選取後用下方操作列(見「拖曳、點選、多選」)。</li>
       <li><b>新增單元</b>:編輯中 → 按空格的「＋ 新增單元」→ 選年級、學期、第幾格 → 填單元名稱、完整版、複習版(可從清單挑,或直接貼路徑)。其中一版可以先空著,之後再補。</li>
-      <li><b>補上另一版</b>:編輯中 → 按那顆虛線的「＋完整」或「＋複習」。</li>
+      <li><b>補上另一版</b>:編輯中 → 按那顆虛線的「＋完整」或「＋複習」,或把網頁卡片拖到那個單元上。</li>
       <li><b>改單元</b>:按該列的 ✎,可以換名稱、換路徑、換格子(那一格若已有單元,兩個會對調),也可以刪除單元。刪除只是從表上拿掉,網頁檔案不會被刪。</li>
       <li><b>年級</b>:編輯中,按「＋ 年級」新增(例如五年級),「✎ 改名」改名稱。</li>
       <li>「🖥 上課投影版」會開 <code>menu.html</code>:全螢幕、字大,給上課投影用。資料和這裡同一份,要改單元請回工具箱改。</li>
     </ul>
   </details>
 
-  <details>
+  <details id="h-ext">
     <summary>放別人做的網頁(外部連結)</summary>
     <ol>
       <li>編輯中 → 「＋ 新增網頁或連結」→ 路徑欄貼完整網址(<code>https://…</code>)→ 填名稱、選分類 → 儲存。</li>
@@ -365,7 +448,7 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </ul>
   </details>
 
-  <details>
+  <details id="h-hide">
     <summary>隱藏與刪除</summary>
     <ul>
       <li><b>隱藏</b>:編輯該項目 → 「顯示中 ⇄」按一下變「已隱藏」→ 存檔上傳。編輯中仍看得到(淡色),瀏覽時就不見。</li>
@@ -374,7 +457,17 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
     </ul>
   </details>
 
-  <details>
+    <details id="h-update">
+    <summary>更新工具箱本身(index.html)與自動更新程式</summary>
+    <ul>
+      <li>想改版或加功能,請找 Claude。你會拿到新的 <code>index.html</code>,到 GitHub 儲存庫最外層 → Add file → Upload files → 拖進去 → Commit changes,就會取代舊的。</li>
+      <li>這時不要同時上傳 <code>custom.json</code>(除非 Claude 特別說要),不然會蓋掉你在工具箱裡改的內容。</li>
+      <li><code>scripts/build_tools.py</code> 和 <code>.github/workflows/update-tools.yml</code> 是自動更新的程式與設定,平常不用碰,也不要刪。</li>
+      <li>GitHub → Actions 裡的 <code>pages-build-deployment</code> 是 GitHub 自己的網站發布流程,不是你建的,不要停用。</li>
+    </ul>
+  </details>
+
+  <details id="h-trouble">
     <summary>出問題時</summary>
     <ul>
       <li><b>修改不見了</b>:通常是還沒「下載再上傳」,或是在別台電腦改的。沒上傳的修改只在原本那台瀏覽器的草稿裡。</li>
@@ -421,6 +514,7 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
 <!-- ===== 數學單元 ===== -->
 <dialog id="udlg">
   <h3 id="u-h">單元</h3>
+  <label>教科書版本<select id="u-e"></select></label>
   <div class="row3">
     <label>年級<select id="u-g"></select></label>
     <label>學期<select id="u-t"></select></label>
@@ -439,6 +533,21 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
 </dialog>
 
 <!-- ===== 年級 ===== -->
+<dialog id="edlg">
+  <h3 id="ed-h">版本</h3>
+  <label>版本名稱<input id="ed-name" placeholder="例如:康軒" autocomplete="off"></label>
+  <label id="ed-copyrow">一開始就複製單元<select id="ed-from"></select></label>
+  <label id="ed-defrow" class="chk"><input type="checkbox" id="ed-def"> 設為預設版本(打開網頁時先顯示它)</label>
+  <p id="ed-msg" class="fmsg"></p>
+  <div class="dbtn">
+    <button type="button" id="ed-left" class="alt">◀ 往前</button>
+    <button type="button" id="ed-right" class="alt">往後 ▶</button>
+    <button type="button" id="ed-save">儲存</button>
+    <button type="button" id="ed-del" class="cls">刪除版本</button>
+    <button type="button" id="ed-cancel" class="cls">取消</button>
+  </div>
+</dialog>
+
 <dialog id="gdlg">
   <h3 id="g-h">年級</h3>
   <label>年級名稱<input id="g-name" placeholder="例如:五年級" autocomplete="off"></label>
@@ -451,7 +560,7 @@ pre.tree{font-family:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK TC",monospa
 </dialog>
 
 <script id="default-data" type="application/json">{"version":1,"site":{"title":"教學工具箱","subtitle":"SmileYangQ / teaching"},"categories":[{"id":"math","title":"數學","sub":"小數單元學習","color":"#B5EAD7"},{"id":"tools","title":"工具","sub":"備課與課堂小幫手","color":"#C7CEEA"},{"id":"music","title":"音樂","sub":"歌曲與合唱播放","color":"#FFB7B2"},{"id":"social","title":"社會","sub":"","color":"#FFE5B4"},{"id":"fieldtrip","title":"戶外教學","sub":"","color":"#BFE3F2"},{"id":"exam","title":"考卷","sub":"待補","color":"#FFDAC1"}],"items":[{"title":"數學選單","path":"math/decimal_001_learning/menu.html","category":"math","tags":["入口","小數"],"status":"active","note":"數學區入口,固定排最前面"},{"title":"小數學習首頁","path":"math/decimal_001_learning/index.html","category":"math","tags":["小數"],"status":"active"},{"title":"小數複習","path":"math/decimal_001_learning/decimal-review.html","category":"math","tags":["小數","複習"],"status":"active"},{"title":"除法課","path":"math/decimal_001_learning/division-lesson.html","category":"math","tags":["除法","課程"],"status":"active"},{"title":"四則運算課","path":"math/decimal_001_learning/four-operations-lesson.html","category":"math","tags":["四則運算","課程"],"status":"active"},{"title":"統計課","path":"math/decimal_001_learning/statistics-lesson.html","category":"math","tags":["統計","課程"],"status":"active"},{"title":"三角形複習","path":"math/decimal_001_learning/triangle-review.html","category":"math","tags":["三角形","複習"],"status":"active"},{"title":"作業規劃","path":"tools/homework-planner.html","category":"tools","tags":["作業"],"status":"active"},{"title":"學生證核對","path":"tools/student-card-verifier.html","category":"tools","tags":["學生證"],"status":"active"},{"title":"旁白分段工具 v5","path":"tools/universal-narration-splitter-v5.html","category":"tools","tags":["旁白","影片"],"status":"active"},{"title":"Ready to Depart","path":"music/ready-to-depart.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"We Are the Day","path":"music/we-are-the-day.html","category":"music","tags":["歌曲"],"status":"active"},{"title":"ChorusTap","path":"music/ChorusTap_Player/ChorusTap.html","category":"music","tags":["合唱","ChorusTap"],"status":"active"},{"title":"ChorusTap Player","path":"music/ChorusTap_Player/ChorusTap_Player.html","category":"music","tags":["合唱","播放器"],"status":"active"},{"title":"ChorusTap Video Player","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player.html","category":"music","tags":["合唱","影片"],"status":"active"},{"title":"ChorusTap Video Player v3","path":"music/ChorusTap_Video_Player/ChorusTap_Video_Player-v3.html","category":"music","tags":["合唱","影片","v3"],"status":"active"},{"title":"台灣地圖繪製","path":"social/taiwan-draw-map.html","category":"social","tags":["地圖","台灣"],"status":"active"},{"title":"老鍋米粉","path":"FieldTrip/laoguo_mifen.html","category":"fieldtrip","tags":["校外教學","簡報"],"status":"active"},{"title":"考卷(待補)","path":"Exam/","category":"exam","tags":[],"status":"pending","note":"請補上 Exam/ 內的檔名"}]}</script>
-<script id="default-custom" type="application/json">{"version":1,"site":{},"categories":[],"overrides":{},"extra":[],"order":[],"curriculum":{"category":"math","slots":10,"grades":[{"id":"g3","title":"三年級"},{"id":"g4","title":"四年級"}],"terms":[{"id":"up","title":"上學期"},{"id":"down","title":"下學期"}],"units":[{"grade":"g4","term":"up","no":6,"name":"除法","full":"","review":"math/decimal_001_learning/division-lesson.html"},{"grade":"g4","term":"up","no":7,"name":"三角形與全等","full":"","review":"math/decimal_001_learning/triangle-review.html"},{"grade":"g4","term":"up","no":8,"name":"兩步驟問題與併式","full":"","review":"math/decimal_001_learning/four-operations-lesson.html"},{"grade":"g4","term":"up","no":9,"name":"二位小數","full":"math/decimal_001_learning/decimal-lesson-artifact.html","review":"math/decimal_001_learning/decimal-review.html"},{"grade":"g4","term":"up","no":10,"name":"統計圖表","full":"","review":"math/decimal_001_learning/statistics-lesson.html"}]}}</script>
+<script id="default-custom" type="application/json">{"version":1,"site":{},"categories":[{"id":"math","sub":"三、四年級的單元與複習"}],"overrides":{"tools/student-card-verifier.html":{"title":"學生資料卡片校對工具"}},"extra":[],"order":[],"curriculum":{"category":"math","slots":10,"grades":[{"id":"g3","title":"三年級"},{"id":"g4","title":"四年級"}],"terms":[{"id":"up","title":"上學期"},{"id":"down","title":"下學期"}],"units":[{"edition":"hanlin","grade":"g4","term":"up","no":6,"name":"除法","full":"","review":"math/decimal_001_learning/division-lesson.html"},{"edition":"hanlin","grade":"g4","term":"up","no":7,"name":"三角形與全等","full":"","review":"math/decimal_001_learning/triangle-review.html"},{"edition":"hanlin","grade":"g4","term":"up","no":8,"name":"兩步驟問題與併式","full":"","review":"math/decimal_001_learning/four-operations-lesson.html"},{"edition":"hanlin","grade":"g4","term":"up","no":9,"name":"二位小數","full":"math/decimal_001_learning/decimal-lesson-artifact.html","review":"math/decimal_001_learning/decimal-review.html"},{"edition":"hanlin","grade":"g4","term":"up","no":10,"name":"統計圖表","full":"","review":"math/decimal_001_learning/statistics-lesson.html"}],"editions":[{"id":"hanlin","title":"翰林"},{"id":"kangxuan","title":"康軒"},{"id":"nanyi","title":"南一"}],"defaultEdition":"hanlin"}}</script>
 
 <script>
 (function(){
@@ -471,8 +580,8 @@ const DEFAULT_CUSTOM = JSON.parse($('#default-custom').textContent);
 /* S.base = tools.json(自動產生)  S.pub = 網站上的 custom.json  S.cus = 目前工作中的 custom(可能含未保存修改) */
 const S = {
   base:null, pub:null, cus:null, d:null, draftBase:'', conflict:false, edit:false, barMsg:'',
-  sel:new Set(), q:'', pins:LS.get('tq_pins', []), recent:LS.get('tq_recent', []), grade:LS.get('tq_grade', null),
-  srcBase:'', srcCustom:''
+  sel:new Set(), pick:new Set(), drag:null, q:'', pins:LS.get('tq_pins', []), recent:LS.get('tq_recent', []), grade:LS.get('tq_grade', null), edition:LS.get('tq_edition', null), hist:[], redo:[],
+  srcBase:'', srcCustom:'', known:new Set()
 };
 
 function stable(v){
@@ -533,8 +642,12 @@ function normalize(c){
     slots: cu.slots || 10,
     grades: (Array.isArray(cu.grades) && cu.grades.length) ? cu.grades : clone(dc.grades),
     terms: (Array.isArray(cu.terms) && cu.terms.length) ? cu.terms : clone(dc.terms),
+    editions: (Array.isArray(cu.editions) && cu.editions.length) ? cu.editions : [{ id:'hanlin', title:'翰林' }, { id:'kangxuan', title:'康軒' }, { id:'nanyi', title:'南一' }],
     units: Array.isArray(cu.units) ? cu.units.filter(u => u && u.grade && u.term && u.no) : []
   };
+  const ce = o.curriculum;
+  ce.defaultEdition = ce.editions.some(x => x.id === cu.defaultEdition) ? cu.defaultEdition : ce.editions[0].id;
+  ce.units.forEach(u => { if(!ce.editions.some(x => x.id === u.edition)) u.edition = ce.defaultEdition; });
   return o;
 }
 function validBase(d){ return d && Array.isArray(d.categories) && d.categories.length && Array.isArray(d.items); }
@@ -556,16 +669,36 @@ function init(res){
     if(stable(dn) === S.draftBase){ LS.del('tq_draft'); S.cus = clone(S.pub); }   // 草稿已經上傳成功了
     else { S.cus = dn; S.draftBase = d.base; S.conflict = d.base !== stable(S.pub); }
   } else S.cus = clone(S.pub);
+  S.hist = [clone(S.cus)]; S.redo = [];
   wire();
   rebuild();
 }
 
 /* 任何修改之後呼叫:存草稿、重新畫面 */
-function touch(){
-  S.barMsg = '';
+function persist(){
   if(stable(S.cus) === stable(S.pub)){ LS.del('tq_draft'); S.draftBase = stable(S.pub); S.conflict = false; }
   else LS.set('tq_draft', { base:S.draftBase, data:S.cus });
+}
+function touch(){
+  S.barMsg = ''; S.pick.clear();
+  if(!S.hist.length || stable(S.hist[S.hist.length - 1]) !== stable(S.cus)){
+    S.hist.push(clone(S.cus)); if(S.hist.length > 60) S.hist.shift();
+    S.redo = [];
+  }
+  persist();
   rebuild();
+}
+function undo(){
+  if(S.hist.length < 2) return;
+  S.redo.push(S.hist.pop());
+  S.cus = clone(S.hist[S.hist.length - 1]);
+  S.pick.clear(); S.barMsg = ''; persist(); rebuild();
+}
+function redo(){
+  if(!S.redo.length) return;
+  const n = S.redo.pop();
+  S.hist.push(n); S.cus = clone(n);
+  S.pick.clear(); S.barMsg = ''; persist(); rebuild();
 }
 
 /* ===== 合併 tools.json + custom.json ===== */
@@ -608,6 +741,7 @@ function rebuild(){
   });
   list.sort((a, z) => (rank[a.path] === undefined ? 1e9 : rank[a.path]) - (rank[z.path] === undefined ? 1e9 : rank[z.path]));
   if(!S.edit) list = list.filter(it => !it.hidden);
+  S.known = new Set(allPaths());
   S.d = { site:Object.assign({}, b.site || {}, c.site || {}), cats:cats, items:groupVersions(list) };
   const s = S.d.site;
   if(s.title){ $('#title').textContent = s.title; document.title = s.title; }
@@ -635,7 +769,8 @@ function unitHit(u){
   if(!t.length) return true;
   const cu = S.cus.curriculum;
   const gr = cu.grades.find(x => x.id === u.grade), tm = cu.terms.find(x => x.id === u.term);
-  const hay = [u.name, u.full, u.review, u.full ? '完整' : '', u.review ? '複習' : '', gr && gr.title, tm && tm.title, '第' + u.no + '單元'].join(' ').toLowerCase();
+  const ed = cu.editions.find(x => x.id === u.edition);
+  const hay = [ed && ed.title, u.name, u.full, u.review, u.full ? '完整' : '', u.review ? '複習' : '', gr && gr.title, tm && tm.title, '第' + u.no + '單元'].join(' ').toLowerCase();
   return t.every(x => hay.indexOf(x) > -1);
 }
 
@@ -678,10 +813,12 @@ function render(){
   tg.textContent = S.edit ? '編輯中 ⇄' : '瀏覽中 ⇄';
   tg.classList.toggle('edit', S.edit);
   $('#editbar').hidden = !S.edit;
+  $('#undo').disabled = S.hist.length < 2; $('#redo').disabled = !S.redo.length;
   renderBar();
   renderChips();
   renderQuick();
   renderSections(filtering);
+  renderPickbar();
 }
 
 function renderBar(){
@@ -704,6 +841,7 @@ function renderBar(){
 }
 function discard(){
   S.cus = clone(S.pub); S.conflict = false; S.draftBase = stable(S.pub); S.barMsg = '';
+  S.hist = [clone(S.cus)]; S.redo = [];
   LS.del('tq_draft');
   rebuild();
 }
@@ -741,6 +879,11 @@ function renderChips(){
       if(S.sel.has(c.id)) S.sel.clear(); else { S.sel.clear(); S.sel.add(c.id); }
       render();
     });
+    if(S.edit){
+      b.addEventListener('dragover', e => { if(!dragHas('i') || c.id === '_other') return; e.preventDefault(); b.classList.add('dropt'); });
+      b.addEventListener('dragleave', () => b.classList.remove('dropt'));
+      b.addEventListener('drop', e => { if(!dragHas('i')) return; e.preventDefault(); dropOnCat(c.id); });
+    }
     box.appendChild(b);
   });
 }
@@ -786,7 +929,7 @@ function tile(it, dim, opts){
     box.appendChild(el('div', 'p', it.path));
     if(it.note) box.appendChild(el('div', 'n', it.note));
     t.appendChild(box);
-    if(S.edit) t.appendChild(tools(it, opts));
+    if(S.edit){ t.appendChild(tools(it, opts)); wireTile(t, it); }
     return t;
   }
   const a = el('a', 'link');
@@ -824,7 +967,7 @@ function tile(it, dim, opts){
   p.setAttribute('aria-label', p.title);
   p.addEventListener('click', e => { e.preventDefault(); togglePin(it.path); });
   t.appendChild(p);
-  if(S.edit) t.appendChild(tools(it, opts));
+  if(S.edit){ t.appendChild(tools(it, opts)); wireTile(t, it); }
   return t;
 }
 function gridOf(items, filtering, opts){
@@ -836,8 +979,18 @@ function gridOf(items, filtering, opts){
 }
 
 /* ===== 數學單元表 ===== */
+function activeEdition(){
+  const cu = S.cus.curriculum;
+  let e = cu.editions.some(x => x.id === S.edition) ? S.edition : cu.defaultEdition;
+  if(S.q.trim()){
+    const hits = id => cu.units.filter(u => u.edition === id && unitHit(u)).length;
+    if(!hits(e)){ const alt = cu.editions.find(x => hits(x.id) > 0); if(alt) e = alt.id; }
+  }
+  return e;
+}
+function eUnits(){ const e = activeEdition(); return S.cus.curriculum.units.filter(u => u.edition === e); }
 function activeGrade(){
-  const grades = S.cus.curriculum.grades, units = S.cus.curriculum.units;
+  const grades = S.cus.curriculum.grades, units = eUnits();
   if(!grades.length) return null;
   let g = grades.some(x => x.id === S.grade) ? S.grade : grades[grades.length - 1].id;
   if(S.q.trim()){
@@ -849,7 +1002,9 @@ function activeGrade(){
 function verPill(u, kind){
   const p = u[kind], label = kind === 'full' ? '完整' : '複習', cls = 'vp' + (kind === 'review' ? ' rv' : '');
   if(p){
-    const a = el('a', cls, label);
+    const bad = S.edit && !isExt(p) && !S.known.has(p);
+    const a = el('a', cls + (bad ? ' bad' : ''), (bad ? '⚠ ' : '') + label);
+    if(bad) a.title = '清單裡找不到這個檔案:' + p + '(檔名打錯、檔案被刪,或自動更新還沒跑)';
     a.href = p; openAttrs(a, p);
     a.addEventListener('click', () => noteOpen(p));
     return a;
@@ -868,10 +1023,13 @@ function unitRow(gid, tid, no, u, q){
   const dim = q && (!u || !unitHit(u));
   if(!u){
     if(S.edit){
-      const b = el('button', 'urow empty'); b.type = 'button';
+      const b = el('div', 'urow empty act'); b.setAttribute('role', 'button'); b.tabIndex = 0;
       b.appendChild(el('span', 'un', String(no)));
       b.appendChild(el('span', 'uname', '＋ 新增單元'));
-      b.addEventListener('click', () => openUnit(null, { grade:gid, term:tid, no:no }));
+      const go = () => openUnit(null, { grade:gid, term:tid, no:no });
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+      slotDrop(b, gid, tid, no);
       return b;
     }
     const r = el('div', 'urow empty' + (dim ? ' dim' : ''));
@@ -879,8 +1037,9 @@ function unitRow(gid, tid, no, u, q){
     r.appendChild(el('span', 'uname', '—'));
     return r;
   }
-  const r = el('div', 'urow' + (dim ? ' dim' : ''));
-  r.appendChild(el('span', 'un', String(no)));
+  const r = el('div', 'urow' + (dim ? ' dim' : '') + (S.edit ? ' edit' : ''));
+  const unEl = el('span', 'un', String(no));
+  r.appendChild(unEl);
   r.appendChild(el('span', 'uname', u.name));
   const vps = el('div', 'vps');
   vps.appendChild(verPill(u, 'full'));
@@ -890,19 +1049,46 @@ function unitRow(gid, tid, no, u, q){
     const e = el('button', 'gmini', '✎'); e.type = 'button'; e.title = '編輯單元';
     e.addEventListener('click', () => openUnit(u));
     r.appendChild(e);
+    wireUnit(r, unEl, u, gid, tid, no);
   }
   return r;
 }
 function renderCurriculum(){
   const cu = S.cus.curriculum, q = S.q.trim() !== '';
   const wrap = el('div', 'cur');
+  const eid = activeEdition(), eus = eUnits();
   const gid = activeGrade();
   const head = el('div', 'curhead');
+  const etabs = el('div', 'etabs');
+  etabs.appendChild(el('span', 'elabel', '版本'));
+  cu.editions.forEach(ed => {
+    const b = el('button', 'etab' + (ed.id === eid ? ' on' : ''), ed.title);
+    b.type = 'button';
+    if(q) b.appendChild(el('span', 'gn', '(' + cu.units.filter(u => u.edition === ed.id && unitHit(u)).length + ')'));
+    b.addEventListener('click', () => { S.edition = ed.id; LS.set('tq_edition', ed.id); render(); });
+    if(S.edit){
+      b.title = '把單元拖到這裡,就複製到「' + ed.title + '」';
+      b.addEventListener('dragover', e => { if(!dragHas('u') || ed.id === eid) return; e.preventDefault(); b.classList.add('dropt'); });
+      b.addEventListener('dragleave', () => b.classList.remove('dropt'));
+      b.addEventListener('drop', e => {
+        if(!dragHas('u')) return; e.preventDefault();
+        const units = S.drag.keys.map(unitByKey).filter(Boolean); endDrag();
+        if(ed.id !== eid) doCopy(units, ed.id);
+      });
+    }
+    etabs.appendChild(b);
+  });
+  if(S.edit){
+    const cur = cu.editions.find(x => x.id === eid);
+    if(cur){ const e = el('button', 'gmini', '✎'); e.type = 'button'; e.title = '改名、排順序、設為預設、刪除'; e.addEventListener('click', () => openEdition(cur)); etabs.appendChild(e); }
+    const a = el('button', 'gmini', '＋ 版本'); a.type = 'button'; a.addEventListener('click', () => openEdition(null)); etabs.appendChild(a);
+  }
+  head.appendChild(etabs);
   const tabs = el('div', 'gtabs');
   cu.grades.forEach(gr => {
     const b = el('button', 'gtab' + (gr.id === gid ? ' on' : ''), gr.title);
     b.type = 'button';
-    if(q) b.appendChild(el('span', 'gn', '(' + cu.units.filter(u => u.grade === gr.id && unitHit(u)).length + ')'));
+    if(q) b.appendChild(el('span', 'gn', '(' + eus.filter(u => u.grade === gr.id && unitHit(u)).length + ')'));
     b.addEventListener('click', () => { S.grade = gr.id; LS.set('tq_grade', gr.id); render(); });
     tabs.appendChild(b);
   });
@@ -910,43 +1096,70 @@ function renderCurriculum(){
     const cur = cu.grades.find(x => x.id === gid);
     if(cur){ const e = el('button', 'gmini', '✎ 改名'); e.type = 'button'; e.addEventListener('click', () => openGrade(cur)); tabs.appendChild(e); }
     const a = el('button', 'gmini', '＋ 年級'); a.type = 'button'; a.addEventListener('click', () => openGrade(null)); tabs.appendChild(a);
+    const sg = el('button', 'gmini', '☑ 全選此年級'); sg.type = 'button'; sg.title = '選取這個年級上下學期的全部單元';
+    sg.addEventListener('click', () => { if(S.pick.size && pickKind() !== 'u') S.pick.clear(); eus.filter(u => u.grade === gid).forEach(u => S.pick.add(unitKey(u))); render(); });
+    tabs.appendChild(sg);
   }
   head.appendChild(tabs);
   const menu = S.d.items.find(x => x.category === cu.category && /(^|\/)menu\.html$/i.test(x.path) && !x._old && !x.hidden);
   if(menu){
     const a = el('a', 'proj', '🖥 上課投影版');
-    a.href = menu.path + (gid ? '?g=' + encodeURIComponent(gid) : '');
+    a.href = menu.path + '?e=' + encodeURIComponent(eid) + (gid ? '&g=' + encodeURIComponent(gid) : '');
     a.addEventListener('click', () => noteOpen(menu.path));
     head.appendChild(a);
+  }
+  if(S.edit){
+    const nbad = eus.reduce((n, u) => n + ['full', 'review'].filter(k => u[k] && !isExt(u[k]) && !S.known.has(u[k])).length, 0);
+    if(nbad){ const w = el('span', 'warnpill', '⚠ ' + nbad + ' 個連結在清單裡找不到檔案'); w.title = '標 ⚠ 的按鈕:檔名打錯、檔案被刪,或自動更新還沒跑'; head.appendChild(w); }
   }
   wrap.appendChild(head);
   const terms = el('div', 'terms');
   cu.terms.forEach(t => {
     const panel = el('div', 'term');
     panel.style.setProperty('--tc', TERM_COLORS[t.id] || '#E6E0F0');
-    panel.appendChild(el('h3', null, t.title));
+    const th = el('h3', null, t.title);
+    const us = eus.filter(u => u.grade === gid && u.term === t.id);
+    if(S.edit && us.length){
+      const sa = el('button', 'gmini', '☑ 全選'); sa.type = 'button'; sa.title = '選取這一學期的全部單元';
+      sa.addEventListener('click', () => { if(S.pick.size && pickKind() !== 'u') S.pick.clear(); us.forEach(u => S.pick.add(unitKey(u))); render(); });
+      th.appendChild(sa);
+    }
+    panel.appendChild(th);
     const rows = el('div', 'urows');
-    const us = cu.units.filter(u => u.grade === gid && u.term === t.id);
     const maxNo = Math.max.apply(null, [cu.slots].concat(us.map(u => u.no)));
     for(let n = 1; n <= maxNo; n++) rows.appendChild(unitRow(gid, t.id, n, us.find(u => u.no === n), q));
     panel.appendChild(rows);
     terms.appendChild(panel);
   });
-  wrap.appendChild(terms);
   const assigned = new Set();
-  cu.units.forEach(u => { if(u.full) assigned.add(u.full); if(u.review) assigned.add(u.review); });
+  eus.forEach(u => { if(u.full) assigned.add(u.full); if(u.review) assigned.add(u.review); });
   const un = S.d.items.filter(x => x.category === cu.category && !x._old && x !== menu && !assigned.has(x.path) && x.status !== 'pending');
   if(un.length){
     const box = el('div', 'unas');
     box.appendChild(el('h4', null, '還沒放進單元表的網頁'));
-    if(!S.edit) box.appendChild(el('p', 'hint', '切到「編輯中」,按卡片上的「放進單元」就能歸類。'));
-    box.appendChild(gridOf(un, q, { unit: it => ({
-      grade: gid, name: '', focus: null,
-      full: /review|複習/i.test(it.path + it.title) ? '' : it.path,
-      review: /review|複習/i.test(it.path + it.title) ? it.path : ''
-    }) }));
-    wrap.appendChild(box);
-  }
+    if(S.edit){
+      const bulk = el('div', 'bulk');
+      bulk.appendChild(el('span', null, '一次排好:'));
+      const bg = el('select'); cu.grades.forEach(x => { const o = el('option', null, x.title); o.value = x.id; bg.appendChild(o); }); bg.value = gid;
+      const bt = el('select'); cu.terms.forEach(x => { const o = el('option', null, x.title); o.value = x.id; bt.appendChild(o); });
+      const bb = el('button', 'gmini', '全部依主題名稱排進這一學期'); bb.type = 'button';
+      bb.title = '同主題的 -full 與 -review 配成一個單元,從第 1 格起依序放進空格';
+      bb.addEventListener('click', () => {
+        const sorted = un.slice().sort((a, z) => (topicOf(a.path) < topicOf(z.path) ? -1 : topicOf(a.path) > topicOf(z.path) ? 1 : 0));
+        afterPlace(addProtos(protosFromItems(sorted), bg.value, bt.value, 1), bg.value);
+      });
+      [bg, bt, bb].forEach(x => bulk.appendChild(x));
+      box.appendChild(bulk);
+    }
+    box.appendChild(el('p', 'hint', S.edit ? '把卡片拖到上面的格子就會歸類(可先勾選多個一起拖);也可以按「放進單元」。同主題的 -full 與 -review 會一起放進同一個單元。' : '切到「編輯中」,就能把它們拖進上面的單元格。'));
+    box.appendChild(gridOf(un, q, { unit: it => {
+      const pr = protosFromItems([it].concat(un.filter(x => x !== it && topicOf(x.path) === topicOf(it.path))))[0];
+      return { grade: gid, name: pr.name, focus: null, full: pr.full, review: pr.review };
+    } }));
+    if(S.edit) wrap.appendChild(box);
+    wrap.appendChild(terms);
+    if(!S.edit) wrap.appendChild(box);
+  } else wrap.appendChild(terms);
   return wrap;
 }
 
@@ -965,7 +1178,17 @@ function renderSections(filtering){
     sec.style.setProperty('--c', g.c.color);
     const h = el('h2', null, g.c.title);
     if(g.c.sub) h.appendChild(el('small', null, g.c.sub));
+    if(S.edit && g.items.length){
+      const sa = el('button', 'gmini', '☑ 全選'); sa.type = 'button'; sa.title = '選取這個分類的全部網頁';
+      sa.addEventListener('click', () => { if(S.pick.size && Array.from(S.pick)[0][0] !== 'i') S.pick.clear(); g.items.forEach(it => S.pick.add('i:' + it.path)); render(); });
+      h.appendChild(sa);
+    }
     sec.appendChild(h);
+    if(S.edit && g.c.id !== '_other'){
+      sec.addEventListener('dragover', e => { if(!dragHas('i')) return; e.preventDefault(); sec.classList.add('dropt'); });
+      sec.addEventListener('dragleave', e => { if(!sec.contains(e.relatedTarget)) sec.classList.remove('dropt'); });
+      sec.addEventListener('drop', e => { if(!dragHas('i')) return; e.preventDefault(); dropOnCat(g.c.id); });
+    }
     if(g.isCur) sec.appendChild(renderCurriculum());
     else if(g.items.length) sec.appendChild(gridOf(g.items, filtering));
     else sec.appendChild(el('p', 'hint', '(這個分類還沒有網頁)'));
@@ -1083,8 +1306,8 @@ function saveCats(){
 /* ===== 編輯:數學單元 ===== */
 let curUnit = null;
 function umsg(t){ $('#u-msg').textContent = t || ''; }
-function firstFree(g, t){
-  const cu = S.cus.curriculum, used = new Set(cu.units.filter(u => u.grade === g && u.term === t).map(u => u.no));
+function firstFree(g, t, e){
+  const cu = S.cus.curriculum, used = new Set(cu.units.filter(u => u.edition === e && u.grade === g && u.term === t).map(u => u.no));
   for(let n = 1; n <= cu.slots; n++) if(!used.has(n)) return n;
   return cu.slots;
 }
@@ -1092,13 +1315,15 @@ function openUnit(u, pre){
   pre = pre || {};
   const cu = S.cus.curriculum;
   curUnit = u || null;
-  const gSel = $('#u-g'), tSel = $('#u-t'), nSel = $('#u-n');
+  const gSel = $('#u-g'), tSel = $('#u-t'), nSel = $('#u-n'), eSel = $('#u-e');
+  eSel.innerHTML = ''; cu.editions.forEach(x => { const o = el('option', null, x.title); o.value = x.id; eSel.appendChild(o); });
+  eSel.value = u ? u.edition : (pre.edition || activeEdition());
   gSel.innerHTML = ''; cu.grades.forEach(g => { const o = el('option', null, g.title); o.value = g.id; gSel.appendChild(o); });
   tSel.innerHTML = ''; cu.terms.forEach(t => { const o = el('option', null, t.title); o.value = t.id; tSel.appendChild(o); });
   const N = Math.max.apply(null, [cu.slots].concat(cu.units.map(x => x.no)));
   nSel.innerHTML = ''; for(let n = 1; n <= N; n++){ const o = el('option', null, '第 ' + n + ' 格'); o.value = String(n); nSel.appendChild(o); }
   const g = u ? u.grade : (pre.grade || activeGrade()), t = u ? u.term : (pre.term || cu.terms[0].id);
-  gSel.value = g; tSel.value = t; nSel.value = String(u ? u.no : (pre.no || firstFree(g, t)));
+  gSel.value = g; tSel.value = t; nSel.value = String(u ? u.no : (pre.no || firstFree(g, t, eSel.value)));
   $('#u-name').value = u ? u.name : (pre.name || '');
   $('#u-full').value = u ? (u.full || '') : (pre.full || '');
   $('#u-review').value = u ? (u.review || '') : (pre.review || '');
@@ -1111,21 +1336,21 @@ function openUnit(u, pre){
   if(pre.focus) $('#u-' + pre.focus).focus(); else if(!u) $('#u-name').focus();
 }
 function saveUnit(){
-  const g = $('#u-g').value, t = $('#u-t').value, n = parseInt($('#u-n').value, 10);
+  const g = $('#u-g').value, t = $('#u-t').value, n = parseInt($('#u-n').value, 10), e = $('#u-e').value;
   const name = $('#u-name').value.trim(), full = normPath($('#u-full').value), review = normPath($('#u-review').value);
   if(!name){ umsg('請填單元名稱'); return; }
   const cu = S.cus.curriculum;
-  const occ = cu.units.find(x => x !== curUnit && x.grade === g && x.term === t && x.no === n);
+  const occ = cu.units.find(x => x !== curUnit && x.edition === e && x.grade === g && x.term === t && x.no === n);
   if(curUnit){
+    if(occ && curUnit.edition !== e){ umsg('那個版本的這一格已經有「' + occ.name + '」,請選別的格'); return; }
     if(occ){ occ.grade = curUnit.grade; occ.term = curUnit.term; occ.no = curUnit.no; }
-    Object.assign(curUnit, { grade:g, term:t, no:n, name:name, full:full, review:review });
+    Object.assign(curUnit, { edition:e, grade:g, term:t, no:n, name:name, full:full, review:review });
   } else {
     if(occ){ umsg('這一格已經有「' + occ.name + '」,請選別的格(或先去修改那個單元)'); return; }
-    cu.units.push({ grade:g, term:t, no:n, name:name, full:full, review:review });
+    cu.units.push({ edition:e, grade:g, term:t, no:n, name:name, full:full, review:review });
   }
-  const gi = id => cu.grades.findIndex(x => x.id === id), ti = id => cu.terms.findIndex(x => x.id === id);
-  cu.units.sort((a, b) => (gi(a.grade) - gi(b.grade)) || (ti(a.term) - ti(b.term)) || (a.no - b.no));
-  S.grade = g; LS.set('tq_grade', g);
+  sortUnits();
+  S.grade = g; LS.set('tq_grade', g); S.edition = e; LS.set('tq_edition', e);
   $('#udlg').close(); touch();
 }
 function deleteUnit(){
@@ -1162,15 +1387,407 @@ function deleteGrade(){
   $('#gdlg').close(); touch();
 }
 
+/* ===== 編輯:教科書版本、複製單元到別的版本 ===== */
+let curEd = null;
+function edmsg(t){ $('#ed-msg').textContent = t || ''; }
+function openEdition(ed){
+  const cu = S.cus.curriculum;
+  curEd = ed || null;
+  $('#ed-h').textContent = ed ? '編輯版本' : '＋ 新增版本';
+  $('#ed-name').value = ed ? ed.title : '';
+  const from = $('#ed-from'); from.innerHTML = '';
+  const o0 = el('option', null, '不複製(空白的單元表)'); o0.value = ''; from.appendChild(o0);
+  cu.editions.forEach(x => { const o = el('option', null, '複製「' + x.title + '」的全部單元'); o.value = x.id; from.appendChild(o); });
+  from.value = '';
+  $('#ed-copyrow').hidden = !!ed;
+  $('#ed-def').checked = ed ? cu.defaultEdition === ed.id : false;
+  $('#ed-left').hidden = $('#ed-right').hidden = !ed;
+  $('#ed-del').hidden = !ed || cu.editions.length < 2;
+  const n = ed ? cu.units.filter(u => u.edition === ed.id).length : 0;
+  edmsg(ed && n ? '這個版本有 ' + n + ' 個單元;刪除版本會把它們從單元表拿掉(網頁檔案不會被刪)。' : '');
+  $('#edlg').showModal(); $('#ed-name').focus();
+}
+function saveEdition(){
+  const name = $('#ed-name').value.trim();
+  if(!name){ edmsg('請填版本名稱'); return; }
+  const cu = S.cus.curriculum;
+  if(cu.editions.some(x => x !== curEd && x.title === name)){ edmsg('已經有叫「' + name + '」的版本了'); return; }
+  let id;
+  if(curEd){
+    curEd.title = name; id = curEd.id;
+    if($('#ed-def').checked) cu.defaultEdition = id;
+  } else {
+    id = 'e' + Date.now().toString(36);
+    cu.editions.push({ id:id, title:name });
+    const from = $('#ed-from').value;
+    if(from) cu.units.filter(u => u.edition === from).map(u => Object.assign({}, u, { edition:id })).forEach(u => cu.units.push(u));
+    if($('#ed-def').checked) cu.defaultEdition = id;
+    sortUnits();
+  }
+  S.edition = id; LS.set('tq_edition', id);
+  $('#edlg').close(); touch();
+}
+function moveEdition(dir){
+  const cu = S.cus.curriculum, i = cu.editions.indexOf(curEd), j = i + dir;
+  if(i < 0 || j < 0 || j >= cu.editions.length) return;
+  const t = cu.editions[i]; cu.editions[i] = cu.editions[j]; cu.editions[j] = t;
+  sortUnits();
+  $('#edlg').close(); touch();
+}
+function deleteEdition(){
+  const cu = S.cus.curriculum;
+  cu.editions = cu.editions.filter(x => x !== curEd);
+  cu.units = cu.units.filter(u => u.edition !== curEd.id);
+  if(cu.defaultEdition === curEd.id) cu.defaultEdition = cu.editions[0].id;
+  if(S.edition === curEd.id){ S.edition = null; LS.del('tq_edition'); }
+  $('#edlg').close(); touch();
+}
+/* 把單元複製到另一個版本:原位置是空的就放同一格,有別的單元就放到同一學期的第一個空格 */
+function copyUnitsTo(units, target){
+  const cu = S.cus.curriculum, N = maxNo();
+  const occ = new Map();
+  cu.units.filter(u => u.edition === target).forEach(u => occ.set(u.grade + '|' + u.term + '|' + u.no, u));
+  let same = 0, moved = 0; const added = [];
+  for(const u of units){
+    const k = u.grade + '|' + u.term + '|' + u.no, o = occ.get(k);
+    const dup = Array.from(occ.values()).some(x => x.grade === u.grade && x.term === u.term && x.name === u.name && (x.full || '') === (u.full || '') && (x.review || '') === (u.review || ''));
+    if(dup){ same++; continue; }
+    let no = u.no;
+    if(o){
+      no = 0;
+      for(let n = 1; n <= N; n++) if(!occ.has(u.grade + '|' + u.term + '|' + n)){ no = n; break; }
+      if(!no) return '那個版本的這一學期已經沒有空格了,放不下「' + u.name + '」。';
+      moved++;
+    }
+    const nu = { edition:target, grade:u.grade, term:u.term, no:no, name:u.name, full:u.full || '', review:u.review || '' };
+    occ.set(u.grade + '|' + u.term + '|' + no, nu); added.push(nu);
+  }
+  added.forEach(x => cu.units.push(x));
+  sortUnits();
+  return { added:added.length, same:same, moved:moved };
+}
+function doCopy(units, target){
+  if(!units.length) return;
+  const cu = S.cus.curriculum, ed = cu.editions.find(x => x.id === target);
+  const r = copyUnitsTo(units, target);
+  if(typeof r === 'string'){ flash(r); render(); return; }
+  S.edition = target; LS.set('tq_edition', target);
+  touch();
+  flash('已複製 ' + r.added + ' 個單元到「' + ed.title + '」' + (r.same ? ',' + r.same + ' 個本來就有' : '') + (r.moved ? ',' + r.moved + ' 個因為原位置已有別的單元,改放到空格' : '') + '。已切換到那個版本。');
+}
+
 /* ===== 事件 ===== */
+/* ===== 編輯:拖曳、點選、多選 ===== */
+let toastT = null;
+function flash(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 6000); }
+function pickKind(){ const f = Array.from(S.pick)[0]; return f ? f[0] : ''; }
+function togglePick(key, kind){
+  if(S.pick.size && pickKind() !== kind) S.pick.clear();
+  if(S.pick.has(key)) S.pick.delete(key); else S.pick.add(key);
+  render();
+}
+function dragHas(kind){ return !!(S.drag && S.drag.keys.length && S.drag.keys[0][0] === kind); }
+function startDrag(e, key, node){
+  const keys = S.pick.has(key) ? Array.from(S.pick) : [key];
+  S.drag = { keys:keys };
+  try {
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', keys.join('\n'));
+    if(keys.length > 1){
+      const g = el('div', null, '已選 ' + keys.length + ' 項');
+      g.style.cssText = 'position:fixed;left:-300px;top:0;padding:8px 16px;border-radius:14px;background:#8a6bb0;color:#fff;font-size:18px';
+      document.body.appendChild(g); e.dataTransfer.setDragImage(g, 10, 10); setTimeout(() => g.remove(), 0);
+    }
+  } catch(x){}
+  node.classList.add('dragging');
+  document.body.classList.add('dnd');
+}
+function endDrag(){
+  S.drag = null;
+  document.body.classList.remove('dnd');
+  ['dragging', 'dropb', 'dropa', 'dropt'].forEach(c => document.querySelectorAll('.' + c).forEach(n => n.classList.remove(c)));
+}
+function itemsOfDrag(){
+  return S.drag.keys.map(k => S.d.items.find(x => x.path === k.slice(2) && !x._old)).filter(Boolean);
+}
+function wireTile(t, it){
+  const key = 'i:' + it.path;
+  if(S.pick.has(key)) t.classList.add('picked');
+  t.draggable = true;
+  t.querySelectorAll('a').forEach(a => { a.draggable = false; });
+  const pk = el('button', 'pk', S.pick.has(key) ? '✓' : ''); pk.type = 'button'; pk.title = '選取(可多選)'; pk.setAttribute('aria-label', '選取');
+  pk.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); togglePick(key, 'i'); });
+  t.appendChild(pk);
+  t.addEventListener('click', e => {
+    if((e.ctrlKey || e.metaKey) && !e.target.closest('.tools,.pin,.pk')){ e.preventDefault(); e.stopPropagation(); togglePick(key, 'i'); }
+  }, true);
+  t.addEventListener('dragstart', e => startDrag(e, key, t));
+  t.addEventListener('dragend', endDrag);
+  const side = e => { const r = t.getBoundingClientRect(); return e.clientX < r.left + r.width / 2; };
+  t.addEventListener('dragover', e => {
+    if(!dragHas('i')) return;
+    e.preventDefault(); e.stopPropagation();
+    const b = side(e); t.classList.toggle('dropb', b); t.classList.toggle('dropa', !b);
+  });
+  t.addEventListener('dragleave', () => { t.classList.remove('dropb', 'dropa'); });
+  t.addEventListener('drop', e => { if(!dragHas('i')) return; e.preventDefault(); e.stopPropagation(); dropOnTile(it, side(e)); });
+}
+function setCat(it, cat){
+  if(it._extra){ S.cus.extra[it._xi].category = cat; return; }
+  const base = S.base.items.find(b => b.path === it.path) || {};
+  const o = S.cus.overrides[it.path] || {};
+  if(cat === base.category) delete o.category; else o.category = cat;
+  if(Object.keys(o).length) S.cus.overrides[it.path] = o; else delete S.cus.overrides[it.path];
+}
+function setHidden(it, on){
+  if(it._extra){ if(on) S.cus.extra[it._xi].hidden = true; else delete S.cus.extra[it._xi].hidden; return; }
+  const o = S.cus.overrides[it.path] || {};
+  if(on) o.hidden = true; else delete o.hidden;
+  if(Object.keys(o).length) S.cus.overrides[it.path] = o; else delete S.cus.overrides[it.path];
+}
+function moveItemsTo(items, cat, beforePath){
+  const mv = new Set();
+  items.forEach(it => { mv.add(it.path); (it._olds || []).forEach(o => mv.add(o.path)); });
+  const list = S.d.items.filter(x => x.category === cat && !x._old && !mv.has(x.path)).map(x => x.path);
+  let idx = beforePath ? list.indexOf(beforePath) : -1;
+  if(idx < 0) idx = list.length;
+  list.splice.apply(list, [idx, 0].concat(items.map(x => x.path)));
+  items.forEach(it => { if(it.category !== cat){ setCat(it, cat); (it._olds || []).forEach(o => setCat(o, cat)); } });
+  const catPaths = new Set(S.d.items.filter(x => x.category === cat).map(x => x.path));
+  S.cus.order = S.cus.order.filter(p => !catPaths.has(p) && !mv.has(p)).concat(list);
+  touch();
+}
+function dropOnTile(target, before){
+  const items = itemsOfDrag(); endDrag();
+  if(!items.length || target.category === '_other') return;
+  const mvp = new Set(items.map(x => x.path));
+  if(mvp.has(target.path)) return;
+  const list = S.d.items.filter(x => x.category === target.category && !x._old);
+  let j = list.findIndex(x => x.path === target.path) + (before ? 0 : 1);
+  while(j < list.length && mvp.has(list[j].path)) j++;
+  moveItemsTo(items, target.category, list[j] ? list[j].path : null);
+}
+function dropOnCat(catId){
+  const items = itemsOfDrag(); endDrag();
+  if(items.length) moveItemsTo(items, catId, null);
+}
+
+/* 數學單元:拖曳、多選、批次放進單元 */
+function topicOf(p){
+  return p.split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/[-_](full|review)$/i, '').replace(/[-_]v\d+(?:\.\d+)*$/i, '').toLowerCase();
+}
+function kindOf(it){ return /review|複習/i.test(it.path + it.title) ? 'review' : 'full'; }
+function cleanName(t){
+  const n = String(t || '').replace(/[\s\-–—_:：｜|()()（）]*(完整版?|複習版?)[\s()（）]*$/, '').trim();
+  return n || String(t || '').trim();
+}
+function protosFromItems(items){
+  const out = [], by = {};
+  items.forEach(it => {
+    const k = topicOf(it.path), kind = kindOf(it);
+    let p = by[k];
+    if(!p || p[kind]){ p = { name:cleanName(it.title), full:'', review:'' }; by[k] = p; out.push(p); }
+    p[kind] = it.path;
+  });
+  return out;
+}
+function unitByKey(k){
+  const m = /^u:([^|]+)\|([^|]+)\|([^|]+)\|(\d+)$/.exec(k); if(!m) return null;
+  return S.cus.curriculum.units.find(u => u.edition === m[1] && u.grade === m[2] && u.term === m[3] && u.no === parseInt(m[4], 10)) || null;
+}
+function unitKey(u){ return 'u:' + u.edition + '|' + u.grade + '|' + u.term + '|' + u.no; }
+function sortUnits(){
+  const cu = S.cus.curriculum;
+  const ei = id => cu.editions.findIndex(x => x.id === id), gi = id => cu.grades.findIndex(x => x.id === id), ti = id => cu.terms.findIndex(x => x.id === id);
+  cu.units.sort((a, b) => (ei(a.edition) - ei(b.edition)) || (gi(a.grade) - gi(b.grade)) || (ti(a.term) - ti(b.term)) || (a.no - b.no));
+}
+function maxNo(){ const cu = S.cus.curriculum; return Math.max.apply(null, [cu.slots].concat(cu.units.map(x => x.no))); }
+/* 移動既有單元:回傳錯誤訊息字串,成功回傳 null */
+function moveUnits(list, g, t, start){
+  const cu = S.cus.curriculum, N = maxNo();
+  if(start + list.length - 1 > N) return '放不下:從第 ' + start + ' 格起放 ' + list.length + ' 個單元,會超過第 ' + N + ' 格。請選前面一點的格子。';
+  const pos = (gg, tt, n) => gg + '|' + tt + '|' + n;
+  const mv = new Set(list);
+  const taken = new Map();
+  const ed = activeEdition();
+  cu.units.forEach(u => { if(u.edition === ed && !mv.has(u)) taken.set(pos(u.grade, u.term, u.no), u); });
+  const vacated = list.map(u => ({ grade:u.grade, term:u.term, no:u.no }));
+  const newPos = list.map((u, i) => ({ grade:g, term:t, no:start + i }));
+  const target = new Set(newPos.map(q => pos(q.grade, q.term, q.no)));
+  const displaced = [];
+  newPos.forEach(q => { const k = pos(q.grade, q.term, q.no); if(taken.has(k)){ displaced.push(taken.get(k)); taken.delete(k); } });
+  const used = new Set(target);
+  const dest = [];
+  const free = vacated.filter(q => !target.has(pos(q.grade, q.term, q.no)));
+  displaced.forEach(u => {
+    let q = free.shift();
+    if(!q){
+      const order = [[g, t]].concat(cu.terms.filter(x => x.id !== t).map(x => [g, x.id]));
+      outer: for(const gt of order){
+        for(let n = 1; n <= N; n++){
+          const k = pos(gt[0], gt[1], n);
+          if(!taken.has(k) && !used.has(k)){ q = { grade:gt[0], term:gt[1], no:n }; break outer; }
+        }
+      }
+    }
+    if(q) used.add(pos(q.grade, q.term, q.no));
+    dest.push(q);
+  });
+  if(dest.some(q => !q)) return '被擠開的單元找不到空格可放。請先把年級或學期裡的單元整理一下。';
+  list.forEach((u, i) => { u.grade = newPos[i].grade; u.term = newPos[i].term; u.no = newPos[i].no; });
+  displaced.forEach((u, i) => { u.grade = dest[i].grade; u.term = dest[i].term; u.no = dest[i].no; });
+  sortUnits();
+  return null;
+}
+/* 把還沒歸類的網頁放進單元表 */
+function addProtos(protos, g, t, start){
+  const cu = S.cus.curriculum, N = maxNo();
+  if(protos.length === 1){
+    const tgt = cu.units.find(u => u.edition === activeEdition() && u.grade === g && u.term === t && u.no === start);
+    if(tgt){
+      const p = protos[0];
+      if(['full', 'review'].some(k => p[k] && tgt[k])) return '「' + tgt.name + '」已經有這一版了。請放到空格,或按它的 ✎ 修改路徑。';
+      ['full', 'review'].forEach(k => { if(p[k]) tgt[k] = p[k]; });
+      return null;
+    }
+  }
+  const ed = activeEdition();
+  const occ = new Set(cu.units.filter(u => u.edition === ed).map(u => u.grade + '|' + u.term + '|' + u.no));
+  const placed = []; let no = start;
+  for(const p of protos){
+    while(no <= N && occ.has(g + '|' + t + '|' + no)) no++;
+    if(no > N) return '空格不夠了:從第 ' + start + ' 格起沒辦法放下 ' + protos.length + ' 個單元。請選前面一點的格子。';
+    occ.add(g + '|' + t + '|' + no);
+    placed.push({ edition:ed, grade:g, term:t, no:no, name:p.name, full:p.full || '', review:p.review || '' });
+    no++;
+  }
+  placed.forEach(u => cu.units.push(u));
+  sortUnits();
+  return null;
+}
+function afterPlace(msg, g){
+  if(msg){ flash(msg); render(); return; }
+  S.grade = g; LS.set('tq_grade', g);
+  touch();
+}
+function trayItems(){
+  const cu = S.cus.curriculum, assigned = new Set();
+  eUnits().forEach(u => { if(u.full) assigned.add(u.full); if(u.review) assigned.add(u.review); });
+  const menu = S.d.items.find(x => x.category === cu.category && /(^|\/)menu\.html$/i.test(x.path) && !x._old && !x.hidden);
+  return S.d.items.filter(x => x.category === cu.category && !x._old && x !== menu && !assigned.has(x.path) && x.status !== 'pending');
+}
+function withSiblings(items){
+  const tray = trayItems(), out = items.slice();
+  items.forEach(it => tray.forEach(x => { if(out.indexOf(x) < 0 && topicOf(x.path) === topicOf(it.path)) out.push(x); }));
+  return out;
+}
+function placeHere(g, t, start){
+  if(pickKind() === 'u'){
+    const list = Array.from(S.pick).map(unitByKey).filter(Boolean);
+    const cu = S.cus.curriculum, gi = id => cu.grades.findIndex(x => x.id === id), ti = id => cu.terms.findIndex(x => x.id === id);
+    list.sort((a, b) => (gi(a.grade) - gi(b.grade)) || (ti(a.term) - ti(b.term)) || (a.no - b.no));
+    afterPlace(moveUnits(list, g, t, start), g);
+  } else {
+    const tray = new Set(trayItems().map(x => x.path));
+    const items = Array.from(S.pick).map(k => S.d.items.find(x => x.path === k.slice(2) && !x._old)).filter(x => x && tray.has(x.path));
+    if(!items.length) return;
+    afterPlace(addProtos(protosFromItems(withSiblings(items)), g, t, start), g);
+  }
+}
+function dropOnSlot(g, t, no){
+  let msg;
+  if(dragHas('u')){
+    const cu = S.cus.curriculum, gi = id => cu.grades.findIndex(x => x.id === id), ti = id => cu.terms.findIndex(x => x.id === id);
+    const list = S.drag.keys.map(unitByKey).filter(Boolean);
+    list.sort((a, b) => (gi(a.grade) - gi(b.grade)) || (ti(a.term) - ti(b.term)) || (a.no - b.no));
+    endDrag();
+    if(!list.length) return;
+    msg = moveUnits(list, g, t, no);
+  } else if(dragHas('i')){
+    const tray = new Set(trayItems().map(x => x.path));
+    const items = itemsOfDrag().filter(x => tray.has(x.path));
+    endDrag();
+    if(!items.length){ flash('這裡只能放「還沒放進單元表」的數學網頁,或移動單元。'); return; }
+    msg = addProtos(protosFromItems(withSiblings(items)), g, t, no);
+  } else return;
+  afterPlace(msg, g);
+}
+function slotDrop(node, g, t, no){
+  node.addEventListener('dragover', e => { if(!S.drag) return; e.preventDefault(); e.stopPropagation(); node.classList.add('dropt'); });
+  node.addEventListener('dragleave', () => node.classList.remove('dropt'));
+  node.addEventListener('drop', e => { if(!S.drag) return; e.preventDefault(); e.stopPropagation(); dropOnSlot(g, t, no); });
+}
+function wireUnit(r, unEl, u, g, t, no){
+  const key = unitKey(u);
+  if(S.pick.has(key)) r.classList.add('picked');
+  r.draggable = true;
+  r.querySelectorAll('a').forEach(a => { a.draggable = false; });
+  unEl.title = '點一下選取(可多選)';
+  unEl.addEventListener('click', e => { e.stopPropagation(); togglePick(key, 'u'); });
+  r.addEventListener('click', e => { if((e.ctrlKey || e.metaKey) && !e.target.closest('.gmini')){ e.preventDefault(); e.stopPropagation(); togglePick(key, 'u'); } }, true);
+  r.addEventListener('dragstart', e => startDrag(e, key, r));
+  r.addEventListener('dragend', endDrag);
+  slotDrop(r, g, t, no);
+}
+
+/* 選取後的操作列 */
+function renderPickbar(){
+  const bar = $('#pickbar'); bar.innerHTML = '';
+  const n = S.pick.size;
+  bar.hidden = !S.edit || n === 0;
+  if(bar.hidden) return;
+  const kind = pickKind(), cu = S.cus.curriculum;
+  const btn = (txt, cls, fn) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); bar.appendChild(b); return b; };
+  const sel = (opts, val) => { const s = el('select'); opts.forEach(o => { const x = el('option', null, o[1]); x.value = o[0]; s.appendChild(x); }); if(val !== undefined && val !== null) s.value = val; bar.appendChild(s); return s; };
+  const sep = () => bar.appendChild(el('span', 'sep'));
+  bar.appendChild(el('span', 'pn', '已選 ' + n + (kind === 'u' ? ' 個單元' : ' 個網頁')));
+  const placement = label => {
+    const g = sel(cu.grades.map(x => [x.id, x.title]), activeGrade());
+    const t = sel(cu.terms.map(x => [x.id, x.title]));
+    const nn = []; for(let i = 1; i <= maxNo(); i++) nn.push([String(i), '第 ' + i + ' 格起']);
+    const s = sel(nn, '1');
+    btn(label, 'alt', () => placeHere(g.value, t.value, parseInt(s.value, 10)));
+  };
+  if(kind === 'u'){
+    sep(); placement('移到這裡');
+    const others = cu.editions.filter(x => x.id !== activeEdition());
+    if(others.length){
+      sep();
+      const ce = sel(others.map(x => [x.id, x.title]));
+      btn('複製到版本', null, () => doCopy(Array.from(S.pick).map(unitByKey).filter(Boolean), ce.value));
+    }
+  } else {
+    const items = Array.from(S.pick).map(k => S.d.items.find(x => x.path === k.slice(2) && !x._old)).filter(Boolean);
+    const tray = new Set(trayItems().map(x => x.path));
+    sep();
+    const c = sel(S.d.cats.filter(x => x.id !== '_other').map(x => [x.id, x.title]));
+    btn('移到分類', null, () => { if(items.length) moveItemsTo(items, c.value, null); });
+    if(items.length && items.every(x => tray.has(x.path))){ sep(); placement('放進單元'); }
+    sep();
+    btn('隱藏', 'alt', () => { items.forEach(x => setHidden(x, true)); touch(); });
+    btn('取消隱藏', 'alt', () => { items.forEach(x => setHidden(x, false)); touch(); });
+  }
+  sep();
+  btn('取消選取', 'cls', () => { S.pick.clear(); render(); });
+}
+
 function wire(){
   const q = $('#q');
   q.addEventListener('input', () => { S.q = q.value; render(); });
   $('#clear').addEventListener('click', () => { S.sel.clear(); S.q = ''; q.value = ''; render(); });
   $('#help').addEventListener('click', () => $('#hdlg').showModal());
   $('#h-close').addEventListener('click', () => $('#hdlg').close());
-  $('#editToggle').addEventListener('click', () => { S.edit = !S.edit; rebuild(); });
+  $('#hdlg').addEventListener('click', e => {
+    const a = e.target.closest('[data-go]'); if(!a) return;
+    e.preventDefault();
+    const d = document.getElementById(a.dataset.go); if(!d) return;
+    d.open = true; d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+    d.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  $('#editToggle').addEventListener('click', () => { S.edit = !S.edit; if(!S.edit) S.pick.clear(); rebuild(); });
   $('#add').addEventListener('click', () => openItem(null));
+  $('#undo').addEventListener('click', undo);
+  $('#redo').addEventListener('click', redo);
   $('#cats').addEventListener('click', openCats);
 
   $('#i-path').addEventListener('input', () => {
@@ -1197,6 +1814,11 @@ function wire(){
   $('#u-cancel').addEventListener('click', () => $('#udlg').close());
   armed($('#u-del'), deleteUnit);
 
+  $('#ed-save').addEventListener('click', saveEdition);
+  $('#ed-cancel').addEventListener('click', () => $('#edlg').close());
+  $('#ed-left').addEventListener('click', () => moveEdition(-1));
+  $('#ed-right').addEventListener('click', () => moveEdition(1));
+  armed($('#ed-del'), deleteEdition);
   $('#g-save').addEventListener('click', saveGrade);
   $('#g-cancel').addEventListener('click', () => $('#gdlg').close());
   armed($('#g-del'), deleteGrade);
@@ -1205,6 +1827,12 @@ function wire(){
     const tag = (e.target && e.target.tagName) || '';
     if(e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.querySelector('dialog[open]')){ e.preventDefault(); q.focus(); q.select(); }
     else if(e.key === 'Escape' && e.target === q){ S.q = ''; q.value = ''; q.blur(); render(); }
+    else if(e.key === 'Escape' && S.pick.size && !document.querySelector('dialog[open]')){ S.pick.clear(); render(); }
+    else if((e.ctrlKey || e.metaKey) && S.edit && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.querySelector('dialog[open]')){
+      const k = e.key.toLowerCase();
+      if(k === 'z' && !e.shiftKey){ e.preventDefault(); undo(); }
+      else if(k === 'y' || (k === 'z' && e.shiftKey)){ e.preventDefault(); redo(); }
+    }
   });
 }
 })();
