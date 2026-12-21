@@ -1,8 +1,17 @@
 {
  "version": 1,
  "site": {},
- "categories": [],
- "overrides": {},
+ "categories": [
+  {
+   "id": "math",
+   "sub": "三、四年級的單元與複習"
+  }
+ ],
+ "overrides": {
+  "tools/student-card-verifier.html": {
+   "title": "學生資料卡片校對工具"
+  }
+ },
  "extra": [],
  "order": [],
  "curriculum": {
@@ -30,6 +39,7 @@
   ],
   "units": [
    {
+    "edition": "hanlin",
     "grade": "g4",
     "term": "up",
     "no": 6,
@@ -38,6 +48,7 @@
     "review": "math/decimal_001_learning/division-lesson.html"
    },
    {
+    "edition": "hanlin",
     "grade": "g4",
     "term": "up",
     "no": 7,
@@ -46,6 +57,7 @@
     "review": "math/decimal_001_learning/triangle-review.html"
    },
    {
+    "edition": "hanlin",
     "grade": "g4",
     "term": "up",
     "no": 8,
@@ -54,6 +66,7 @@
     "review": "math/decimal_001_learning/four-operations-lesson.html"
    },
    {
+    "edition": "hanlin",
     "grade": "g4",
     "term": "up",
     "no": 9,
@@ -62,6 +75,7 @@
     "review": "math/decimal_001_learning/decimal-review.html"
    },
    {
+    "edition": "hanlin",
     "grade": "g4",
     "term": "up",
     "no": 10,
@@ -69,6 +83,21 @@
     "full": "",
     "review": "math/decimal_001_learning/statistics-lesson.html"
    }
-  ]
+  ],
+  "editions": [
+   {
+    "id": "hanlin",
+    "title": "翰林"
+   },
+   {
+    "id": "kangxuan",
+    "title": "康軒"
+   },
+   {
+    "id": "nanyi",
+    "title": "南一"
+   }
+  ],
+  "defaultEdition": "hanlin"
  }
 }
