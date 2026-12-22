@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>輔導資料自動填寫 使用手冊（孩子填科目版）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&family=Fredoka:wght@500;700&display=swap">
+<style>
+:root{--bg:#FAF7F2;--ink:#3B3540;--page:#3B3540;--pink:#FFB7B2;--cream:#FFE5B4;--mint:#B5EAD7;--lav:#C7CEEA;--fs:28px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2C2A33;--page:#F3EEF7}}
+:root[data-theme="dark"]{--bg:#2C2A33;--page:#F3EEF7}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--page);font-family:"Iansui","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5em;margin:.2em 0}
+.sub{font-size:21px;opacity:.85;margin:0}
+.head{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:left}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;font-size:21px;border:0;border-radius:999px;padding:8px 22px;color:var(--ink);cursor:pointer;
+background:linear-gradient(#fff8,#0000),var(--c,var(--lav));box-shadow:inset 0 2px 3px #fff9,0 4px 0 -1px #0002,0 6px 10px -3px var(--c,var(--lav))}
+button:active{transform:translateY(2px)}
+.b1{--c:var(--lav)}.b2{--c:var(--mint)}.b3{--c:var(--cream)}.b4{--c:var(--pink)}
+#msg{font-size:21px;text-align:center;min-height:1.6em;margin:0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 24px}
+.mode{position:relative;overflow:hidden;text-align:left;border-radius:24px;padding:16px 20px;font-size:var(--fs);background:linear-gradient(#fff9,#0000),var(--c);
+color:var(--ink);transition:transform .3s,opacity .3s,box-shadow .3s}
+.mode small{display:block;font-size:20px}
+.mode.off{transform:scale(.94);opacity:.55;filter:saturate(.6)}
+.mode.on{transform:translateY(-6px) scale(1.03);box-shadow:inset 0 3px 4px #fffb,0 14px 26px -6px var(--c),0 0 24px var(--c)}
+.mode.on::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0000 35%,#fff9 50%,#0000 65%);transform:translateX(-100%);animation:sw 2.6s ease-in-out infinite}
+.mode.on::after{content:"✨ 目前檢視";position:absolute;right:14px;top:10px;font-size:18px}
+@keyframes sw{to{transform:translateX(100%)}}
+#list{display:flex;flex-direction:column;gap:16px}
+.card{border-radius:22px;padding:14px 20px;color:var(--ink);background:linear-gradient(#fff8,#0000),var(--c);box-shadow:inset 0 2px 3px #fff9,0 8px 16px -6px var(--c);transition:opacity .3s}
+.card.faded{opacity:.5}
+.card h2{font-size:1em;margin:0;display:flex;gap:10px;align-items:center}
+.card p,.card li{margin:.3em 0}
+.card input[type=checkbox]{width:26px;height:26px;accent-color:#6bbf9f;flex:none}
+.num{font-family:"Fredoka",sans-serif;font-weight:700}
+.done h2 span{text-decoration:line-through;opacity:.6}
+details{margin-top:6px;font-size:.92em}
+summary{cursor:pointer;font-size:1.05em;font-weight:bold}
+ol,ul{padding-left:1.3em;margin:.3em 0}
+code,.cp{font-size:.85em;background:#fff9;border-radius:8px;padding:1px 7px}
+.cp{display:block;margin:6px 0;padding:8px 12px;font-size:.9em}
+table{width:100%;border-collapse:collapse;font-size:.92em;table-layout:fixed}a{color:#1f4f99;font-weight:bold;text-underline-offset:4px}
+th,td{padding:6px 10px;text-align:left;word-break:break-word}
+th{background:var(--lav)}tr:nth-child(odd) td{background:#E6F0FA}tr:nth-child(even) td{background:#fff}
+.warn{background:#fff9;border-radius:12px;padding:4px 10px;font-size:.92em}
+@media (max-width:600px){.modes{grid-template-columns:1fr}:root{--fs:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.modes,#msg{display:none}body{background:#fff;color:#000;font-size:16px}.card{box-shadow:none;break-inside:avoid}.card.faded{opacity:1}}
+.file{background:#fff8;border-radius:18px;padding:6px 18px 10px;margin:12px 0}
+.file h3{font-size:1em;margin:.3em 0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+pre{max-height:260px;overflow:auto;font:16px/1.5 ui-monospace,Consolas,monospace;background:#fff;border-radius:12px;padding:10px;white-space:pre;margin:8px 0 0}
+input[type=number]{font:inherit;width:3.4em;border:0;border-radius:12px;padding:2px 8px;background:#fff;color:var(--ink)}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(40,36,48,.55);display:none;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#ov.show{display:flex}
+#ov .panel{width:100%;max-width:920px;max-height:92vh;overflow:auto;border-radius:24px;background:var(--bg);color:var(--page);padding:12px 16px}
+.ph{display:flex;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:4px 0 8px;font-size:1.05em}
+#omsg{flex:1;font-size:.8em;text-align:center}
+input[type=url]{font:inherit;font-size:.85em;flex:1;min-width:200px;border:0;border-radius:12px;padding:4px 12px;background:#fff;color:var(--ink)}
+@media print{#ov{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><ellipse cx="42" cy="70" rx="24" ry="5" fill="#C7CEEA" opacity=".6"/><circle cx="42" cy="42" r="30" fill="#FFE5B4"/><circle cx="42" cy="42" r="30" fill="none" stroke="#FFD58A" stroke-width="3"/><path d="M36 48l6 7 6-7z" fill="#FFB7B2"/><circle cx="32" cy="38" r="4" fill="#3B3540"/><circle cx="52" cy="38" r="4" fill="#3B3540"/><circle cx="27" cy="47" r="5" fill="#FFB7B2" opacity=".7"/><circle cx="57" cy="47" r="5" fill="#FFB7B2" opacity=".7"/><path d="M42 12c-3-6 2-9 5-7-1 3-2 5-5 7z" fill="#FFD58A"/></svg>
+<div><h1>輔導資料自動填寫 使用手冊<br><small style="font-size:.7em">孩子填科目版</small></h1>
+<p class="sub">家長填家長表單、孩子填科目表單 → 兩份回覆自動合併成一張表 → 貼進校務系統右下角面板，一次依座號填入並儲存。</p></div>
+</div>
+<div class="bar">
+<button class="b1" id="fm">A−</button><button class="b1" id="fn">A</button><button class="b1" id="fp">A+</button>
+<button class="b2" id="copy">複製摘要</button><button class="b3" id="fbtn">檔案區</button><button class="b4" id="reset">重設進度</button>
+</div>
+<p id="msg" role="status"></p>
+
+<div class="modes">
+<button class="mode" id="mA" style="--c:var(--mint)">我已經有 2 個檔案<small><code>create_forms_split.gs</code>＋<code>counseling-autofill-subjects.user.js</code></small></button>
+<button class="mode" id="mB" style="--c:var(--pink)">我什麼都還沒有<small>從零開始，先取得這 2 個檔案</small></button>
+</div>
+
+
+<div id="list"></div>
+</div>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="檔案區"><div class="panel">
+<div class="ph"><b>📁 檔案區</b><span id="omsg" role="status"></span><button class="b4" id="ovx">關閉</button></div>
+<section class="card" id="files" style="--c:var(--cream)">
+<h2>📁 檔案區：直接複製，不用另外找檔案</h2>
+<div class="file"><h3>① 自動填寫腳本 <code>counseling-autofill-subjects.user.js</code> <span class="num" id="v-script"></span></h3>
+<p>貼到 Tampermonkey（步驟 2）。<span id="sz-script"></span></p>
+<div class="row"><button class="b2" data-file="script">複製腳本</button></div>
+<details><summary>預覽內容</summary><pre id="pv-script"></pre></details></div>
+<div class="file"><h3>② 表單建立檔 <code>create_forms_split.gs</code></h3>
+<p>貼到 Google Apps Script（步驟 3）。</p>
+<div class="row"><label>全班最後一號：<input id="cs" type="number" min="1" max="99" value="30"> 號</label><button class="b2" data-file="gs">複製 create_forms_split.gs</button></div>
+<p class="sub">複製出來的檔案會自動換成你填的號碼。</p>
+<details><summary>預覽內容</summary><pre id="pv-gs"></pre></details></div>
+<div class="file"><h3>💬 這次的對話連結 <code>ab9690</code></h3>
+<p class="sub">有問題可以回到這段對話繼續問。把瀏覽器網址列的網址貼在這裡，只存在這台電腦。</p>
+<div class="row"><input id="cv" type="url" placeholder="貼上對話網址 https://claude.ai/chat/…"><button class="b2" id="cvs">儲存</button><a id="cvo" href="#" target="_blank" rel="noopener" hidden>開啟對話 ↗</a></div></div>
+</section>
+</div></div>
+<script type="text/plain" id="src-script">// ==UserScript==
+// @name         輔導資料自動填寫（科目分開版）
+// @namespace    local.counseling.autofill.subjects
+// @version      2.2
+// @description  貼上 Google 表單回覆,依座號自動填入「學期輔導記錄」並儲存(預設兩類全貼、採用不限),可比較填寫者差異
+// @match        https://school.kl.edu.tw/tutor/tutor-counseling-sign*
+// @grant        unsafeWindow
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  const KEY = 'cf_autofill_subj_raw_v1';
+
+  // 欄位名稱(與系統表單的 name 一致)
+  const SELECTS = ['父母關係', '家庭類型', '家庭氣氛', '父管教方式', '母管教方式', '經濟狀況'];
+  const TEXTS = ['居住情形_其他', '特殊才能_自填', '興趣_自填'];
+  const BASE_GROUPS = ['居住情形', '特殊才能', '興趣'];
+  const SUBJ = ['喜愛科目', '困難科目'];
+  const OBS = ['生活習慣', '人際關係', '外向行為', '內向行為', '學習行為', '不良習慣', '焦慮行為'];
+  const GROUPS = [...BASE_GROUPS, ...SUBJ, ...OBS];
+  const COMPARE_FIELDS = [...SELECTS, ...BASE_GROUPS, ...SUBJ, ...TEXTS, ...OBS];
+
+  let data = { all: {}, ord: {}, cols: new Set(), hasRole: false }; // all[座號][填寫者] = 資料
+  let stopFlag = false;
+  let running = false;
+
+  const W = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
+  console.log('[輔導自動填寫] 腳本已啟動,等待學生清單…');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (sel) => document.querySelector(sel);
+
+  // 等學生清單出現後才建立面板(最多等 15 秒)
+  const startTime = Date.now();
+  const timer = setInterval(() => {
+    if ($('#student_id')) { clearInterval(timer); init(); }
+    else if (Date.now() - startTime > 15000) {
+      clearInterval(timer);
+      console.warn('[輔導自動填寫] 找不到學生清單(#student_id),面板未顯示');
+    }
+  }, 300);
+
+  function init() {
+
+  // ---------- 解析貼上的資料(支援 Google 試算表複製的 TSV,也支援 CSV) ----------
+  function parseTable(text, delim) {
+    const rows = [];
+    let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else q = false;
+        } else cell += c;
+      } else if (c === '"' && cell === '') q = true;
+      else if (c === delim) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c === '\r') { /* ignore */ }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  const normHeader = (h) => String(h || '').replace(/[（(].*$/, '').trim();
+  const splitMulti = (v) => String(v || '').split(/\s*[,，、;；]\s*/).filter(Boolean);
+  const normMulti = (v) => splitMulti(v).sort().join('、');
+
+  function buildRecords(text) {
+    const firstLine = text.split('\n')[0] || '';
+    const delim = firstLine.includes('\t') ? '\t' : ',';
+    const rows = parseTable(text.trim(), delim);
+    if (rows.length < 2) throw new Error('資料至少要有標題列與一位學生');
+    const header = rows[0].map(normHeader);
+    const seatIdx = header.findIndex((h) => h.startsWith('座號'));
+    if (seatIdx < 0) throw new Error('找不到「座號」欄位');
+    const roleIdx = header.findIndex((h) => h.startsWith('填寫者'));
+    const known = new Set(COMPARE_FIELDS);
+    const all = {};
+    const ord = {};
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      const seat = parseInt(row[seatIdx], 10);
+      if (isNaN(seat)) continue;
+      const role = roleIdx >= 0 ? String(row[roleIdx] || '').trim() : '';
+      const rec = {};
+      header.forEach((h, i) => {
+        const v = String(row[i] || '').trim();
+        if (v && known.has(h)) rec[h] = v;
+      });
+      if (!Object.keys(rec).length) continue; // 整列都沒回答(例如合併表中沒人填的座號)→ 視為沒有資料,該頁不動
+      (all[seat] = all[seat] || {})[role] = rec; // 同座號同填寫者有多筆時,以最後一筆為準
+      ord[seat + '|' + role] = r; // 記錄先後順序
+    }
+    return { all, ord, cols: new Set(header), hasRole: roleIdx >= 0 };
+  }
+
+  // 依面板設定,合併出要填入系統的資料(三類:基本資料、喜愛/困難科目、觀察項目)
+  // 表單有該欄位但沒回答 → 清空;貼上的資料根本沒有的欄位 → 不動
+  function mergedRecord(seat) {
+    const roles = data.all[seat];
+    if (!roles) return null;
+    const out = {};
+    const isObs = (k) => OBS.includes(k);
+    const isSubj = (k) => SUBJ.includes(k);
+    const addFrom = (roleSel, pick) => {
+      let list;
+      if (!data.hasRole || roleSel === '不限') {
+        list = Object.keys(roles)
+          .map((r) => [data.ord[seat + '|' + r] || 0, roles[r]])
+          .sort((x, y) => x[0] - y[0]);
+      } else {
+        list = roles[roleSel] ? [[0, roles[roleSel]]] : [];
+      }
+      list.forEach(([, rec]) => { for (const k in rec) if (pick(k)) out[k] = rec[k]; });
+    };
+    const blanks = (fields) => fields.forEach((f) => { if (data.cols.has(f) && !(f in out)) out[f] = ''; });
+    if ($('#cf-use-base').checked) { addFrom($('#cf-base').value, (k) => !isObs(k) && !isSubj(k)); blanks([...SELECTS, ...BASE_GROUPS, ...TEXTS]); }
+    if ($('#cf-use-subj').checked) { addFrom('不限', isSubj); blanks(SUBJ); }
+    if ($('#cf-use-obs').checked) { addFrom($('#cf-obs').value, isObs); blanks(OBS); }
+    return Object.keys(out).length ? out : null;
+  }
+
+  // ---------- 填表 ----------
+  function fire(el) { el.dispatchEvent(new Event('change', { bubbles: true })); }
+
+  function fillForm(rec, opts) {
+    const form = $('#signForm');
+    let filled = 0;
+    const warns = [];
+    if (!form) throw new Error('找不到表單,請先點選一位學生');
+
+    for (const name of SELECTS) {
+      if (!(name in rec)) continue;
+      const sel = form.querySelector(`select[name="${name}"]`);
+      const opt = sel && [...sel.options].find((o) => o.text.trim() === rec[name]);
+      if (!opt) { warns.push(`${name}:找不到「${rec[name]}」`); continue; }
+      if (sel.value !== opt.value) { sel.value = opt.value; fire(sel); }
+      if (rec[name] !== '') filled++;
+    }
+
+    for (const name of TEXTS) {
+      if (!(name in rec)) continue;
+      const inp = form.querySelector(`input[name="${name}"]`);
+      if (!inp) continue;
+      if (inp.value !== rec[name]) { inp.value = rec[name]; fire(inp); }
+      if (rec[name] !== '') filled++;
+    }
+
+    for (const name of GROUPS) {
+      if (!(name in rec)) continue;
+      let want = splitMulti(rec[name]); // 空字串 → 全部取消勾選
+      if (!(opts && opts.exact) && want.includes('無') && want.length > 1) {
+        want = want.filter((w) => w !== '無'); // 同時選了「無」和其他 → 自動去掉「無」
+        warns.push(`${name}:同時選了「無」和其他,已自動去掉「無」`);
+      }
+      const boxes = [...form.querySelectorAll(`input[type=checkbox][name="${name}[]"]`)];
+      const labels = boxes.map((b) => {
+        const l = form.querySelector(`label[for="${b.id}"]`);
+        return l ? l.textContent.trim() : '';
+      });
+      want.forEach((w) => { if (!labels.includes(w)) warns.push(`${name}:找不到「${w}」`); });
+      boxes.forEach((b, i) => {
+        const on = want.includes(labels[i]);
+        if (b.checked !== on) { b.checked = on; fire(b); }
+      });
+      filled += want.filter((w) => labels.includes(w)).length;
+    }
+    return { filled, warns };
+  }
+
+  // 讀出系統目前的值(比較用)
+  function systemValue(name) {
+    const form = $('#signForm');
+    if (!form) return '';
+    if (SELECTS.includes(name)) {
+      const sl = form.querySelector(`select[name="${name}"]`);
+      return sl && sl.value ? sl.options[sl.selectedIndex].text.trim() : '';
+    }
+    if (TEXTS.includes(name)) {
+      const i = form.querySelector(`input[name="${name}"]`);
+      return i ? i.value.trim() : '';
+    }
+    return [...form.querySelectorAll(`input[type=checkbox][name="${name}[]"]:checked`)]
+      .map((b) => { const l = form.querySelector(`label[for="${b.id}"]`); return l ? l.textContent.trim() : ''; })
+      .join('、');
+  }
+
+  // ---------- 備份與復原 ----------
+  // 每次填入前,先把這一頁「全部欄位」目前的內容備份起來(不管這次貼的是全部還是只有科目)
+  const BK_KEY = 'cf_subj_backups_v1';
+  const MAX_BK = 5;
+
+  function readPage() {
+    const form = $('#signForm');
+    const rec = {};
+    SELECTS.forEach((name) => {
+      const sl = form.querySelector(`select[name="${name}"]`);
+      rec[name] = sl && sl.value ? sl.options[sl.selectedIndex].text.trim() : '';
+    });
+    TEXTS.forEach((name) => {
+      const i = form.querySelector(`input[name="${name}"]`);
+      rec[name] = i ? i.value.trim() : '';
+    });
+    GROUPS.forEach((name) => {
+      rec[name] = [...form.querySelectorAll(`input[type=checkbox][name="${name}[]"]:checked`)]
+        .map((b) => { const l = form.querySelector(`label[for="${b.id}"]`); return l ? l.textContent.trim() : ''; })
+        .join(', ');
+    });
+    return rec;
+  }
+
+  function loadBk() {
+    try { return JSON.parse(localStorage.getItem(BK_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveBk(all) {
+    try { localStorage.setItem(BK_KEY, JSON.stringify(all)); }
+    catch (e) { log('⚠ 備份存不進瀏覽器(空間不足?),請先按「複製全部備份」另存', '#c60'); }
+  }
+  const fmtTime = (iso) => {
+    const d = new Date(iso);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  };
+
+  function backupNow(seat) {
+    const all = loadBk();
+    const list = all[seat] || [];
+    const rec = readPage();
+    if (list.length && JSON.stringify(list[list.length - 1].rec) === JSON.stringify(rec)) return; // 和上一份一樣就不重複備份
+    list.push({ t: new Date().toISOString(), rec });
+    while (list.length > MAX_BK + 1) list.splice(1, 1); // 永遠保留「最早」的一份 + 最近 5 份
+    all[seat] = list;
+    saveBk(all);
+    refreshBk();
+  }
+
+  function refreshBk() {
+    const sel = $('#cf-bk');
+    if (!sel) return;
+    const st = $('#student_id');
+    const opt = st.options[st.selectedIndex];
+    const list = opt ? (loadBk()[seatOf(opt)] || []) : [];
+    sel.innerHTML = '';
+    if (!list.length) {
+      const o = document.createElement('option');
+      o.value = ''; o.textContent = '(此座號尚無備份)';
+      sel.appendChild(o);
+      return;
+    }
+    list.forEach((b, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = fmtTime(b.t) + (i === 0 ? ' (最早)' : '');
+      sel.appendChild(o);
+    });
+    sel.value = String(list.length - 1);
+  }
+
+  async function restore(save) {
+    if (running) return;
+    const st = $('#student_id');
+    const opt = st.options[st.selectedIndex];
+    if (!opt) { log('請先點選一位學生', 'red'); return; }
+    const seat = seatOf(opt);
+    const b = (loadBk()[seat] || [])[parseInt($('#cf-bk').value, 10)];
+    if (!b) { log(`座號 ${seat}:沒有可復原的備份`, 'red'); return; }
+    try {
+      backupNow(seat); // 復原前先把目前狀態也備份,復原本身也能再復原
+      const r = fillForm(b.rec, { exact: true });
+      log(`座號 ${seat}:已復原到 ${fmtTime(b.t)} 的備份(${r.filled} 項有內容)`, 'green');
+      if (save) { await saveAndWait(); log(`座號 ${seat}:已儲存`, 'green'); }
+    } catch (e) { log(`座號 ${seat}:${e.message}`, 'red'); }
+  }
+
+  function copyAllBk() {
+    const all = loadBk();
+    const seats = Object.keys(all).map(Number).sort((a, b) => a - b);
+    if (!seats.length) { log('目前沒有任何備份', '#c60'); return; }
+    const clean = (v) => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
+    const lines = [['座號', '備份時間', ...COMPARE_FIELDS].join('\t')];
+    seats.forEach((seat) => all[seat].forEach((b) => {
+      lines.push([seat, fmtTime(b.t), ...COMPARE_FIELDS.map((f) => clean(b.rec[f]))].join('\t'));
+    }));
+    navigator.clipboard.writeText(lines.join('\n')).then(
+      () => log(`已複製 ${lines.length - 1} 份備份(同座號有多份時,貼回面板只會採用最後一列,請先刪掉不要的列)`, 'green'),
+      () => log('複製失敗,請確認瀏覽器允許剪貼簿', 'red')
+    );
+  }
+
+  let clearArmed = false;
+  function clearBk() {
+    if (!clearArmed) {
+      clearArmed = true;
+      $('#cf-bk-clear').textContent = '再按一次確認清除';
+      setTimeout(() => { clearArmed = false; $('#cf-bk-clear').textContent = '清除備份'; }, 4000);
+      return;
+    }
+    clearArmed = false;
+    $('#cf-bk-clear').textContent = '清除備份';
+    localStorage.removeItem(BK_KEY);
+    refreshBk();
+    log('已清除所有備份');
+  }
+
+  // ---------- 與頁面互動 ----------
+  function selectStudent(idx) {
+    const sel = $('#student_id');
+    sel.selectedIndex = idx;
+    if (W.jQuery) W.jQuery(sel).trigger('change');
+    else fire(sel);
+  }
+
+  async function waitForForm(studentId, timeout = 15000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeout) {
+      const el = $('#signForm input[name="student_id"]');
+      if (el && el.value === String(studentId) && $('#save-btn')) return;
+      await sleep(200);
+    }
+    throw new Error('等待學生資料載入逾時');
+  }
+
+  async function saveAndWait() {
+    const btn = $('#save-btn');
+    if (!btn) throw new Error('找不到儲存按鈕');
+    btn.click();
+    await sleep(1000);
+    for (let i = 0; i < 60; i++) {
+      if (!$('#myBox .waitMe_container')) break;
+      await sleep(250);
+    }
+    const dlg = $('.bootstrap-dialog.show, .bootstrap-dialog.in');
+    if (dlg) throw new Error('系統回報儲存錯誤:' + dlg.textContent.trim().replace(/\s+/g, ' ').slice(0, 80));
+  }
+
+  const seatOf = (opt) => parseInt(opt.text.trim(), 10);
+
+  // ---------- 介面 ----------
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;right:12px;bottom:12px;width:340px;z-index:99999;background:#fff;' +
+    'border:2px solid #3c8dbc;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.3);' +
+    'font:13px/1.5 sans-serif;color:#222;';
+  box.innerHTML = `
+    <div id="cf-head" style="background:#3c8dbc;color:#fff;padding:6px 10px;cursor:pointer;font-weight:bold;">
+      輔導資料自動填寫(科目分開版) v2.2 <span id="cf-toggle" style="float:right">▼</span></div>
+    <div id="cf-body" style="padding:8px 10px;">
+      <div style="margin-bottom:4px;">貼上 Google 試算表回覆(全選複製):</div>
+      <textarea id="cf-text" rows="3" style="width:100%;font-size:12px;" placeholder="在此貼上資料"></textarea>
+      <div style="margin:4px 0;">
+        <button id="cf-load" class="btn btn-xs btn-default">載入資料</button>
+        <button id="cf-add" class="btn btn-xs btn-default">加入資料(合併)</button>
+        <button id="cf-clear" class="btn btn-xs btn-default">清除資料</button>
+        <span id="cf-count" style="margin-left:6px;color:#666;"></span>
+      </div>
+      <div style="margin:4px 0;">
+        <label style="font-weight:normal;"><input type="checkbox" id="cf-use-base" checked> 填入基本資料</label>
+        採用: <select id="cf-base"><option>不限</option></select>
+      </div>
+      <div style="margin:4px 0;">
+        <label style="font-weight:normal;"><input type="checkbox" id="cf-use-obs" checked> 填入觀察項目</label>
+        採用: <select id="cf-obs"><option>不限</option></select>
+      </div>
+      <div style="margin:4px 0;">
+        <label style="font-weight:normal;"><input type="checkbox" id="cf-use-subj" checked> 填入喜愛、困難科目</label>
+      </div>
+      <div style="margin:4px 0;">
+        <button id="cf-q-all" class="btn btn-xs btn-default">全部都貼</button>
+        <button id="cf-q-subj" class="btn btn-xs btn-default">只貼科目</button>
+        <button id="cf-q-nosubj" class="btn btn-xs btn-default">不貼科目</button>
+      </div>
+      <div style="margin:6px 0;">
+        <button id="cf-fill" class="btn btn-xs btn-info">填入目前學生</button>
+        <button id="cf-fillsave" class="btn btn-xs btn-primary">填入並儲存</button>
+      </div>
+      <div style="margin:6px 0;">
+        <button id="cf-all" class="btn btn-xs btn-success">全班自動填入並儲存</button>
+        <button id="cf-stop" class="btn btn-xs btn-danger">停止</button>
+      </div>
+      <div style="margin:6px 0;">
+        <button id="cf-cmp" class="btn btn-xs btn-warning">比較目前學生</button>
+        <button id="cf-cmpall" class="btn btn-xs btn-warning">複製全班比較表</button>
+      </div>
+      <div style="margin:6px 0;border-top:1px solid #ddd;padding-top:4px;">備份(填入前自動備份整頁全部欄位):<br>
+        <select id="cf-bk" style="max-width:130px"></select>
+        <button id="cf-bk-restore" class="btn btn-xs btn-default">復原</button>
+        <button id="cf-bk-restore-save" class="btn btn-xs btn-default">復原並儲存</button><br>
+        <button id="cf-bk-copy" class="btn btn-xs btn-default">複製全部備份</button>
+        <button id="cf-bk-clear" class="btn btn-xs btn-default">清除備份</button>
+      </div>
+      <div id="cf-log" style="height:120px;overflow:auto;border:1px solid #ddd;padding:4px;font-size:12px;background:#fafafa;"></div>
+    </div>`;
+  document.body.appendChild(box);
+
+  const logEl = $('#cf-log');
+  function log(msg, color) {
+    const d = document.createElement('div');
+    d.textContent = msg;
+    if (color) d.style.color = color;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  const seatsLoaded = () => Object.keys(data.all).map(Number).sort((a, b) => a - b);
+  function updateCount() {
+    const n = seatsLoaded().length;
+    $('#cf-count').textContent = n ? `已載入 ${n} 位學生(${getSaved().length} 份資料)` : '尚未載入資料';
+  }
+
+  const setUse = (b, sj, o) => { $('#cf-use-base').checked = b; $('#cf-use-subj').checked = sj; $('#cf-use-obs').checked = o; };
+  $('#cf-q-all').addEventListener('click', () => setUse(true, true, true));
+  $('#cf-q-subj').addEventListener('click', () => setUse(false, true, false));
+  $('#cf-q-nosubj').addEventListener('click', () => setUse(true, false, true));
+
+  $('#cf-head').addEventListener('click', () => {
+    const b = $('#cf-body');
+    const hide = b.style.display !== 'none';
+    b.style.display = hide ? 'none' : 'block';
+    $('#cf-toggle').textContent = hide ? '▲' : '▼';
+  });
+
+  const allRoles = () => {
+    const out = [];
+    Object.values(data.all).forEach((r) => Object.keys(r).forEach((k) => { if (k && !out.includes(k)) out.push(k); }));
+    return out;
+  };
+  function refreshRoles() {
+    ['#cf-base', '#cf-obs'].forEach((id) => {
+      const sel = $(id);
+      const keep = sel.value;
+      sel.innerHTML = '';
+      ['不限', ...allRoles()].forEach((r) => { const o = document.createElement('option'); o.textContent = r; sel.appendChild(o); });
+      sel.value = [...sel.options].some((o) => o.text === keep) ? keep : '不限';
+    });
+  }
+
+  // 合併兩份資料(例如家長表單 + 孩子表單),依座號對在一起
+  function mergeData(a, b) {
+    const off = Math.max(0, ...Object.values(a.ord));
+    const all = {};
+    const ord = Object.assign({}, a.ord);
+    for (const seat in a.all) all[seat] = Object.assign({}, a.all[seat]);
+    for (const seat in b.all) {
+      all[seat] = all[seat] || {};
+      for (const role in b.all[seat]) {
+        let key = role;
+        while (key in all[seat]) key += '·2'; // 同座號同填寫者名稱撞名時,保留兩份
+        all[seat][key] = b.all[seat][role];
+        ord[seat + '|' + key] = (b.ord[seat + '|' + role] || 0) + off;
+      }
+    }
+    return { all, ord, cols: new Set([...a.cols, ...b.cols]), hasRole: a.hasRole || b.hasRole };
+  }
+
+  function getSaved() {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return [];
+    try { const j = JSON.parse(raw); return Array.isArray(j) ? j.map(String) : [String(j)]; } catch (e) { return [raw]; }
+  }
+
+  function loadAll(texts) {
+    try {
+      data = texts.map(buildRecords).reduce((x, y) => (x ? mergeData(x, y) : y), null);
+      localStorage.setItem(KEY, JSON.stringify(texts));
+      refreshRoles();
+      updateCount();
+      log(`載入完成:座號 ${seatsLoaded().join('、')}` + (texts.length > 1 ? `(已合併 ${texts.length} 份資料)` : ''), 'green');
+      const roleSet = allRoles();
+      if (data.hasRole) log(`填寫者:${roleSet.join('、') || '(無)'}`);
+      else log('提醒:找不到「填寫者」欄位,所有資料視為同一份', '#c60');
+    } catch (e) {
+      data = { all: {}, ord: {}, cols: new Set(), hasRole: false };
+      updateCount();
+      log('載入失敗:' + e.message, 'red');
+    }
+  }
+
+  $('#cf-load').addEventListener('click', () => {
+    const t = $('#cf-text').value;
+    if (!t.trim()) { log('請先貼上資料', 'red'); return; }
+    loadAll([t]);
+    $('#cf-text').value = '';
+  });
+
+  $('#cf-add').addEventListener('click', () => {
+    const t = $('#cf-text').value;
+    if (!t.trim()) { log('請先貼上要加入的資料', 'red'); return; }
+    if (!seatsLoaded().length) { log('還沒有載入過資料,請改按「載入資料」', 'red'); return; }
+    loadAll([...getSaved(), t]);
+    $('#cf-text').value = '';
+  });
+
+  $('#cf-clear').addEventListener('click', () => {
+    data = { all: {}, ord: {}, cols: new Set(), hasRole: false };
+    localStorage.removeItem(KEY);
+    refreshRoles();
+    updateCount();
+    log('已清除瀏覽器內儲存的資料');
+  });
+
+  // 文字框裡有貼上的資料卻還沒按「載入資料」時,自動先載入
+  function ensureLoaded() {
+    const t = $('#cf-text').value;
+    if (t.trim()) { loadAll([t]); $('#cf-text').value = ''; }
+    return seatsLoaded().length > 0;
+  }
+
+  async function single(save) {
+    if (running) return;
+    const sel = $('#student_id');
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt) { log('請先點選一位學生', 'red'); return; }
+    const seat = seatOf(opt);
+    if (!ensureLoaded()) { log('還沒有載入資料:請把「合併」分頁整張複製,貼進上方文字框,再按「載入資料」', 'red'); return; }
+    if (!data.all[seat]) { log(`座號 ${seat} 不在已載入的資料裡(已載入座號:${seatsLoaded().join('、')})`, 'red'); return; }
+    const rec = mergedRecord(seat);
+    if (!rec) { log(`座號 ${seat}:依目前的勾選與「採用」設定,沒有可填入的資料`, 'red'); return; }
+    try {
+      backupNow(seat);
+      const r = fillForm(rec);
+      log(`座號 ${seat}:已填入 ${r.filled} 項`, 'green');
+      r.warns.forEach((w) => log('  ⚠ ' + w, '#c60'));
+      if (save) { await saveAndWait(); log(`座號 ${seat}:已儲存`, 'green'); }
+    } catch (e) { log(`座號 ${seat}:${e.message}`, 'red'); }
+  }
+  $('#cf-fill').addEventListener('click', () => single(false));
+  $('#cf-fillsave').addEventListener('click', () => single(true));
+
+  $('#cf-stop').addEventListener('click', () => { stopFlag = true; log('已要求停止(目前這位完成後停下)'); });
+
+  $('#cf-all').addEventListener('click', async () => {
+    if (running) return;
+    if (!ensureLoaded()) { log('還沒有載入資料:請把「合併」分頁整張複製,貼進上方文字框,再按「載入資料」', 'red'); return; }
+    const sel = $('#student_id');
+    const total = sel.options.length;
+    const have = [...sel.options].filter((o) => mergedRecord(seatOf(o))).length;
+    const semSel = $('#signForm #semester_id');
+    const semText = semSel ? semSel.options[semSel.selectedIndex].text : '(未知)';
+    const parts = [];
+    if ($('#cf-use-base').checked) parts.push(`基本資料(${$('#cf-base').value})`);
+    if ($('#cf-use-obs').checked) parts.push(`觀察項目(${$('#cf-obs').value})`);
+    if ($('#cf-use-subj').checked) parts.push('喜愛、困難科目');
+    if (!parts.length) { log('請至少勾選一類要填入的資料', 'red'); return; }
+    const msg = `將對「${semText}」的 ${have} 位學生填入並儲存(班上共 ${total} 位)。\n` +
+      `填入:${parts.join('、')}\n已有的資料會被新資料覆蓋(沒回答的欄位會清空);貼上資料中沒有的座號不會動。\n確定開始?`;
+    if (!confirm(msg)) return;
+
+    running = true; stopFlag = false;
+    const next = $('#next-user');
+    const nextWas = next ? next.checked : false;
+    if (next) next.checked = false; // 避免與頁面內建的「儲存後換下一位」衝突
+    let ok = 0, skip = 0;
+
+    try {
+      for (let i = 0; i < total; i++) {
+        if (stopFlag) { log('已停止', '#c60'); break; }
+        const opt = sel.options[i];
+        const seat = seatOf(opt);
+        const rec = mergedRecord(seat);
+        if (!rec) { log(`座號 ${seat}:無資料,跳過`); skip++; continue; }
+        selectStudent(i);
+        await waitForForm(opt.value);
+        backupNow(seat);
+        const r = fillForm(rec);
+        await saveAndWait();
+        ok++;
+        log(`座號 ${seat}:已填入 ${r.filled} 項並儲存`, 'green');
+        r.warns.forEach((w) => log('  ⚠ ' + w, '#c60'));
+      }
+      log(`完成:儲存 ${ok} 位,跳過 ${skip} 位`, 'blue');
+    } catch (e) {
+      log('中止:' + e.message, 'red');
+    } finally {
+      if (next) next.checked = nextWas;
+      running = false;
+    }
+  });
+
+  // ---------- 比較功能 ----------
+  function showCompare() {
+    const sel = $('#student_id');
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt) { log('請先點選一位學生', 'red'); return; }
+    const seat = seatOf(opt);
+    const roles = data.all[seat];
+    if (!roles) { log(`座號 ${seat}:沒有表單資料可比較`, 'red'); return; }
+    if (!$('#signForm')) { log('表單尚未載入', 'red'); return; }
+    const cols = Object.keys(roles).sort((x, y) => (data.ord[seat + '|' + x] || 0) - (data.ord[seat + '|' + y] || 0));
+    const heads = cols.map((c) => c || '表單').concat(['系統現有']);
+
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100000;display:flex;align-items:center;justify-content:center;';
+    const panel = document.createElement('div');
+    panel.style.cssText = 'background:#fff;border-radius:6px;max-width:92vw;max-height:86vh;overflow:auto;padding:12px 16px;font:13px/1.5 sans-serif;';
+    const title = document.createElement('div');
+    title.style.cssText = 'font-weight:bold;font-size:15px;margin-bottom:8px;';
+    title.textContent = `座號 ${seat} 比較(黃底 = 各填寫者與系統看法不同)`;
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn btn-xs btn-default';
+    closeBtn.style.cssText = 'float:right;';
+    closeBtn.textContent = '關閉';
+    closeBtn.addEventListener('click', () => overlay.remove());
+    title.appendChild(closeBtn);
+    panel.appendChild(title);
+
+    const table = document.createElement('table');
+    table.style.cssText = 'border-collapse:collapse;';
+    const addRow = (cells, bg, bold) => {
+      const tr = document.createElement('tr');
+      cells.forEach((t) => {
+        const td = document.createElement('td');
+        td.textContent = t;
+        td.style.cssText = 'border:1px solid #ccc;padding:3px 8px;vertical-align:top;' + (bold ? 'font-weight:bold;background:#eef;' : '') + (bg ? `background:${bg};` : '');
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    };
+    addRow(['項目', ...heads], null, true);
+    let shown = 0;
+    for (const f of COMPARE_FIELDS) {
+      const vals = cols.map((c) => normMulti((roles[c] || {})[f] || ''));
+      vals.push(normMulti(systemValue(f)));
+      const nonEmpty = vals.filter(Boolean);
+      if (!nonEmpty.length) continue;
+      addRow([f, ...vals], new Set(nonEmpty).size > 1 ? '#fff3b0' : null);
+      shown++;
+    }
+    if (!shown) addRow(['(沒有任何資料)']);
+    panel.appendChild(table);
+    overlay.appendChild(panel);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
+  }
+  $('#cf-cmp').addEventListener('click', showCompare);
+
+  function copyCompareAll() {
+    const rolesAll = allRoles();
+    if (!rolesAll.length) { log('資料中沒有「填寫者」欄位,無法比較', 'red'); return; }
+    const lines = [['座號', '項目', ...rolesAll, '有差異'].join('\t')];
+    for (const seat of seatsLoaded()) {
+      const roles = data.all[seat];
+      for (const f of COMPARE_FIELDS) {
+        const vals = rolesAll.map((r) => normMulti((roles[r] || {})[f] || ''));
+        const nonEmpty = vals.filter(Boolean);
+        if (nonEmpty.length < 2) continue; // 至少兩位填寫者都有答才比較
+        lines.push([seat, f, ...vals, new Set(nonEmpty).size > 1 ? '是' : '否'].join('\t'));
+      }
+    }
+    if (lines.length === 1) { log('沒有至少兩位填寫者都回答的項目', '#c60'); return; }
+    navigator.clipboard.writeText(lines.join('\n')).then(
+      () => log(`已複製 ${lines.length - 1} 列比較結果,可貼到試算表`, 'green'),
+      () => log('複製失敗,請確認瀏覽器允許剪貼簿', 'red')
+    );
+  }
+  $('#cf-cmpall').addEventListener('click', copyCompareAll);
+
+  // 還原上次貼上的資料
+  const savedTexts = getSaved();
+  if (savedTexts.length) loadAll(savedTexts); else updateCount();
+  $('#cf-bk-restore').addEventListener('click', () => restore(false));
+  $('#cf-bk-restore-save').addEventListener('click', () => restore(true));
+  $('#cf-bk-copy').addEventListener('click', copyAllBk);
+  $('#cf-bk-clear').addEventListener('click', clearBk);
+  $('#student_id').addEventListener('change', () => setTimeout(refreshBk, 300));
+  refreshBk();
+  console.log('[輔導自動填寫] 面板已建立');
+  }
+})();
+</script>
+<script type="text/plain" id="src-gs">/**
+ * 一鍵建立「學期學生輔導記錄」三份 Google 表單(科目分開版),回覆自動合併在同一份試算表:
+ *   1. 家長表單(要登入 Google):家庭狀況、才能興趣、行為觀察(不含喜愛科目、困難科目)
+ *   2. 家長備用表單(免登入):內容相同,多一題「驗證碼」,靠專屬連結把關,給沒有 Google 帳號的家長
+ *   3. 孩子表單:座號、喜愛科目、困難科目
+ * 回覆試算表分頁:「合併」(依座號合成一列一個學生,全選複製貼進面板)、「專屬連結」(每位學生的連結)、
+ *   「家長回覆」「家長備用回覆」「孩子回覆」
+ * 使用方式:script.google.com → 新增專案 → 貼上本程式碼 → 修改 CLASS_SIZE → 執行 createAllForms(只要執行一次)
+ * 執行後到「執行記錄」查看兩份表單的編輯網址、填寫網址與回覆試算表網址。
+ * 其他函式:runTest(發出前送測試回覆)、clearTestResponses(清掉測試回覆,正式收件後不要再執行)、
+ *           closeForms(收齊後關閉兩份表單)、reopenForms(重新開放)
+ */
+
+// ★ 請改成全班最後一號座號
+const CLASS_SIZE = 30;
+
+const FORM_TITLE = '學期學生輔導記錄調查表（家長填）';
+const STUDENT_FORM_TITLE = '喜愛科目與困難科目（孩子填）';
+
+// 是否要求填寫者登入 Google(收集已驗證的電子郵件、限填一次、不可修改)
+const REQUIRE_SIGNIN_PARENT = true;   // 家長表單要求登入 Google(另建一份免登入的「備用表單」,用專屬連結＋驗證碼把關)
+const REQUIRE_SIGNIN_STUDENT = true;
+
+// 自動關閉表單的時間(台灣時間,格式 YYYY-MM-DD HH:mm);改好後執行 scheduleClose
+const AUTO_CLOSE_AT = '2027-01-08 18:00';
+const FORM_DESC =
+  '親愛的家長您好：\n' +
+  '為配合校務系統更新本學期的學生輔導紀錄，需請您協助填報孩子近期的狀況。' +
+  '各項觀察指標請依孩子近期的平時表現勾選。' +
+  '感謝您的配合與協助。';
+
+const SUBJECTS = ['國語文', '本土語文', '新住民語文', '英語文', '數學', '自然科學', '社會',
+  '健康與體育', '藝術', '音樂', '生活課程', '綜合活動'];
+
+// ---------- 小工具 ----------
+// 除簡答題外,所有題目一律必填
+function addDropdown(form, title, choices) {
+  form.addListItem().setTitle(title).setChoiceValues(choices).setRequired(true);
+}
+
+function addRadio(form, title, choices) {
+  form.addMultipleChoiceItem().setTitle(title).setChoiceValues(choices).setRequired(true);
+}
+
+function addCheckbox(form, title, choices) {
+  form.addCheckboxItem().setTitle(title).setChoiceValues(choices).setRequired(true);
+}
+
+// 核取方塊,最多只能選 max 個
+function addCheckboxMax(form, title, choices, max) {
+  const item = form.addCheckboxItem().setTitle(title).setChoiceValues(choices).setRequired(true);
+  item.setValidation(FormApp.createCheckboxValidation()
+    .setHelpText('最多只能選 ' + max + ' 個')
+    .requireSelectAtMost(max)
+    .build());
+  return item;
+}
+
+// 表單設定(每一項各自 try,失敗不會中斷,請到表單「設定」頁面再確認一次)
+function applySettings_(form, requireSignIn, limitOne) {
+  const set = function (name, fn) {
+    try { fn(); } catch (e) { Logger.log('⚠ 設定「' + name + '」失敗,請到表單設定手動確認:' + e.message); }
+  };
+  set('顯示進度列', function () { form.setProgressBar(true); });
+  set('不打亂題目順序', function () { form.setShuffleQuestions(false); });
+  set('不允許修改回覆', function () { form.setAllowResponseEdits(false); });
+  set('不公開結果摘要', function () { form.setPublishingSummary(false); });
+  set('不顯示再填一次連結', function () { form.setShowLinkToRespondAgain(false); });
+  if (requireSignIn) {
+    set('收集已驗證的電子郵件', function () {
+      // 填寫的人只要勾選同意,不用自己打 email(「已驗證」);新版 Apps Script 才有這個設定
+      let ok = false;
+      try {
+        if (FormApp.EmailCollectionType && typeof form.setEmailCollectionType === 'function') {
+          form.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED);
+          ok = true;
+        }
+      } catch (e) { /* 改用舊方法 */ }
+      if (!ok) {
+        form.setCollectEmail(true);
+        Logger.log('⚠ 無法直接設成「已驗證」,請到「' + form.getTitle() + '」的 設定 → 回覆 → 收集電子郵件地址,手動改選「已驗證」。');
+      }
+    });
+    set(limitOne ? '限填一次' : '不限填一次', function () { form.setLimitOneResponsePerUser(!!limitOne); });
+  } else {
+    set('不收集電子郵件', function () { form.setCollectEmail(false); });
+    // 學校(Google Workspace)帳號建的表單預設只有校內帳號能填,免登入的備用表單要解除這個限制
+    set('不限制只有學校帳號能填', function () { form.setRequireLogin(false); });
+  }
+}
+
+function addShortText(form, title, required, help) {
+  const item = form.addTextItem().setTitle(title).setRequired(!!required);
+  if (help) item.setHelpText(help);
+}
+
+// ---------- 主程式 ----------
+// requireSignIn:是否要求登入;withCode:是否加「驗證碼」題(免登入的備用表單才需要)
+function buildParentForm(requireSignIn, withCode, title) {
+  const form = FormApp.create(title);
+  form.setDescription(FORM_DESC);
+  form.setCollectEmail(false);
+  form.setShowLinkToRespondAgain(false);
+  form.setConfirmationMessage('已收到，感謝您的配合與協助！');
+
+  // ===== 第 1 段:基本資料 =====
+  const seats = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) seats.push(String(i));
+  addDropdown(form, '座號', seats);
+  addShortText(form, '學生姓名', true, '請輸入孩子的姓名');
+  addRadio(form, '填寫者', ['爸爸', '媽媽', '爺爺', '奶奶', '其他']);
+  if (withCode) addShortText(form, '驗證碼', true, '請使用老師傳給您的專屬連結開啟，這一格會自動填好，請不要修改。');
+
+  // ===== 第 2 段:家庭狀況 =====
+  form.addPageBreakItem().setTitle('家庭狀況');
+
+  addDropdown(form, '父母關係',
+    ['同住', '分住', '分居', '離婚', '父亡', '母亡', '父母雙亡', '父不詳', '母不詳', '其他']);
+  addDropdown(form, '家庭類型', ['雙親', '單親', '失親']);
+  addDropdown(form, '家庭氣氛', ['很和諧', '和諧', '普通', '不和諧', '很不和諧']);
+
+  const parenting = ['關懷管教', '開明管教', '權威管教', '自主發展', '較少陪伴'];
+  addDropdown(form, '父管教方式', parenting);
+  addDropdown(form, '母管教方式', parenting);
+  addDropdown(form, '經濟狀況', ['富裕', '小康', '清寒', '貧困']);
+
+  addCheckbox(form, '居住情形（可複選）',
+    ['與父親同住', '與母親同住', '與祖父同住', '與祖母同住', '與其他親戚同住', '寄住友人家', '獨居(含租房居住)']);
+  addShortText(form, '居住情形_其他', false, '選填:若有上述未列出的居住情形,請在此說明');
+
+  // ===== 第 3 段:學習與興趣、觀察項目 =====
+  form.addPageBreakItem().setTitle('學習與興趣');
+
+
+  addCheckbox(form, '特殊才能（可複選）',
+    ['無', '球類', '田徑', '游泳', '武術', '美術', '樂器演奏', '歌唱', '工藝', '家事', '演說', '寫作',
+      '舞蹈', '戲劇', '書法', '珠算', '領導', '英打', '中打', '外語', '電腦']);
+  addShortText(form, '特殊才能_自填', false, '選填:上述未列出的才能');
+
+  addCheckbox(form, '興趣（可複選）',
+    ['電視電影', '閱讀', '登山', '露營', '旅行郊遊', '美術', '划船游泳', '釣魚', '國術', '樂器演奏', '歌唱',
+      '音樂欣賞', '舞蹈', '繪畫', '集郵', '打球', '編織', '下棋', '養小動物', '作物栽培', '電腦']);
+  addShortText(form, '興趣_自填', false, '選填:上述未列出的興趣');
+
+  // 觀察項目
+  form.addPageBreakItem()
+    .setTitle('行為觀察（一）')
+    .setHelpText('請依平常的樣子勾選，沒有標準答案。');
+
+  addCheckbox(form, '生活習慣（可複選）',
+    ['整潔', '勤勞', '節儉', '作息有規律', '骯髒', '懶惰', '浪費', '作息無規律']);
+  addCheckbox(form, '人際關係（可複選）',
+    ['和氣', '合群', '活潑', '信賴他人', '好爭吵', '自我中心', '冷漠', '不合群']);
+  addCheckbox(form, '外向行為（可複選）',
+    ['領導力強', '健談', '慷慨', '熱心公務', '欺侮同學', '常講粗話', '好遊蕩', '愛唱反調']);
+  addCheckbox(form, '內向行為（可複選）',
+    ['謹慎', '文靜', '自信', '情緒穩定', '畏縮', '過分沈默', '過分依賴', '多愁善感']);
+  form.addPageBreakItem()
+    .setTitle('行為觀察（二）')
+    .setHelpText('請依平常的樣子勾選，沒有標準答案。');
+
+  addCheckbox(form, '學習行為（可複選）',
+    ['專心', '積極努力', '有恆心', '沈思好問', '分心', '被動馬虎', '半途而廢', '偏心某科']);
+  addCheckbox(form, '不良習慣（可複選）',
+    ['無', '發怪聲', '作弄他人', '吃指頭', '咬筆', '沉迷不良書刊', '沉迷電動玩具', '上課吃東西', '說謊', '吸煙', '吸毒']);
+  addCheckbox(form, '焦慮行為（可複選）',
+    ['無', '表情緊張', '發抖', '胸痛', '坐立不安', '玩弄東西', '肚子痛', '頭痛', '思考障礙']);
+
+  applySettings_(form, requireSignIn, false); // 家長可補填更正,同座號取最新一筆
+  return form;
+}
+
+function buildStudentForm() {
+  const form = FormApp.create(STUDENT_FORM_TITLE);
+  form.setDescription('請依自己的想法勾選，沒有標準答案。');
+  form.setCollectEmail(false);
+  form.setShowLinkToRespondAgain(false);
+  form.setConfirmationMessage('已送出，謝謝你！');
+
+  const seats = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) seats.push(String(i));
+  addDropdown(form, '座號', seats);
+  addShortText(form, '學生姓名', true, '請輸入自己的姓名');
+  addCheckboxMax(form, '喜愛科目（可複選，最多選三個）', SUBJECTS, 3);
+  addCheckboxMax(form, '困難科目（可複選，最多選三個）', ['無'].concat(SUBJECTS), 3)
+    .setHelpText('如果沒有覺得困難的科目，請只選「無」，不要再選其他。');
+
+  applySettings_(form, REQUIRE_SIGNIN_STUDENT, true);
+  return form;
+}
+
+// ---------- 回覆試算表(合併用) ----------
+// 回覆分頁欄位:A=時間戳記;有「收集電子郵件」時 B=電子郵件地址;之後依序是表單題目(分頁符號不算)
+function titles_(form) {
+  const cols = ['時間戳記'];
+  if (form.collectsEmail()) cols.push('電子郵件地址');
+  form.getItems()
+    .filter(function (it) { return it.getType() !== FormApp.ItemType.PAGE_BREAK; })
+    .forEach(function (it) { cols.push(it.getTitle()); });
+  return cols;
+}
+
+function colLetter_(n) {
+  let s = '';
+  while (n > 0) {
+    const m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+// 把表單連到試算表,找出新增的分頁並改名
+function linkForm_(ss, form, name) {
+  const id = ss.getId();
+  const before = SpreadsheetApp.openById(id).getSheets().map(function (s) { return s.getSheetId(); });
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, id);
+  let sheet = null;
+  for (let i = 0; i < 8 && !sheet; i++) {
+    SpreadsheetApp.flush();
+    Utilities.sleep(1000);
+    sheet = SpreadsheetApp.openById(id).getSheets()
+      .find(function (s) { return before.indexOf(s.getSheetId()) < 0; }) || null;
+  }
+  if (!sheet) throw new Error('找不到「' + name + '」分頁,請刪除剛建立的檔案後重新執行');
+  sheet.setName(name);
+  return sheet;
+}
+
+// 「專屬連結」分頁排列:A 通知文字、B 座號、C 驗證碼、D 登入版連結、E 備用連結(免登入)、F 備註
+// 通知文字:一對一傳給家長,只放備用連結(免登入),複製後直接貼到 LINE 或聯絡簿
+function noticeFormula_(row) {
+  return '="親愛的家長您好："&CHAR(10)&"請協助填寫【"&B' + row + '&"號】孩子的輔導資料，連結如下："&CHAR(10)&E' + row +
+    '&CHAR(10)&"請直接點連結開啟，座號與驗證碼已自動填好，請勿修改。"&CHAR(10)&"感謝您的配合與協助。"';
+}
+
+function formatLinksSheet_(sheet) {
+  sheet.setColumnWidth(1, 560);
+  sheet.getRange(2, 1, CLASS_SIZE, 1).setWrap(true).setFontFamily('Iansui').setFontSize(18).setVerticalAlignment('top');
+}
+
+// 「專屬連結」分頁:每位學生兩條家長連結(登入版只預填座號;備用版預填座號＋驗證碼)
+function buildLinksSheet_(ss, parent, backup) {
+  const sheet = ss.insertSheet('專屬連結', 1);
+  const find = function (form, title) {
+    return form.getItems().filter(function (it) { return it.getTitle() === title; })[0];
+  };
+  const pSeat = find(parent, '座號').asListItem();
+  const bSeat = find(backup, '座號').asListItem();
+  const bCode = find(backup, '驗證碼').asTextItem();
+  const rows = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const loginUrl = parent.createResponse()
+      .withItemResponse(pSeat.createResponse(String(i)))
+      .toPrefilledUrl();
+    const backupUrl = backup.createResponse()
+      .withItemResponse(bSeat.createResponse(String(i)))
+      .withItemResponse(bCode.createResponse(code))
+      .toPrefilledUrl();
+    rows.push([i, code, loginUrl, backupUrl, '']);
+  }
+  sheet.getRange(1, 1, 1, 6)
+    .setValues([['通知文字(複製後貼到 LINE 或聯絡簿)', '座號', '驗證碼', '登入版連結(有 Google 帳號)', '備用連結(免登入)', '備註(例如家長稱呼)']])
+    .setFontWeight('bold');
+  sheet.getRange(2, 2, rows.length, 5).setValues(rows);
+  const notices = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) notices.push([noticeFormula_(i + 1)]);
+  sheet.getRange(2, 1, CLASS_SIZE, 1).setFormulas(notices);
+  formatLinksSheet_(sheet);
+  sheet.setFrozenRows(1);
+}
+
+// 「合併」分頁:一列一位學生(座號 1 ~ CLASS_SIZE),各欄用公式取該座號「最新一筆」回覆
+// 家長資料:先用登入版的回覆,沒有才用備用版(座號＋驗證碼都相符才採用)
+function buildMergeSheet_(sheet, parent, backup, student) {
+  const pT = titles_(parent);
+  const bT = titles_(backup);
+  const sT = titles_(student);
+  const LAST = 1000;
+  const cond = function (tab, titles, row) {
+    const seatCol = colLetter_(titles.indexOf('座號') + 1);
+    let c = '((\'' + tab + '\'!$' + seatCol + '$1:$' + seatCol + '$' + LAST + '&"")=($B' + row + '&""))';
+    if (titles.indexOf('驗證碼') >= 0) {
+      const codeCol = colLetter_(titles.indexOf('驗證碼') + 1);
+      c += '*((\'' + tab + '\'!$' + codeCol + '$1:$' + codeCol + '$' + LAST + '&"")=(\'專屬連結\'!$C' + row + '&""))';
+    }
+    return c;
+  };
+  // 取最新一筆:FILTER 篩出符合的列,再取最後一列(範圍從第 1 列起,表單插入新回覆時範圍會自動跟著擴大)
+  const look = function (tab, titles, field, row) {
+    const valCol = colLetter_(titles.indexOf(field) + 1);
+    const vr = '\'' + tab + '\'!' + valCol + '$1:' + valCol + '$' + LAST;
+    const c = titles.indexOf('驗證碼') >= 0 ? '(' + cond(tab, titles, row) + '=1)' : cond(tab, titles, row);
+    return 'INDEX(FILTER(' + vr + ',' + c + '),ROWS(FILTER(' + vr + ',' + c + ')))&""';
+  };
+  const seen = function (tab, titles, row) {
+    return 'SUMPRODUCT(--(' + cond(tab, titles, row) + '))>0';
+  };
+  const lookP = function (field, row, last) {
+    return 'IFERROR(' + look('家長回覆', pT, field, row) + ',IFERROR(' + look('家長備用回覆', bT, field, row) + ',' + (last || '""') + '))';
+  };
+
+  const base = ['座號', '學生姓名', '填寫者'];
+  const skip = ['時間戳記', '電子郵件地址', '驗證碼'];
+  const parentFields = pT.filter(function (t) { return base.indexOf(t) < 0 && skip.indexOf(t) < 0; });
+  const studentFields = sT.filter(function (t) { return t !== '座號' && t !== '學生姓名' && skip.indexOf(t) < 0; });
+  const accounts = [];
+  if (pT.indexOf('電子郵件地址') >= 0) accounts.push({ h: '家長填寫帳號', tab: '家長回覆', t: pT });
+  if (sT.indexOf('電子郵件地址') >= 0) accounts.push({ h: '孩子填寫帳號', tab: '孩子回覆', t: sT });
+
+  const headers = ['完成進度'].concat(base, parentFields, studentFields, accounts.map(function (a) { return a.h; }), ['回覆狀態', '提醒']);
+  const colOf = function (prefix) {
+    const k = headers.findIndex(function (h) { return h.indexOf(prefix) === 0; });
+    return k < 0 ? null : colLetter_(k + 1);
+  };
+  const statusCol = colOf('回覆狀態');
+  const zeroCols = ['困難科目', '特殊才能', '不良習慣', '焦慮行為']
+    .map(function (p) { const c = colOf(p); return c ? { name: p, col: c } : null; })
+    .filter(function (z) { return z; });
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+  sheet.setFrozenRows(1);
+
+  const bSeat = colLetter_(bT.indexOf('座號') + 1);
+  const bCode = colLetter_(bT.indexOf('驗證碼') + 1);
+  const seats = [];
+  const formulas = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) {
+    const row = i + 1;
+    seats.push([i]);
+    const f = [];
+    f.push('=' + lookP('學生姓名', row, 'IFERROR(' + look('孩子回覆', sT, '學生姓名', row) + ',"")'));
+    f.push('=' + lookP('填寫者', row));
+    parentFields.forEach(function (t) { f.push('=' + lookP(t, row)); });
+    studentFields.forEach(function (t) { f.push('=IFERROR(' + look('孩子回覆', sT, t, row) + ',"")'); });
+    accounts.forEach(function (a) { f.push('=IFERROR(' + look(a.tab, a.t, '電子郵件地址', row) + ',"")'); });
+    f.push('=IF(' + seen('家長回覆', pT, row) + ',"家長✔",IF(' + seen('家長備用回覆', bT, row) + ',"家長✔(備用)","家長✘"))&" "&IF(' + seen('孩子回覆', sT, row) + ',"孩子✔","孩子✘")');
+    // 提醒:備用表單驗證碼不符;有「無」選項的題目,選了「無」又選別的
+    const bad = 'SUMPRODUCT(((\'家長備用回覆\'!$' + bSeat + '$1:$' + bSeat + '$' + LAST + '&"")=($B' + row + '&""))*((\'家長備用回覆\'!$' + bCode + '$1:$' + bCode + '$' + LAST + '&"")<>(\'專屬連結\'!$C' + row + '&"")))';
+    const parts = ['IF(' + bad + '>0,"⚠備用表單有"&' + bad + '&"筆驗證碼不符(已略過) ","")'];
+    zeroCols.forEach(function (z) {
+      const c = z.col + row;
+      parts.push('IF(AND(ISNUMBER(SEARCH("無",' + c + ')),LEN(' + c + ')>1),"ℹ' + z.name + '同時選了無和其他，貼上時會自動去掉無 ","")');
+    });
+    f.push('=' + parts.join('&'));
+    formulas.push(f);
+  }
+  sheet.getRange(2, 2, CLASS_SIZE, 1).setValues(seats);
+  sheet.getRange(2, 3, CLASS_SIZE, headers.length - 2).setFormulas(formulas);
+
+  // 第一欄「完成進度」:已填人數與未填座號名單(黃底、大字、Iansui 字型、欄寬加寬)
+  const st = '$' + statusCol + '$2:$' + statusCol + '$' + (CLASS_SIZE + 1);
+  const sn = '$B$2:$B$' + (CLASS_SIZE + 1);
+  const missing = function (label, test, pattern) {
+    return '=IF(COUNTIF(' + st + ',"' + pattern + '")=0,"' + label + '未填座號:無","' + label + '未填座號:"&ARRAYFORMULA(TEXTJOIN("、",TRUE,IF(' + test + ',' + sn + ',""))))';
+  };
+  const prog = [
+    ['="家長已填 "&COUNTIF(' + st + ',"家長✔*")&"／共 ' + CLASS_SIZE + ' 位"'],
+    ['="孩子已填 "&COUNTIF(' + st + ',"*孩子✔")&"／共 ' + CLASS_SIZE + ' 位"'],
+    [missing('家長', 'LEFT(' + st + ',3)="家長✘"', '家長✘*')],
+    [missing('孩子', 'RIGHT(' + st + ',3)="孩子✘"', '*孩子✘')]
+  ];
+  sheet.getRange(2, 1, 4, 1).setFormulas(prog)
+    .setBackground('#FFFF00').setFontFamily('Iansui').setFontSize(22).setWrap(true).setVerticalAlignment('middle');
+  sheet.setColumnWidth(1, 560);
+}
+
+// 一次建立三份表單 + 一份回覆試算表(只要執行這個,且只執行一次)
+function createAllForms() {
+  const parent = buildParentForm(REQUIRE_SIGNIN_PARENT, false, FORM_TITLE);
+  const backup = buildParentForm(false, true, FORM_TITLE + '（備用，免登入）');
+  const student = buildStudentForm();
+
+  const ss = SpreadsheetApp.create('學期輔導記錄回覆（家長＋孩子）');
+  const mergeSheet = ss.getSheets()[0];
+  mergeSheet.setName('合併');
+
+  linkForm_(ss, parent, '家長回覆');
+  linkForm_(ss, backup, '家長備用回覆');
+  linkForm_(ss, student, '孩子回覆');
+
+  const ss2 = SpreadsheetApp.openById(ss.getId());
+  buildLinksSheet_(ss2, parent, backup);
+  buildMergeSheet_(ss2.getSheetByName('合併'), parent, backup, student);
+  ss2.setActiveSheet(ss2.getSheetByName('合併'));
+  ss2.moveActiveSheet(1);
+
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty('FORM_IDS', JSON.stringify([parent.getId(), backup.getId(), student.getId()]));
+  props.setProperty('SS_ID', ss.getId());
+
+  Logger.log('【家長表單(登入版)】編輯網址:' + parent.getEditUrl());
+  Logger.log('【家長表單(登入版)】填寫網址:' + parent.getPublishedUrl());
+  Logger.log('【家長表單(備用,免登入)】編輯網址:' + backup.getEditUrl());
+  Logger.log('【家長表單(備用,免登入)】填寫網址:' + backup.getPublishedUrl());
+  Logger.log('【孩子表單】編輯網址:' + student.getEditUrl());
+  Logger.log('【孩子表單】填寫網址:' + student.getPublishedUrl());
+  Logger.log('【回覆試算表】' + ss.getUrl() + '(「合併」分頁貼進面板;「專屬連結」分頁把連結傳給各家長)');
+  Logger.log('請到【家長表單(登入版)】與【孩子表單】的 設定 → 回覆 確認:收集電子郵件地址=已驗證、傳送回覆副本給填寫者=關閉。');
+}
+
+// ---------- 發出前測試、收齊後關閉 ----------
+function formIds_() {
+  return JSON.parse(PropertiesService.getScriptProperties().getProperty('FORM_IDS') || '[]');
+}
+
+// 每題自動填第一個選項(文字題填「測試」,可用 overrides 指定)並送出
+function submitTest_(form, overrides) {
+  const resp = form.createResponse();
+  form.getItems().forEach(function (it) {
+    const t = it.getType();
+    if (t === FormApp.ItemType.LIST) {
+      resp.withItemResponse(it.asListItem().createResponse(it.asListItem().getChoices()[0].getValue()));
+    } else if (t === FormApp.ItemType.MULTIPLE_CHOICE) {
+      resp.withItemResponse(it.asMultipleChoiceItem().createResponse(it.asMultipleChoiceItem().getChoices()[0].getValue()));
+    } else if (t === FormApp.ItemType.CHECKBOX) {
+      resp.withItemResponse(it.asCheckboxItem().createResponse([it.asCheckboxItem().getChoices()[0].getValue()]));
+    } else if (t === FormApp.ItemType.TEXT) {
+      const ov = overrides && overrides[it.getTitle()];
+      resp.withItemResponse(it.asTextItem().createResponse(ov !== undefined ? String(ov) : '測試'));
+    }
+  });
+  resp.submit();
+}
+
+// 發出前測試:程式只能替「免登入」的表單送測試回覆;要求登入的表單請自己用瀏覽器填一筆(座號選 1)
+function runTest() {
+  const ids = formIds_();
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
+  const code = ss.getSheetByName('專屬連結').getRange('C2').getValue(); // 座號 1 的驗證碼
+  const jobs = [
+    { name: '家長表單(登入版)', id: ids[0], ov: {} },
+    { name: '家長表單(備用,免登入)', id: ids[1], ov: { '驗證碼': code } },
+    { name: '孩子表單', id: ids[2], ov: {} }
+  ];
+  const manual = [];
+  jobs.forEach(function (j) {
+    try {
+      submitTest_(FormApp.openById(j.id), j.ov);
+      Logger.log('✔ 已送出測試回覆:' + j.name);
+    } catch (e) {
+      manual.push(j.name);
+      Logger.log('✘ ' + j.name + ' 無法用程式送出(要求登入的表單屬正常):' + e.message);
+    }
+  });
+  if (manual.length) {
+    Logger.log('請自己用瀏覽器各填一筆(座號選 1):' + manual.join('、') +
+      '。家長登入版可用「專屬連結」分頁座號 1 的登入版連結。');
+  }
+  Logger.log('填完後請到回覆試算表「合併」分頁確認,確認後執行 clearTestResponses。');
+}
+
+// 清掉測試回覆。已有正式回覆(任一表單超過 1 筆)時會自動停止,避免誤刪
+function clearTestResponses() {
+  const forms = formIds_().map(function (id) { return FormApp.openById(id); });
+  forms.forEach(function (f) {
+    if (f.getResponses().length > 1) throw new Error('「' + f.getTitle() + '」已有超過 1 筆回覆,疑似正式回覆,已停止清除。');
+  });
+  forms.forEach(function (f) { f.deleteAllResponses(); });
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
+  ['家長回覆', '家長備用回覆', '孩子回覆'].forEach(function (name) {
+    const sh = ss.getSheetByName(name);
+    if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();
+  });
+  Logger.log('已清除測試回覆,可以把填寫網址發出去了。');
+}
+
+// 收齊後關閉三份表單,避免貼上系統後還有人更改
+function closeForms() {
+  formIds_().forEach(function (id) {
+    const f = FormApp.openById(id);
+    f.setAcceptingResponses(false);
+    f.setCustomClosedFormMessage('本表單已停止收件，謝謝您的配合。');
+  });
+  Logger.log('已關閉所有表單。');
+}
+
+function reopenForms() {
+  formIds_().forEach(function (id) { FormApp.openById(id).setAcceptingResponses(true); });
+  Logger.log('已重新開放所有表單。');
+}
+
+// ---------- 合併分頁沒資料時:診斷 ----------
+// 檢查分頁名稱、各回覆分頁的筆數與欄位位置,並用「沒有 IFERROR」的公式試算,找出真正的原因
+function diagnoseMerge() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
+  const ids = formIds_();
+  Logger.log('試算表:' + ss.getUrl());
+  Logger.log('分頁:' + ss.getSheets().map(function (s) { return s.getName(); }).join(' | '));
+  const tabs = [['家長回覆', ids[0]], ['家長備用回覆', ids[1]], ['孩子回覆', ids[2]]];
+  const tmp = ss.getSheetByName('診斷') || ss.insertSheet('診斷');
+  tabs.forEach(function (t, k) {
+    const name = t[0];
+    const sh = ss.getSheetByName(name);
+    if (!sh) { Logger.log('✘ 找不到分頁「' + name + '」,合併公式會因此全部變空白'); return; }
+    const n = Math.max(0, sh.getLastRow() - 1);
+    const width = Math.min(Math.max(sh.getLastColumn(), 1), 8);
+    Logger.log('✔「' + name + '」共 ' + n + ' 筆回覆');
+    Logger.log('  標題列(前 8 欄):' + sh.getRange(1, 1, 1, width).getDisplayValues()[0].join(' | '));
+    if (n > 0) Logger.log('  第一筆:' + sh.getRange(2, 1, 1, width).getDisplayValues()[0].join(' | '));
+    const titles = titles_(FormApp.openById(t[1]));
+    const seatCol = colLetter_(titles.indexOf('座號') + 1);
+    Logger.log('  程式預期「座號」在第 ' + seatCol + ' 欄,該欄標題實際是:' + sh.getRange(seatCol + '1').getDisplayValue());
+    const rng = '\'' + name + '\'!$' + seatCol + '$1:$' + seatCol + '$1000';
+    const r = tmp.getRange(1 + k * 3, 1, 3, 1);
+    r.setFormulas([
+      ['=COUNTA(' + rng + ')'],
+      ['=SUMPRODUCT(--((' + rng + '&"")=("1")))'],
+      ['=INDEX(FILTER(' + rng + ',(' + rng + '&"")=("1")),ROWS(FILTER(' + rng + ',(' + rng + '&"")=("1"))))']
+    ]);
+    SpreadsheetApp.flush();
+    const v = r.getDisplayValues();
+    Logger.log('  試算:座號欄有值的列數=' + v[0][0] + ';座號 1 的筆數=' + v[1][0] + ';FILTER 取最新一筆=' + v[2][0] + '(沒有座號 1 的回覆時顯示 #N/A 是正常的)');
+  });
+  const merge = ss.getSheetByName('合併');
+  Logger.log('「合併」第 2 列:' + merge.getRange(2, 1, 1, merge.getLastColumn()).getDisplayValues()[0].join(' | '));
+  ss.deleteSheet(tmp);
+}
+
+// 已建好的試算表:公式有問題時(例如舊版公式),不用重建表單,只重建「合併」分頁
+function rebuildMerge() {
+  const ids = formIds_();
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
+  const sheet = ss.getSheetByName('合併');
+  sheet.clear();
+  buildMergeSheet_(sheet, FormApp.openById(ids[0]), FormApp.openById(ids[1]), FormApp.openById(ids[2]));
+  Logger.log('已重建「合併」分頁,請回試算表重新整理確認。');
+}
+
+// 已建好的試算表:把「專屬連結」分頁改成新排列(通知文字放最前面、只含備用連結),不用重建表單。
+// 執行完請接著執行 rebuildMerge(把「完成進度」移到「合併」分頁第一欄)
+function addNoticeColumn() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SS_ID'));
+  const sh = ss.getSheetByName('專屬連結');
+  if (String(sh.getRange(1, 1).getValue()) === '座號') {            // 舊排列:座號在 A 欄
+    if (String(sh.getRange(1, 6).getValue()).indexOf('通知文字') === 0) sh.deleteColumn(6); // 舊版放在最後面的通知欄
+    sh.insertColumnBefore(1);
+  }
+  sh.getRange(1, 1).setValue('通知文字(複製後貼到 LINE 或聯絡簿)').setFontWeight('bold');
+  const f = [];
+  for (let i = 1; i <= CLASS_SIZE; i++) f.push([noticeFormula_(i + 1)]);
+  sh.getRange(2, 1, CLASS_SIZE, 1).setFormulas(f);
+  formatLinksSheet_(sh);
+  Logger.log('已把「專屬連結」分頁改成:A 通知文字、B 座號、C 驗證碼…。請接著執行 rebuildMerge。');
+}
+
+// ---------- 自動關閉表單 ----------
+// 改好上面的 AUTO_CLOSE_AT 後執行 scheduleClose;大約在該時間執行 closeForms(可能晚幾分鐘)
+function scheduleClose() {
+  const m = AUTO_CLOSE_AT.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/);
+  if (!m) throw new Error('AUTO_CLOSE_AT 格式要像 2027-01-08 18:00');
+  const when = new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+08:00');
+  if (when.getTime() <= Date.now()) throw new Error('AUTO_CLOSE_AT 已經過了,請改成未來的時間');
+  cancelScheduledClose();
+  ScriptApp.newTrigger('closeForms').timeBased().at(when).create();
+  Logger.log('已排定自動關閉:' + AUTO_CLOSE_AT + '(台灣時間)。要取消請執行 cancelScheduledClose。');
+}
+
+function cancelScheduledClose() {
+  ScriptApp.getProjectTriggers()
+    .filter(function (t) { return t.getHandlerFunction() === 'closeForms'; })
+    .forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  Logger.log('已取消排定的自動關閉(若有)。');
+}
+</script>
+<script>
+(function(){
+var K="cf-manual-subj-v1",st={mode:"A",fs:28,cs:30,cv:"https://claude.ai/chat/d9ad6bee-00dc-4b42-b62b-b0dd4549837e?artifact=55588f4b-239b-4ca1-a522-c13c2e980a50",done:{}};
+try{var s=JSON.parse(localStorage.getItem(K)||"{}");if(s.mode)st.mode=s.mode;if(s.fs)st.fs=s.fs;if(s.done)st.done=s.done;if(s.cs)st.cs=s.cs;if(s.cv)st.cv=s.cv}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function A(u,t){return "<a href='"+u+"' target='_blank' rel='noopener'>"+t+" ↗</a>"}
+var P1="請幫我寫一支 Tampermonkey 腳本：貼上 Google 表單回覆後，依座號自動勾選校務系統「學期輔導記錄」頁面並按儲存。有對到座號的學生整頁覆蓋（沒回答的欄位清空），沒有座號的學生不動。附件是校務系統頁面存下來的 HTML 檔（已刪除國小名稱、教師姓名、學生姓名）。";
+var P2="請幫我寫 Google Apps Script（create_forms_split.gs），一鍵建立與校務系統輔導記錄欄位完全對應的 Google 表單：題目標題與選項文字要和系統一致、座號用下拉選單（CLASS_SIZE 可改）、附回覆試算表。";
+var steps=[
+{id:"s0",b:1,t:"從零開始：先拿到 2 個檔案",s:"按上方「檔案區」就有現成版本，按複製即可。",d:"<p>直接點<a href='#files'>檔案區</a>的複製鈕，就有 2 個檔案。下面是系統改版、欄位不同時，請 Claude 重新製作的方法。</p><p><b>A. 腳本：先存下系統頁面的 HTML 檔</b></p><ol><li>打開校務系統的「學期輔導記錄」頁面（"+A("https://school.kl.edu.tw/tutor/","校務系統")+"），點一位學生，讓表單和「儲存」按鈕都顯示出來。</li><li>按 <code>Ctrl+S</code>（另存新檔）。</li><li>「存檔類型」選<b>最下面那個：網頁，完整（Webpage, Complete，*.htm;*.html）</b>，按存檔。會多出一個同名資料夾，不用管它，只要用那個 .html 檔。</li><li>用<b>記事本</b>打開存好的檔，按 <code>Ctrl+H</code>：「尋找目標」填<b>國小名稱</b>、「取代為」填 ○○，按「全部取代」。<b>教師姓名、每位學生姓名</b>也各做一次。</li><li>按 <code>Ctrl+F</code> 搜尋幾個姓氏確認沒有漏掉，存檔。</li><li>把這個 HTML 檔連同下面的提示詞交給 "+A("https://claude.ai/new","Claude")+"。</li></ol><p class='warn'>學生很多時，記事本一個一個取代很慢，可改用 "+A("https://vscode.dev/","vscode.dev")+"：按 Ctrl+H、開啟 .* 正規表示式，把姓名用 | 串起來一次取代。</p><p><b>B. 表單建立檔</b>：給 Claude 系統的欄位清單（截圖即可）。</p><p>提示詞（可複製）：</p><span class='cp'>"+P1+"</span><button class='b2' data-cp='1'>複製提示詞</button><span class='cp'>"+P2+"</span><button class='b2' data-cp='1'>複製提示詞</button><p>拿到 2 個檔案後，從步驟 1 開始。</p>"},
+{id:"s1",t:"1. 安裝 Tampermonkey 並允許使用者腳本",s:"電腦版 Chrome 才能用，手機不行。",d:"<ol><li>用<b>電腦版 Chrome</b>。</li><li>"+A("https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo","開啟 Chrome 線上商店的 Tampermonkey")+"，按「加到 Chrome」→「新增擴充功能」。</li><li>安裝後，按網址列右邊的拼圖圖示，把 Tampermonkey <b>釘選</b>起來（之後才看得到它的圖示）。</li><li>網址列輸入 <code>chrome://extensions</code>（瀏覽器不讓連結直接開這頁，請 <button class='b2' data-copy='chrome://extensions'>複製網址</button> 再貼到網址列）。</li><li>找到 Tampermonkey，按「詳細資料」，開啟<b>「允許使用者指令碼」</b>；沒有這個選項，就開啟頁面右上角的「開發人員模式」。</li></ol><p class='warn'>漏掉這步，面板就不會出現。Chrome 更新後這個開關有時會被重設，面板突然消失時，先回來看這裡。</p>"},
+{id:"s2",t:"2. 貼上自動填寫腳本",s:"只做一次。",d:"<ol><li>按右上角「<b>檔案區</b>」→「複製腳本」。</li><li>按瀏覽器右上角的 Tampermonkey 圖示 →「<b>新增腳本</b>」（Create a new script）。</li><li>在編輯區按 <code>Ctrl+A</code> 全選、<code>Delete</code> 刪光，再 <code>Ctrl+V</code> 貼上。</li><li>確認<b>第一行是 <code>// ==UserScript==</code>，最後一行是 <code>})();</code></b>，代表整份都貼進來了。</li><li>按 <code>Ctrl+S</code> 存檔（分頁標題上的「未儲存」標記會消失）。</li><li>回到 Tampermonkey 選單 →「<b>管理面板</b>」（Dashboard）：清單要有「輔導資料自動填寫(科目分開版)」，開關是<b>綠色開啟</b>，版本是 2.2 以上。</li><li>清單裡若有舊版「輔導資料自動填寫」，把舊版的開關<b>關掉</b>，否則兩個面板會疊在一起。要換回舊版時，反過來開關即可。</li><li>打開輔導記錄頁面，按 <code>F5</code>，右下角應出現藍色的「輔導資料自動填寫(科目分開版) v2.2」面板。沒有的話，看最下面「常見問題 → 面板沒出現」。</li></ol><p class='warn'>這個頁面的檔案區也存了一份，換電腦回來複製就好。</p>"},
+{id:"s3",t:"3. 一鍵建立 3 份表單＋1 份合併試算表",s:"用 create_forms_split.gs，整學期只跑一次。",d:"<ol><li>開 "+A("https://script.google.com/home","script.google.com")+" → 新增專案，刪掉預設程式碼。</li><li>先在<a href=\'#files\'>檔案區</a>填好<b>全班最後一號</b>，再按 <button class=\'b2\' data-file=\'gs\'>複製 create_forms_split.gs</button>，貼上後存檔（CLASS_SIZE 已自動改好）。</li><li>上方函式選 <code>createAllForms</code> → 按「執行」。</li><li>第一次會要求權限：檢閱權限 → 選帳號 → 進階 → 前往（不安全）→ 允許。</li><li>下方「執行記錄」會出現：【家長表單（登入版）】【家長表單（備用，免登入）】【孩子表單】各自的編輯網址與<b>填寫網址</b>，以及<b>一份</b>回覆試算表網址（有「合併」「專屬連結」「家長回覆」「家長備用回覆」「孩子回覆」等分頁），存起來。</li><li><b>忘了網址、或執行記錄不見了：</b>打開貼程式碼的 Apps Script 專案，左邊選單點「<b>執行項目</b>」（英文介面是 Executions，圖示像播放鍵加清單）→ 找到 <code>createAllForms</code> 那一筆，點開，裡面就有三份表單的編輯網址、填寫網址和試算表網址，每條前面都標好是哪一份。</li><li><b>建好後先確認設定：</b>到【家長表單（登入版）】與【孩子表單】各打開一次「設定 → 回覆」：<b>收集電子郵件地址＝已驗證</b>（填寫的人只要勾選同意，不用自己打 email）、<b>傳送回覆副本給填寫者＝關閉</b>（表單裡不要出現「Send me a copy of my responses」）。</li><li><b>【家長表單（備用，免登入）】要確認任何人都能填：</b>用學校帳號建的表單，預設只有學校帳號能填（設定頁會寫「respondents will be required to sign in」）。請到該表單按右上角「傳送」或「發布」，把回覆者改成<b>「任何擁有連結的人」</b>（畫面名稱可能略有不同）。改完用<b>無痕視窗</b>（不登入）打開備用連結測試，看得到表單才算成功。若這個選項是灰色或不能選，是學校的 Google 管理員限制了，要請資訊組開放。</li></ol><p class='warn'>每執行一次就多三份新表單和一份試算表，請勿重複執行。</p><p class='warn'>孩子表單會要求登入 Google、限填一次、不可修改，孩子要用自己的帳號填；填錯時請老師到回覆中刪除該筆，讓孩子重填。家長表單預設要求登入 Google（可重複填、可補填更正，同座號取最新一筆）；另外多建一份「備用表單」免登入，給沒有 Google 帳號的家長，靠專屬連結＋驗證碼把關。不想用登入版，把檔案最上面的 REQUIRE_SIGNIN_PARENT 改成 false。</p>"},
+{id:"s35",t:"4. 發出前先測試（約 5 分鐘）",s:"送一筆測試回覆，確認「合併」分頁正常。",d:"<ol><li>Apps Script 上方函式選 <code>runTest</code> → 執行。免登入的備用表單會自動送出測試；<b>要求登入的表單（家長登入版、孩子表單）程式送不出去，執行記錄出現 ✘ 是正常的</b>。</li><li>登入版、孩子表單請自己用瀏覽器各填一筆：家長登入版用「專屬連結」分頁座號 1 的<b>登入版連結</b>，孩子表單用填寫網址，座號都選 1。</li><li>打開「合併」分頁，確認座號 1 那一列的欄位都有出現、「回覆狀態」顯示家長✔ 孩子✔。</li><li>函式選 <code>clearTestResponses</code> → 執行，清掉測試資料，再把網址發出去。</li></ol><p class='warn'>已有正式回覆時，clearTestResponses 會自動停止，不會誤刪。</p>"},
+{id:"s4",t:"5. 家長填家長表單，孩子填孩子表單，收回覆",s:"兩份回覆會自動合併在同一份試算表的「合併」分頁。",d:"<ol><li>打開回覆試算表的<b>「專屬連結」</b>分頁，複製<b>第一欄的「通知文字」</b>（內含該學生的備用連結，免登入），一對一傳給對應的家長（LINE 或聯絡簿）；【孩子表單】的網址讓孩子在教室填。</li><li>打開回覆試算表，切到<b>「合併」分頁</b>：一列一位學生（座號 1～最後一號），最右邊「回覆狀態」會顯示家長、孩子各有沒有填（✔／✘），「提醒」欄會標出驗證碼不符的家長回覆（不會進合併）、以及選了「無」又選別項的列（貼上時會自動去掉「無」），<b>第一欄（黃底大字）的「完成進度」</b>顯示家長、孩子已填人數，並列出<b>尚未填寫的座號</b>（方便催收）。</li><li>學生姓名只是參考（孩子可能打英文或錯字）；座號有疑慮就問孩子。同一座號交了好幾次，只取<b>最新一筆</b>。</li><li>在「合併」分頁按 <code>Ctrl+A</code> 全選、<code>Ctrl+C</code> 複製（含標題列）。</li><li>收齊後，Apps Script 函式選 <code>closeForms</code> → 執行，關閉兩份表單，避免貼上後還有人更改；要重新開放就執行 <code>reopenForms</code>。</li><li>想讓它自動關閉：把程式碼最上面的 <code>AUTO_CLOSE_AT</code> 改成你要的時間（台灣時間，例如 2027-01-08 18:00），執行 <code>scheduleClose</code>（第一次會要求授權）；大約在該時間關閉，可能晚幾分鐘。要取消就執行 <code>cancelScheduledClose</code>。</li><li>已經建好的試算表要用新功能：貼上新版程式碼後，<b>依序</b>執行 <code>addNoticeColumn</code>（「專屬連結」分頁改成通知文字放最前面）、<code>rebuildMerge</code>（「合併」分頁的完成進度移到第一欄），不用重建表單。</li></ol><p class='warn'>備用連結已預先填好座號與驗證碼，請勿修改；驗證碼不符的備用回覆不會進「合併」。登入版連結只預填座號，身分靠 Google 帳號（「合併」分頁有「家長填寫帳號」「孩子填寫帳號」欄可對照）。連結都無法防止被轉傳給別人。</p><p class='warn'>家長和孩子兩邊都有填的學生，才會完整；只有一邊有填，另一邊的欄位會被清空。還沒收齊就先別貼，或看步驟 6 的「只貼」做法。</p>"},
+{id:"s5",t:"6. 貼進面板（只貼一次）",s:"開啟 "+A("https://school.kl.edu.tw/tutor/","校務系統")+" → 導師作業 → 學期輔導記錄。",d:"<ol><li><b>先確認記錄學期與班級正確</b>（腳本不會幫你選）。</li><li>右下角面板：貼上「合併」分頁的資料 → 「載入資料」。</li><li>確認「已載入 N 位學生」人數正確（沒人填的座號會自動略過，該頁不動）。</li><li>預設是<b>「全部都貼」</b>，按「填入目前學生」先測一位，沒問題再按全班自動。</li><li>想只貼其中一部分：<b>「只貼科目」</b>或<b>「不貼科目」</b>，也可以自己勾選三類。</li><li>「採用」預設是<b>不限</b>。「加入資料(合併)」是舊做法（兩份分開貼），用合併分頁就不需要。</li></ol>"},
+{id:"s6",t:"7. 先測一位，再跑全班",s:"沒有復原功能，請務必先測試。",d:"<ol><li>點一位學生 → 「填入目前學生」（只改畫面）→ 檢查 → 按頁面藍色「儲存」。</li><li>沒問題再按「全班自動填入並儲存」，確認視窗看學期與人數 → 確定。</li><li>面板記錄顯示每位結果；中途可按「停止」。跑完抽查幾位。</li></ol>"},
+{id:"s8",t:"8. 貼錯了怎麼辦（備份與復原）",s:"每次填入前，腳本會自動備份那一頁的全部欄位。",d:"<ol><li>每次按「填入」前（單人或全班），腳本會先把<b>這一頁全部欄位</b>目前的內容備份：不管這次貼的是全部、只貼科目或不貼科目，備份的都是整頁。</li><li>想復原：點選那位學生 → 面板「備份」的下拉選單選時間（<b>最早</b>＝腳本第一次動這一頁之前）→ 按「<b>復原</b>」（只改畫面，檢查後再按系統的儲存）或「<b>復原並儲存</b>」。</li><li>復原前會先備份目前的狀態，所以復原本身也能再復原。</li><li>每位學生保留最早的一份加最近 5 份。備份存在這台電腦的這個瀏覽器，換電腦或清除瀏覽器資料就會消失。</li><li>重要資料請按「<b>複製全部備份</b>」貼到試算表另存一份（格式和合併分頁一樣，也能貼回面板復原；同座號有多列時只採用最後一列，要復原哪一份就先刪掉其他列）。</li><li>「清除備份」要連按兩次才會清除。</li></ol><p class='warn'>備份只包含腳本處理過的學生；腳本從沒填過的頁面不會有備份。</p>"}
+];
+var faq=[["面板沒出現（逐項檢查）","<b>1. 網址：</b>必須是學期輔導記錄頁，網址以 https://school.kl.edu.tw/tutor/tutor-counseling-sign 開頭；在首頁或其他頁不會出現面板。<br><b>2. Tampermonkey 圖示：</b>點瀏覽器右上角的圖示，選單裡要看到「輔導資料自動填寫(科目分開版)」且有打勾；看不到就看第 3～5 項。<br><b>3. 管理面板：</b>清單要有這支腳本、開關是綠色；有舊版同名腳本就把舊版關掉。<br><b>4. 腳本是否貼完整：</b>重新複製，在編輯區 Ctrl+A 刪光再貼上；第一行 // ==UserScript==、最後一行 })();；一定要 Ctrl+S 存檔。<br><b>5. Chrome 設定：</b>chrome://extensions → Tampermonkey「詳細資料」→「允許使用者指令碼」（或開發人員模式）要開；Chrome 更新後常被重設。<br><b>6. 重新整理：</b>以上都改完，回輔導記錄頁按 F5。無痕視窗預設不執行擴充功能。<br><b>7. 學生清單：</b>先選好學期、班級，等左邊學生清單出現；腳本最多等 15 秒。<br><b>8. F12 → Console：</b>看到「腳本已啟動」和「面板已建立」＝面板建好了，若看不到，把瀏覽器縮放調成 80% 試試；只有「腳本已啟動」加「找不到學生清單」＝回第 7 項；完全沒有訊息＝腳本沒執行，回第 2～6 項；有紅字錯誤＝截圖給 Claude。<br><b>9. 還是不行：</b>截圖 (a) Tampermonkey 管理面板 (b) 輔導記錄頁面（含網址列） (c) F12 Console，一起給 Claude。"],["出現 ⚠ 找不到「某某」","表單選項和系統文字不同（常見「沈」與「沉」）。修正後重貼、重新載入。"],["座號 N：無資料，跳過","貼上的資料沒有這個座號，該頁完全不動。"],["等待逾時／儲存錯誤","網路慢或登入過期。重新登入後再跑一次，結果相同。"],["「合併」分頁填了卻沒有資料","先看「家長回覆」「家長備用回覆」「孩子回覆」有沒有收到那一筆；沒有的話，多半是開錯試算表（執行過多次 createAllForms 會有多份，請用最新一次的執行記錄）。有收到卻沒顯示：若是舊版程式建的試算表，貼上新版程式碼後，函式選 <code>rebuildMerge</code> → 執行（只重建「合併」分頁，不用重建表單）。還是不行：函式選 <code>diagnoseMerge</code> → 執行，把執行記錄貼給 Claude。"],["「合併」分頁要手動更新嗎？","不用。有人填表單，回覆就自動進「家長回覆」「家長備用回覆」「孩子回覆」，「合併」分頁的公式會跟著自動更新，幾秒內就看得到。請不要刪除或改名任何分頁、不要覆蓋「合併」裡的公式；要修正資料，請改「回覆」分頁裡那一格。"]];
+var rows=[["貼上資料有這個座號","整頁依資料覆蓋；沒回答的欄位清空"],["貼上資料沒有這個座號","該頁不動，顯示「無資料，跳過」"],["同座號交多次","取最新一筆"],["勾選的類別","整個貼上，以貼上的資料為準"],["表單沒有的欄位","不動（例如家長表單沒有科目欄位）"],["取消勾選的類別","該類別不動"]];
+var L=document.getElementById("list");
+function h(){var o="";
+steps.forEach(function(x){var dn=st.done[x.id];o+="<section class='card"+(dn?" done":"")+"' id='"+x.id+"' style='--c:"+(x.b?"var(--pink)":"var(--cream)")+"'><h2><input type='checkbox' data-id='"+x.id+"'"+(dn?" checked":"")+" aria-label='完成'><span>"+x.t+"</span></h2><p>"+x.s+"</p><details"+(x.b&&st.mode=="B"?" open":"")+"><summary>詳細步驟</summary>"+x.d+"</details></section>"});
+o+="<section class='card' id='rule' style='--c:var(--lav)'><h2>覆蓋規則</h2><table><tr><th>情況</th><th>結果</th></tr>"+rows.map(function(r){return"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("")+"</table></section>";
+o+="<section class='card' id='faq' style='--c:var(--mint)'><h2>常見問題</h2>"+faq.map(function(q){return"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("")+"</section>";
+L.innerHTML=o;
+var b=st.mode=="B";
+document.getElementById("s0").style.order=b?-1:99;
+document.getElementById("s0").classList.toggle("faded",!b);
+document.getElementById("mA").className="mode "+(b?"off":"on");
+document.getElementById("mB").className="mode "+(b?"on":"off");
+document.documentElement.style.setProperty("--fs",st.fs+"px");
+}
+function n(){var t=steps.filter(function(x){return !x.b}),d=t.filter(function(x){return st.done[x.id]}).length;return d+"/"+t.length}
+function say(t){var m=document.getElementById("msg"),o=document.getElementById("omsg");m.textContent=t;o.textContent=t;setTimeout(function(){m.textContent="";o.textContent=""},2500)}
+L.addEventListener("change",function(e){var i=e.target.getAttribute("data-id");if(!i)return;st.done[i]=e.target.checked;save();h();say("完成進度 "+n())});
+document.getElementById("mA").onclick=function(){st.mode="A";save();h()};
+document.getElementById("mB").onclick=function(){st.mode="B";save();h()};
+document.getElementById("fm").onclick=function(){st.fs=Math.max(22,st.fs-2);save();h()};
+document.getElementById("fp").onclick=function(){st.fs=Math.min(44,st.fs+2);save();h()};
+document.getElementById("fn").onclick=function(){st.fs=28;save();h()};
+document.getElementById("reset").onclick=function(){st.done={};save();h();say("進度已重設")};
+document.getElementById("copy").onclick=function(){
+var t="輔導資料自動填寫 摘要\n"+steps.filter(function(x){return !x.b}).map(function(x){return(st.done[x.id]?"[x] ":"[ ] ")+x.t+"：" +x.s}).join("\n")+"\n重點：先測一位再跑全班；有座號就整頁覆蓋，沒座號不動。";
+copyText(t,"已複製摘要")};
+var ot=document.title;
+window.addEventListener("beforeprint",function(){document.title="counseling-autofill-manual";document.querySelectorAll("details").forEach(function(d){d.open=true})});
+window.addEventListener("afterprint",function(){document.title=ot});
+function copyText(t,ok){
+function fb(){var r=false;try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();r=document.execCommand("copy");a.remove()}catch(e){}say(r?ok:"複製失敗，請展開預覽後手動全選複製")}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say(ok)},fb)}else{fb()}}
+function src(k){return document.getElementById("src-"+k).textContent}
+var cs=document.getElementById("cs");
+function size(){var n=parseInt(cs.value,10);return isNaN(n)?30:Math.max(1,Math.min(99,n))}
+var mv=src("script").match(/@version\s+([\d.]+)/),ver=mv?"v"+mv[1]:"";
+document.getElementById("v-script").textContent=ver;
+document.getElementById("sz-script").textContent="約 "+Math.round(src("script").length/1024)+" KB。";
+document.getElementById("pv-script").textContent=src("script");
+document.getElementById("pv-gs").textContent=src("gs");
+cs.value=st.cs;
+cs.addEventListener("input",function(){st.cs=size();save()});
+document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-file],[data-copy],[data-cp]");if(!el)return;
+var f=el.getAttribute("data-file");
+if(f){var t=src(f);if(f==="gs"){t=t.replace(/const CLASS_SIZE = \d+;/,"const CLASS_SIZE = "+size()+";");copyText(t,"已複製 create_forms_split.gs（全班最後一號 "+size()+"）")}else{copyText(t,"已複製腳本 "+ver)}return}
+var c=el.getAttribute("data-copy");if(c){copyText(c,"已複製，請貼到網址列");return}
+if(el.hasAttribute("data-cp")){copyText(el.previousElementSibling.textContent,"已複製提示詞")}});
+var ov=document.getElementById("ov");
+function openF(){ov.classList.add("show");ov.querySelector(".panel").scrollTop=0}
+function closeF(){ov.classList.remove("show")}
+document.getElementById("fbtn").onclick=openF;
+document.getElementById("ovx").onclick=closeF;
+ov.addEventListener("click",function(e){if(e.target===ov)closeF()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeF()});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#files"]');if(a){e.preventDefault();openF()}});
+var cv=document.getElementById("cv"),cvo=document.getElementById("cvo");
+function cvShow(){cv.value=st.cv||"";cvo.hidden=!st.cv;cvo.href=st.cv||"#"}
+document.getElementById("cvs").onclick=function(){var u=cv.value.trim();if(u&&!/^https:\/\//.test(u)){say("網址要以 https:// 開頭");return}st.cv=u;save();cvShow();say(u?"已儲存對話連結":"已清除對話連結")};
+cvShow();
+h();
+})();
+</script>
+</body>
+</html>
