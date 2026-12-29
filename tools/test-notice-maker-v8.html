@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>測驗結果通知單</title>
+<style>
+@font-face{font-family:'Iansui';src:url('../fonts/Iansui.woff2') format('woff2'),url('https://smileyangq.github.io/teaching/fonts/Iansui.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Huninn';src:url('../fonts/jf-openhuninn-2.1.woff2') format('woff2'),url('https://smileyangq.github.io/teaching/fonts/jf-openhuninn-2.1.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Jason';src:url('../fonts/JasonHandwriting5p-Regular.woff') format('woff'),url('https://smileyangq.github.io/teaching/fonts/JasonHandwriting5p-Regular.woff') format('woff');font-display:swap}
+:root{--pink:#FFB7B2;--cream:#FFE5B4;--mint:#B5EAD7;--lav:#C7CEEA;--bg:#FAF7F2;--ink:#4A4458}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 'Iansui','Microsoft JhengHei',sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px}
+h1{font:40px 'Huninn','Iansui',sans-serif;text-align:center;margin:6px 0 16px}
+h2{font:26px 'Huninn','Iansui',sans-serif;margin:0 0 10px}
+.card{border-radius:22px;padding:18px 20px;box-shadow:inset 0 2px 6px #fff,0 8px 20px rgba(150,130,180,.18)}
+.c-pink{background:linear-gradient(160deg,#FFE9E7,#FFD6D3)}
+.c-cream{background:linear-gradient(160deg,#FFF5E0,#FFE9BF)}
+.c-mint{background:linear-gradient(160deg,#E6F8F1,#CFF1E3)}
+.c-lav{background:linear-gradient(160deg,#EEF0FA,#DCE0F3)}
+#drop{display:block;text-align:center;border:3px dashed #B9A9D6;cursor:pointer;margin-bottom:16px}
+#drop.over{background:var(--mint)}
+#drop b{font:30px 'Huninn','Iansui',sans-serif;display:block}
+small,.hint{font-size:16px}
+#msg{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+label{display:block;margin:6px 0}
+input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:2px solid #E4DDF0;border-radius:14px;padding:4px 10px}
+input[type=text],textarea{width:100%}
+input.num{width:120px;font-size:30px;text-align:center}
+input.mm{width:90px;font-size:30px;text-align:center}
+textarea{font-size:19px;resize:vertical}
+input[type=range]{width:100%;padding:0}
+input[type=checkbox]{width:22px;height:22px;vertical-align:-3px}
+button{font:20px 'Huninn','Iansui',sans-serif;color:var(--ink);border:0;border-radius:999px;padding:7px 18px;cursor:pointer;background:var(--lav);box-shadow:inset 0 2px 4px #fff,0 4px 10px rgba(150,130,180,.3)}
+button:active{transform:translateY(1px)}
+.b-print{background:var(--pink)}.b-add{background:var(--mint)}.b-soft{background:var(--cream)}
+.bar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}
+table.list{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;table-layout:fixed}
+.list th{background:var(--lav);font-weight:normal;padding:6px}
+.list td{padding:3px 5px;text-align:center}
+.list tr:nth-child(even) td{background:#EEF6FD}
+.list tr.on td{background:var(--cream)}
+.list tr.off td{opacity:.45}
+.list input[type=text]{text-align:center;padding:2px 4px;font-size:20px;border-radius:10px}
+.list input.warn{background:#FFE0DE;border-color:#F29A94}
+.list button{font-size:16px;padding:3px 10px}
+/* 通知單本體 (A4 直式) */
+#previewWrap{display:flex;justify-content:center}
+.sheet{width:210mm;height:297mm;background:#fff;color:#000;padding:8mm;overflow:hidden;line-height:1.35;display:flex;flex-direction:column}
+.sheet.land{width:297mm;height:210mm}
+#previewWrap .sheet{box-shadow:0 8px 26px rgba(100,80,140,.25);flex:none}
+.slip{width:100%;border-collapse:collapse;table-layout:fixed;flex:none}
+.slip td{border:1.6px solid #000;text-align:center;vertical-align:middle;padding:0 2mm;white-space:nowrap}
+.slip .head td{height:var(--hh);line-height:1.25}
+.slip .title{font-size:var(--tt)}
+.slip .who{font-size:var(--wh);text-align:left;padding-left:3mm}
+.slip tr.r td{height:var(--rh);font-size:var(--fs)}
+.below{flex:1;min-height:0;display:flex;flex-direction:column;border:1.6px solid #000;border-top:0;padding:3mm 4mm}
+.notes{flex:1;min-height:0;overflow:hidden;font-size:var(--ns);display:flex;flex-direction:column;justify-content:space-evenly}
+.n{display:flex;gap:.3em;overflow-wrap:anywhere}
+.n:last-child{font-weight:bold}
+.para{text-indent:2em}.right{text-align:right}
+.sign{flex:none;font-size:var(--sg);padding-top:3mm}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  main{display:none}
+  #printArea{display:block}
+  .sheet{break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+@media (prefers-color-scheme:dark){body{background:#2E2A3B}h1,.listTitle{color:#FAF7F2}}
+</style>
+<style id="pageCss"></style>
+</head>
+<body>
+<main>
+<h1>📋 測驗結果通知單</h1>
+
+<label id="drop" class="card c-lav">
+  <b>把 CSV 檔拖到這裡，或點一下選檔</b>
+  <span class="hint">成績只在這台電腦處理，不會上傳，也不會儲存在網頁裡</span>
+  <div id="msg" role="status"></div>
+  <input id="file" type="file" accept=".csv,text/csv" hidden>
+</label>
+
+<div class="grid">
+  <section class="card c-pink">
+    <h2>① 哪一次測驗</h2>
+    <div class="bar" style="justify-content:flex-start">
+      <button id="typeBtn" title="按一下切換"></button>
+      <button id="gradeBtn" class="b-add" title="按一下切換"></button>
+      <span><input id="year" class="num" type="text" inputmode="numeric"> 年</span>
+      <span><input id="month" class="mm" type="text" inputmode="numeric"> 月</span>
+    </div>
+    <label>標題 <small>（{年}、{月} 會自動代入）</small><input id="title" type="text"></label>
+    <label>家長簽名列 <small>（清空就不印）</small><input id="sign" type="text"></label>
+  </section>
+  <section class="card c-cream">
+    <h2>② 說明文字</h2>
+    <textarea id="notes" rows="7"></textarea>
+    <small id="noteHint"></small>
+    <div class="bar"><button id="letter" class="b-add">✨ 書信版</button><button id="listBtn" class="b-soft">☰ 條列版</button></div>
+  </section>
+  <section class="card c-mint">
+    <h2>③ 版面與字型</h2>
+    <label>字型 <select id="font">
+      <option value="Iansui">芫荽體</option><option value="Huninn">粉圓體</option><option value="Jason">清松手寫體</option>
+    </select></label>
+    <div class="bar" style="justify-content:flex-start">紙張方向 <button id="orient" title="按一下切換"></button></div>
+    <label>成績表占整張的高度 <span id="shareOut"></span><input id="share" type="range" min="45" max="75" step="1"></label>
+    <small>表格內的字會跟著紙張自動放大；下面說明的字會依字數自動調整。</small>
+  </section>
+  <section class="card c-lav">
+    <h2>④ 表格用字</h2>
+    <label>欄名 <small>（用逗號分開）</small><input id="heads" type="text"></label>
+    <label>科目名稱 <small>（用逗號分開）</small><input id="subjects" type="text"></label>
+    <label>姓名前面的字<input id="whoLabel" type="text"></label>
+    <div class="bar"><button id="reset" class="b-soft">↺ 全部設定改回預設</button></div>
+  </section>
+</div>
+
+<section class="card c-cream">
+  <h2>⑤ 學生成績（可直接改）</h2>
+  <table class="list">
+    <colgroup><col style="width:6%"><col style="width:14%"><col span="6"><col style="width:13%"></colgroup>
+    <thead><tr><th>印</th><th>姓名</th><th>國語分數</th><th>通過</th><th>數學分數</th><th>通過</th><th>英語分數</th><th>通過</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="bar">
+    <button id="add" class="b-add">＋ 加一位</button>
+    <button id="all" class="b-soft">全選</button>
+    <button id="none" class="b-soft">全不選</button>
+  </div>
+</section>
+
+<div class="bar">
+  <button id="prev">◀</button><span id="pos" style="background:#fff;border-radius:999px;padding:0 16px"></span><button id="next">▶</button>
+  <button id="print" class="b-print">🖨️ 列印／存成 PDF</button>
+</div>
+<div class="bar hint" style="background:#fff;border-radius:16px;padding:6px">按下後，「目的地」選「另存為 PDF」→「儲存」，再選要放的資料夾。紙張 A4、邊界用預設即可。</div>
+<div id="previewWrap"></div>
+</main>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+const KEY='test-notice-v8';
+const TYPES={
+ growth:{label:'12月 成長測驗 ⇄',title:'{年}年{月}月的成長測驗結果',file:'growth-test-notice'},
+ screen:{label:'6月 篩選測驗 ⇄',title:'{年}年{月}月的篩選測驗結果',file:'screening-test-notice'}
+};
+const PASS='四年級以下的篩選／成長測驗，答對率達80%即為通過。';
+const SUMMER='請利用暑假，針對未通過的科目加強複習。';
+const hello='親愛的家長：\n您好，';
+const bye=['閱畢後請在下方簽名，交回學校。感謝您的支持與陪伴！','祝','闔家平安','導師　敬上'];
+const screenLetter=who=>[hello+'孩子這次的學習扶助篩選測驗結果已整理在上表，答對率達80%即為通過。',
+ who,
+ '通過的科目，請給孩子一個肯定；還沒通過的科目，也請多給鼓勵，利用暑假陪孩子每天複習一點點，相信孩子會越來越進步。',
+ ...bye].join('\n');
+const NOTES={
+ list:{
+  growth:[PASS,'三年級下學期參加學習扶助篩選測驗，國語文、數學、英語任一科未通過的學生，需參加本次成長測驗。','本次測驗範圍為三年級國語文、數學及英語（含聽力）。','「未選考」表示該科先前已通過，所以這次不用考。','請利用寒假，針對未通過的科目加強複習。'].join('\n'),
+  g3:[PASS,'國語文、數學由學校依規定比率提報學生參加；「未選考」表示未被提報，不需施測。','英語由三年級全體學生參加。',SUMMER].join('\n'),
+  g4:[PASS,'國語文、數學、英語由學校依規定比率提報學生參加；「未選考」表示未被提報，不需施測。',SUMMER].join('\n')
+ },
+ letter:{
+  growth:[hello+'孩子在三年級下學期參加了學習扶助篩選測驗，當時國語文、數學、英語有任一科未通過的學生，需要參加這次的成長測驗，了解這段時間的進步情形。',
+   '本次測驗範圍是三年級的國語文、數學和英語（含聽力），答對率達80%即為通過，結果已整理在上表。',
+   '表上的「未選考」表示該科先前已通過，所以這次不用考。',
+   '通過的科目，請給孩子一個肯定；還沒通過的科目，也請多給鼓勵，利用寒假陪孩子每天複習一點點，相信孩子會越來越進步。',
+   ...bye].join('\n'),
+  g3:screenLetter('三年級的國語文和數學，由學校依規定比率提報學生參加，表上的「未選考」表示未被提報，不需施測；英語則由三年級全體學生參加。'),
+  g4:screenLetter('四年級起，國語文、數學和英語都由學校依規定比率提報學生參加，表上的「未選考」表示該科未被提報，不需施測。')
+ }
+};
+const noteKey=()=>S.type==='growth'?'growth':'g'+S.grade;
+const defaults=()=>({type:'growth',title:{growth:TYPES.growth.title,screen:TYPES.screen.title},notes:JSON.parse(JSON.stringify(NOTES)),style:'letter',grade:3,
+  sign:'家長簽名：（　　　　　）',font:'Iansui',orient:'port',share:{list:62,letter:50},heads:'科目,分數,是否通過',subjects:'國語,數學,英語',whoLabel:'學生：'});
+let S=defaults();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const now=new Date();
+let year=String(now.getFullYear()),month=S.type==='screen'?'6':'12';
+let students=[],cur=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function parseCSV(text){
+  const first=text.split(/\r?\n/).find(l=>l.includes('姓名'))||'';
+  const sep=first.includes('\t')?'\t':',';
+  const out=[];let row=[],v='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+    else if(c==='"'&&v==='')q=true;
+    else if(c===sep){row.push(v);v=''}
+    else if(c==='\n'){row.push(v);out.push(row);row=[];v=''}
+    else if(c!=='\r')v+=c;
+  }
+  if(v!==''||row.length){row.push(v);out.push(row)}
+  return out;
+}
+const SPECIAL=/缺考|未選考/;
+function passText(score,pass){
+  if(SPECIAL.test(score))return score;
+  const p=pass.toUpperCase();
+  if(p==='Y')return'通過';
+  if(p==='N')return'未通過';
+  return p==='--'?'':pass;
+}
+function loadText(text,name){
+  const data=parseCSV(text.replace(/^\uFEFF/,''));
+  const h=data.findIndex(r=>r.some(c=>c.trim()==='姓名'));
+  if(h<0){$('msg').textContent='⚠️ 找不到「姓名」欄，請確認選的是測驗報告 CSV。原本的資料沒有變動。';return}
+  const head=data[h].map(c=>c.trim()),col=n=>head.indexOf(n);
+  const need=['國語文分數','國語文通過','數學分數','數學通過','英語分數','英語通過'];
+  const miss=need.filter(n=>col(n)<0);
+  if(miss.length){$('msg').textContent='⚠️ CSV 缺少欄位：'+miss.join('、')+'。原本的資料沒有變動。';return}
+  const get=(r,n)=>(r[col(n)]||'').trim();
+  students=data.slice(h+1).filter(r=>get(r,'姓名')).map(r=>{
+    const s={name:get(r,'姓名'),on:true,v:[]};
+    for(let i=0;i<3;i++){const sc=get(r,need[i*2]);s.v.push(sc,passText(sc,get(r,need[i*2+1])))}
+    return s;
+  });
+  const raw=data.slice(h+1).flatMap(r=>[get(r,need[1]),get(r,need[3]),get(r,need[5])]);
+  const m=name.match(/(20\d\d)[-_]?(0[1-9]|1[0-2])/);
+  let type=raw.some(x=>/^[YN]$/i.test(x))?'growth':raw.some(x=>x.includes('通過'))?'screen':S.type;
+  if(m){year=m[1];const mm=+m[2];type=mm>=4&&mm<=8?'screen':'growth';month=String(type==='screen'?6:mm)}
+  else month=type==='screen'?'6':'12';
+  S.type=type;cur=0;
+  const first=data.slice(h+1).find(r=>get(r,'姓名'));
+  const entry=col('入學年度')>=0&&first?+get(first,'入學年度'):0;
+  const g=entry?(+year-1911)-(+month>=8?0:1)-entry+1:0;
+  if(g===3||g===4)S.grade=g;
+  save();fill();renderRows();
+  const warn=students.filter(needsCheck).length;
+  $('msg').textContent=`✅ 讀到 ${students.length} 位學生（${name}）`+(warn?`，有 ${warn} 位資料空白，下方紅色格子請檢查`:'')+'。請確認年月。';
+}
+function needsCheck(s){return s.v.some(x=>x==='')}
+async function loadFile(f){
+  if(!f)return;
+  const buf=await f.arrayBuffer();let t;
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('big5').decode(buf)}
+  loadText(t,f.name);
+}
+$('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,e=>{
+  e.preventDefault();$('drop').classList.toggle('over',n==='dragover');
+  if(n==='drop')loadFile(e.dataTransfer.files[0]);
+}));
+
+function sheet(s){
+  const heads=S.heads.split(/[,，]/),subs=S.subjects.split(/[,，]/);
+  const title=S.title[S.type].replaceAll('{年}',year).replaceAll('{月}',month);
+  const nums='①②③④⑤⑥⑦⑧⑨⑩';
+  const lines=S.notes[S.style][noteKey()].split('\n').map(x=>x.trim()).filter(Boolean);
+  const notes=lines.map((x,i)=>{
+    if(S.style==='list')return`<div class="n"><span>${nums[i]||i+1}</span><span>${esc(x)}</span></div>`;
+    const c=/敬上$/.test(x)?'right':/[：:]$/.test(x)||/^闔家/.test(x)?'flat':'para';
+    return`<div class="${c}">${esc(x)}</div>`;
+  }).join('');
+  const rows=[0,1,2].map(i=>`<tr class="r"><td>${esc(subs[i]||'')}</td><td>${esc(s.v[i*2])}</td><td>${esc(s.v[i*2+1])}</td></tr>`).join('');
+  return `<div class="sheet ${S.orient==='land'?'land':''}" style="font-family:'${S.font}','Microsoft JhengHei',sans-serif;${sizes()}"><table class="slip">
+  <tr class="head"><td colspan="3"><div class="title">${esc(title)}</div><div class="who">${esc(S.whoLabel)}${esc(s.name)}</div></td></tr>
+  <tr class="r">${[0,1,2].map(i=>`<td>${esc(heads[i]||'')}</td>`).join('')}</tr>${rows}</table>
+  <div class="below"><div class="notes">${notes}</div>${S.sign.trim()?`<div class="sign">${esc(S.sign)}</div>`:''}</div></div>`;
+}
+// 依紙張大小算出表格各部分尺寸（mm、pt）
+let noteSize=16;
+function sizes(){
+  const land=S.orient==='land',W=(land?297:210)-16,H=(land?210:297)-16;
+  const box=H*S.share[S.style]/100,hh=box*.27,rh=(box-hh)/4;
+  const pt=mm=>(mm*2.835).toFixed(1)+'pt';
+  const fs=Math.min(rh*.6,W/3/5.2);
+  return `--hh:${hh}mm;--rh:${rh}mm;--fs:${pt(fs)};--tt:${pt(Math.min(hh*.36,W/17))};--wh:${pt(Math.min(hh*.33,W/15))};--sg:${pt(Math.min(W/19,H*.047))};--ns:${noteSize}pt`;
+}
+// 欄內文字太長就縮小；說明文字放到最大但不超出
+function fit(el){
+  el.querySelectorAll('.slip td:not([colspan]),.title,.who').forEach(c=>{
+    c.style.fontSize='';
+    const box=c.closest('td');let n=parseFloat(getComputedStyle(c).fontSize);
+    while(box.scrollWidth>box.clientWidth+1&&n>8)c.style.fontSize=(n-=1)+'px';
+  });
+  const nt=el.querySelector('.notes');let lo=6,hi=48;
+  for(let i=0;i<12;i++){
+    const m=(lo+hi)/2;nt.style.fontSize=m+'pt';
+    const h=[...nt.children].reduce((a,c)=>a+c.offsetHeight,0)+nt.children.length*4;
+    h<=nt.clientHeight?lo=m:hi=m;
+  }
+  noteSize=Math.floor(lo*10)/10;nt.style.fontSize=noteSize+'pt';
+  return nt;
+}
+const SAMPLE={name:'（範例）王小明',on:true,v:['92','通過','缺考','缺考','76','未通過']};
+function preview(){
+  cur=Math.max(0,Math.min(cur,students.length-1));
+  $('previewWrap').innerHTML=sheet(students[cur]||SAMPLE);
+  const n=students.filter(s=>s.on).length;
+  $('pos').textContent=students.length?`預覽 ${cur+1}／${students.length}，將印 ${n} 張`:'目前是範例';
+  [...$('rows').children].forEach((tr,i)=>tr.classList.toggle('on',i===cur&&students.length>0));
+  const nt=fit($('previewWrap').firstChild);
+  $('pageCss').textContent=`@page{size:A4 ${S.orient==='land'?'landscape':'portrait'};margin:0}`;
+  if(nt.scrollHeight>nt.clientHeight+2||noteSize<9)$('pos').textContent+='　⚠️ 說明太長，字會很小，請刪減或調低成績表高度';
+}
+function renderRows(){
+  $('rows').innerHTML=students.map((s,i)=>`<tr data-i="${i}" class="${s.on?'':'off'}">
+  <td><input type="checkbox" data-k="on" ${s.on?'checked':''} aria-label="列印"></td>
+  <td><input type="text" data-k="name" value="${esc(s.name)}" aria-label="姓名"></td>
+  ${s.v.map((x,j)=>`<td><input type="text" data-k="${j}" value="${esc(x)}" class="${x===''?'warn':''}"></td>`).join('')}
+  <td><button data-del>移除</button></td></tr>`).join('')||'<tr><td colspan="9">載入 CSV 後，學生會列在這裡</td></tr>';
+  preview();
+}
+$('rows').addEventListener('input',e=>{
+  const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!k)return;
+  const s=students[tr.dataset.i];
+  if(k==='on'){s.on=e.target.checked;tr.classList.toggle('off',!s.on)}
+  else if(k==='name')s.name=e.target.value;
+  else{s.v[k]=e.target.value;e.target.classList.toggle('warn',e.target.value==='')}
+  cur=+tr.dataset.i;preview();
+});
+$('rows').addEventListener('click',e=>{
+  const tr=e.target.closest('tr[data-i]');if(!tr)return;
+  if(e.target.matches('[data-del]')){students.splice(+tr.dataset.i,1);renderRows()}
+  else{cur=+tr.dataset.i;preview()}
+});
+$('add').onclick=()=>{students.push({name:'',on:true,v:['','','','','','']});cur=students.length-1;renderRows()};
+$('all').onclick=()=>{students.forEach(s=>s.on=true);renderRows()};
+$('none').onclick=()=>{students.forEach(s=>s.on=false);renderRows()};
+$('prev').onclick=()=>{cur--;preview()};
+$('next').onclick=()=>{cur++;preview()};
+
+function fill(){
+  $('typeBtn').textContent=TYPES[S.type].label;
+  $('year').value=year;$('month').value=month;
+  $('title').value=S.title[S.type];$('notes').value=S.notes[S.style][noteKey()];
+  $('gradeBtn').hidden=S.type!=='screen';$('gradeBtn').textContent=(S.grade===4?'四':'三')+'年級版 ⇄';
+  $('noteHint').textContent='現在是'+(S.style==='letter'?'✉️ 書信版（一行一段）':'☰ 條列版（一行一點，最後一行印粗體）')+'。各版本改過的文字會分開記住。';
+  for(const k of ['sign','font','heads','subjects','whoLabel'])$(k).value=S[k];
+  $('share').value=S.share[S.style];$('shareOut').textContent=S.share[S.style]+'%';$('orient').textContent=(S.orient==='land'?'橫式':'直式')+' ⇄';
+}
+$('typeBtn').onclick=()=>{S.type=S.type==='growth'?'screen':'growth';month=S.type==='screen'?'6':'12';save();fill();preview()};
+$('year').oninput=e=>{year=e.target.value;preview()};
+$('month').oninput=e=>{month=e.target.value;preview()};
+$('title').oninput=e=>{S.title[S.type]=e.target.value;save();preview()};
+$('notes').oninput=e=>{S.notes[S.style][noteKey()]=e.target.value;save();preview()};
+for(const k of ['sign','font','heads','subjects','whoLabel'])$(k).addEventListener('input',e=>{S[k]=e.target.value;save();fill();preview()});
+$('reset').onclick=()=>{const t=S.type;S=defaults();S.type=t;save();fill();preview()};
+
+$('orient').onclick=()=>{S.orient=S.orient==='land'?'port':'land';save();fill();preview()};
+$('share').oninput=e=>{S.share[S.style]=+e.target.value;save();fill();preview()};
+$('letter').onclick=()=>{S.style='letter';save();fill();preview()};
+$('listBtn').onclick=()=>{S.style='list';save();fill();preview()};
+$('gradeBtn').onclick=()=>{S.grade=S.grade===3?4:3;save();fill();preview()};
+let oldTitle=document.title;
+function buildPrint(){
+  const list=students.filter(s=>s.on);
+  preview(); // 先量好說明文字大小，再套到每一張
+  const P=$('printArea');P.innerHTML=(students.length?list:[SAMPLE]).map(sheet).join('');
+  // 在畫面外量每張表格，長姓名或長文字自動縮小
+  P.style.cssText='display:block;position:absolute;left:-9999px;top:0';
+  const keep=noteSize;[...P.children].forEach(fit);noteSize=keep;
+  P.style.cssText='';
+  oldTitle=document.title;
+  document.title=`${TYPES[S.type].file}-${year}${String(month).padStart(2,'0')}`;
+}
+window.addEventListener('beforeprint',buildPrint);
+window.addEventListener('afterprint',()=>{document.title=oldTitle;$('printArea').innerHTML=''});
+$('print').onclick=()=>{
+  if(students.length&&!students.some(s=>s.on)){$('pos').textContent='⚠️ 沒有勾選任何學生';return}
+  document.fonts.ready.then(()=>window.print());
+};
+fill();renderRows();
+document.fonts.ready.then(preview);
+document.fonts.onloadingdone=()=>preview();
+</script>
+</body>
+</html>
