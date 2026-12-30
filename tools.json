@@ -25,6 +25,7 @@
     {"title": "測驗結果通知單", "path": "tools/test-notice-maker-v8.html", "category": "tools", "tags": [], "status": "active", "updated": "2026-12-29"},
     {"title": "測驗結果通知單", "path": "tools/test-notice-maker-v21.html", "category": "tools", "tags": [], "status": "active", "updated": "2026-12-30"},
     {"title": "測驗結果通知單", "path": "tools/test-notice-maker-v22.html", "category": "tools", "tags": [], "status": "active", "updated": "2026-12-30"},
+    {"title": "測驗結果通知單", "path": "tools/test-notice-maker-v26.html", "category": "tools", "tags": [], "status": "active", "updated": "2026-12-30"},
     {"title": "Ready to Depart", "path": "music/ready-to-depart.html", "category": "music", "tags": ["歌曲"], "status": "active", "updated": "2026-12-05"},
     {"title": "We Are the Day", "path": "music/we-are-the-day.html", "category": "music", "tags": ["歌曲"], "status": "active", "updated": "2026-12-05"},
     {"title": "ChorusTap", "path": "music/ChorusTap_Player/ChorusTap.html", "category": "music", "tags": ["合唱", "ChorusTap"], "status": "active", "updated": "2026-12-11"},
