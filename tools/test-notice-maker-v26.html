@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>測驗結果通知單</title>
+<style>
+@font-face{font-family:'Iansui';src:url('../fonts/Iansui.woff2') format('woff2'),url('https://smileyangq.github.io/teaching/fonts/Iansui.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Huninn';src:url('../fonts/jf-openhuninn-2.1.woff2') format('woff2'),url('https://smileyangq.github.io/teaching/fonts/jf-openhuninn-2.1.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Jason';src:url('../fonts/JasonHandwriting5p-Regular.woff') format('woff'),url('https://smileyangq.github.io/teaching/fonts/JasonHandwriting5p-Regular.woff') format('woff');font-display:swap}
+:root{--pink:#FFB7B2;--cream:#FFE5B4;--mint:#B5EAD7;--lav:#C7CEEA;--bg:#FAF7F2;--ink:#4A4458}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 'Iansui','Microsoft JhengHei',sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px}
+h1{font:40px 'Huninn','Iansui',sans-serif;text-align:center;margin:6px 0 16px}
+h2{font:26px 'Huninn','Iansui',sans-serif;margin:0 0 10px}
+.card{border-radius:22px;padding:18px 20px;box-shadow:inset 0 2px 6px #fff,0 8px 20px rgba(150,130,180,.18)}
+.c-pink{background:linear-gradient(160deg,#FFE9E7,#FFD6D3)}
+.c-cream{background:linear-gradient(160deg,#FFF5E0,#FFE9BF)}
+.c-mint{background:linear-gradient(160deg,#E6F8F1,#CFF1E3)}
+.c-lav{background:linear-gradient(160deg,#EEF0FA,#DCE0F3)}
+#drop{display:block;text-align:center;border:3px dashed #B9A9D6;cursor:pointer;margin-bottom:16px}
+#drop.over{background:var(--mint)}
+#drop b{font:30px 'Huninn','Iansui',sans-serif;display:block}
+small,.hint{font-size:16px}
+#msg{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+label{display:block;margin:6px 0}
+input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:2px solid #E4DDF0;border-radius:14px;padding:4px 10px}
+input[type=text],textarea{width:100%}
+input.num{width:120px;font-size:30px;text-align:center}
+input.mm{width:90px;font-size:30px;text-align:center}
+textarea{font-size:19px;resize:vertical}
+input[type=range]{width:100%;padding:0}
+input[type=checkbox]{width:22px;height:22px;vertical-align:-3px}
+button{font:20px 'Huninn','Iansui',sans-serif;color:var(--ink);border:0;border-radius:999px;padding:7px 18px;cursor:pointer;background:var(--lav);box-shadow:inset 0 2px 4px #fff,0 4px 10px rgba(150,130,180,.3)}
+button:active{transform:translateY(1px)}
+.b-print{background:var(--pink)}.b-add{background:var(--mint)}.b-soft{background:var(--cream)}
+.bar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}
+table.list{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;table-layout:fixed}
+.list th{background:var(--lav);font-weight:normal;padding:6px}
+.list td{padding:3px 5px;text-align:center}
+.list tr:nth-child(even) td{background:#EEF6FD}
+.list tr.on td{background:var(--cream)}
+.list tr.off td{opacity:.45}
+.list input[type=text]{text-align:center;padding:2px 4px;font-size:20px;border-radius:10px}
+.list input.warn{background:#FFE0DE;border-color:#F29A94}
+.list button{font-size:16px;padding:3px 10px}
+/* 通知單本體 (A4 直式) */
+#previewWrap{display:flex;justify-content:center}
+.sheet{width:210mm;height:297mm;background:#fff;color:#000;padding:8mm;overflow:hidden;line-height:1.35;display:flex;flex-direction:column}
+.sheet.land{width:297mm;height:210mm}
+#previewWrap .sheet{box-shadow:0 8px 26px rgba(100,80,140,.25);flex:none}
+.slip{width:100%;border-collapse:collapse;table-layout:fixed;flex:none}
+.slip td{border:1.6px solid #000;text-align:center;vertical-align:middle;padding:0 2mm;white-space:nowrap}
+.slip .head td{height:var(--hh);line-height:1.25}
+.slip .title{font-size:var(--tt)}
+.slip .who{font-size:var(--wh);text-align:left;padding-left:3mm}
+.slip tr.r td{height:var(--rh);font-size:var(--fs)}
+.below{flex:1;min-height:0;display:flex;flex-direction:column;border:1.6px solid #000;border-top:0;padding:3mm 4mm}
+.notes{flex:1;min-height:0;overflow:hidden;font-size:var(--ns);display:flex;flex-direction:column;justify-content:space-evenly}
+.n{display:flex;gap:.3em;overflow-wrap:anywhere}
+.n:last-child{font-weight:bold}
+.para{text-indent:2em}.right{text-align:right}
+.sign{flex:none;font-size:var(--sg);padding-top:3mm}
+summary{font:26px 'Huninn','Iansui',sans-serif;cursor:pointer}
+details{align-self:start}
+.report{font-size:19px;line-height:1.45;color:#4A4458}
+.report h3{font:1.2em 'Huninn','Iansui',sans-serif;margin:.8em 0 .35em}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:.5em}
+.tile{border-radius:16px;padding:.3em;text-align:center}.tile b{display:block;font:2em 'Huninn','Iansui',sans-serif;line-height:1.2}
+.t1{background:#E5E8F8}.t2{background:#D3F3E5}.t3{background:#FFDCD9}.t4{background:#FFEBC4}.t5{background:#F0E6F8}
+.check{border-radius:16px;padding:.5em 1em;margin-top:.6em;background:#fff}.check.ok{background:#E3F7EE}.check ul{margin:.2em 0;padding-left:1.2em}
+.subs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.6em}
+.sub{background:#fff;border-radius:16px;padding:.6em .8em;min-width:0}.sub>b{font-size:1.15em}
+.meter{display:flex;height:.8em;border-radius:99px;overflow:hidden;background:#EEE;margin:.3em 0}
+.meter i{display:block}.ok-c{background:#B5EAD7}.no-c{background:#FFB7B2}.ab-c{background:#FFE5B4}
+.chip{display:inline-block;background:#FFE9E7;border-radius:99px;padding:0 .6em;margin:.15em .1em}
+.chip.near{background:#FFE5B4;font-weight:bold}.chip.ab{background:#F0ECF7}.chip.low{border:2px solid #F0756C;font-weight:bold}.matrix small{font-size:.8em;opacity:.7}
+.matrix{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.matrix th{background:#C7CEEA;font-weight:normal;padding:.2em}
+.matrix td{text-align:center;padding:.15em;border-bottom:1px solid #E8E4F0;overflow-wrap:anywhere}
+.matrix tr:nth-child(even) td{background:#EEF6FD}
+.matrix tbody tr td.p{background:#C9EFDD}.matrix tbody tr td.f{background:#FFC9C4;font-weight:bold}.matrix tbody tr td.a{background:#FFE5B4}
+.rptTitle{display:none}
+.matrix tbody tr.avg td{background:#DCE0F3;font-weight:bold;font-size:1.1em}.avg small,.bins small{font-weight:normal}
+.tabs button{font-size:24px;padding:8px 30px;background:#fff}
+.tabs button[aria-selected=true]{background:#C7CEEA;transform:scale(1.08)}
+.pane.off{position:absolute;left:-12000px;top:0;width:1160px}  /* 不用 display:none，量字的大小才準 */
+#previewBox{overflow:hidden}#previewWrap{transform-origin:top center}
+.ver{background:#fff;border-radius:16px;padding:.6em 1em;margin:.6em 0;font-size:19px}
+.ver p{margin:.2em 0}.ver h4{margin:.2em 0;font:22px 'Huninn','Iansui',sans-serif}
+.ver .var{background:#FAF7F2;border-radius:10px;padding:.3em .6em;margin:.3em 0}
+.kind{margin:.6em 0}.kind>summary{font-size:22px}
+.who-pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.who-pick button{font-size:19px}.who-pick button[aria-pressed=true]{background:#C7CEEA;transform:scale(1.06)}
+#hist h3{margin:1em 0 .3em}#hist .chip{display:inline-block}
+.slip tr.g1 td{height:calc(var(--rh)*1.4);line-height:1.2}
+.slip tr.g1 td:not([rowspan]){font-size:calc(var(--fs)*.7)}
+.slip tr.g2 td{height:calc(var(--rh)*.9);font-size:calc(var(--fs)*.8)}
+/* 打勾項目與狀態訊息：淺底深字，深色模式也看得清楚 */
+.bar label,#prevMsg:not(:empty){background:#FFF;color:#3A3550;opacity:1;font-size:20px;border-radius:999px;padding:4px 14px;display:inline-flex;align-items:center;gap:8px}
+.bar label input[type=checkbox]{width:22px;height:22px;margin:0}
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  main{display:none}
+  #printArea{display:block}
+  .sheet{break-after:page}
+  #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report{font-size:10pt;line-height:1.3}.report h3{margin:.5em 0 .25em}.matrix td{padding:0}.rptTitle{display:block;text-align:center;font-size:1.6em;margin:0 0 .4em}
+  .binBtn{display:none}
+  .tile,.sub,.check,.matrix tr{break-inside:avoid}.report h3{break-after:avoid}
+  .sheet:last-child{break-after:auto}
+}
+@media screen and (prefers-color-scheme:dark){body{background:#2E2A3B}h1,.listTitle{color:#FAF7F2}}
+</style>
+<style id="pageCss"></style>
+</head>
+<body>
+<main>
+<h1>📋 測驗結果通知單</h1>
+
+<label id="drop" class="card c-lav">
+  <b>把 Excel 或 CSV 拖到這裡（這次＋上次兩個檔可以一起拖）</b>
+  <span class="hint">成績只在這台電腦處理，不會上傳，也不會儲存在網頁裡</span>
+  <div id="msg" role="status"></div>
+  <input id="file" type="file" multiple accept=".xlsx,.csv,text/csv" hidden>
+</label>
+
+<div class="bar" id="prevBar" style="margin:0 0 16px">
+  <button id="prevBtn" class="b-soft">＋ 載入上次成績（比對進步，可不載）</button>
+  <button id="prevClear" hidden>移除上次成績</button>
+  <label style="margin:0"><input id="showPrev" type="checkbox"> 通知單印出上次分數</label>
+  <span class="hint" id="prevMsg" role="status"></span>
+  <input id="prevFile" type="file" accept=".xlsx,.csv,text/csv" hidden>
+</div>
+
+<div class="bar tabs" role="tablist">
+  <button id="tabNotice" role="tab">🖨️ 通知單</button>
+  <button id="tabReport" role="tab">📊 班級總覽</button>
+</div>
+<div id="paneReport" class="pane">
+<div class="card c-mint hint" id="noReport" style="text-align:center">載入檔案後，班級總覽會顯示在這裡。</div>
+<section class="card c-mint" id="reportCard" hidden style="margin-bottom:16px">
+  <h2>🔍 印前檢查／班級總覽</h2>
+  <div id="report" class="report"></div>
+  <div class="bar"><button id="printReport" class="b-print">🖨️ 列印總覽</button><button id="copy" class="b-soft">📄 複製摘要</button></div>
+  <div class="hint" id="copyMsg" role="status" style="text-align:center"></div>
+</section>
+
+<div class="bar" id="histBar" hidden><button id="histBtn" class="b-add"></button></div>
+<section class="card c-cream" id="hist" hidden></section>
+<input id="histFile" type="file" multiple accept=".xlsx,.csv,text/csv" hidden>
+</div>
+<div id="paneNotice" class="pane">
+<div class="bar">
+  <button id="prev">◀</button><span id="pos" style="background:#fff;border-radius:999px;padding:0 16px"></span><button id="next">▶</button>
+  <button id="zoom" class="b-soft"></button>
+  <label class="hint"><input type="checkbox" id="hideSkip"> 沒考的科目不列出</label>
+  <button id="skipAbsent" class="b-add" hidden></button>
+  <button id="print" class="b-print">🖨️ 列印／存成 PDF</button>
+</div>
+<div class="bar hint" style="background:#fff;border-radius:16px;padding:6px">按下後，「目的地」選「另存為 PDF」→「儲存」，再選要放的資料夾。紙張 A4、邊界用預設即可。</div>
+<div id="previewBox"><div id="previewWrap"></div></div>
+
+<div class="grid" style="margin-top:16px">
+  <section class="card c-pink">
+    <h2>① 哪一次測驗</h2>
+    <div class="bar" style="justify-content:flex-start">
+      <button id="typeBtn" title="按一下切換"></button>
+      <button id="gradeBtn" class="b-add" title="按一下切換"></button>
+      <span><input id="year" class="num" type="text" inputmode="numeric"> 年</span>
+      <span><input id="month" class="mm" type="text" inputmode="numeric"> 月</span>
+    </div>
+    <label>標題 <small>（{年}、{月} 會自動代入）</small><input id="title" type="text"></label>
+    <label>家長簽名列 <small>（清空就不印）</small><input id="sign" type="text"></label>
+  </section>
+  <section class="card c-cream">
+    <h2>② 說明文字</h2>
+    <textarea id="notes" rows="7"></textarea>
+    <small id="noteHint"></small>
+    <div class="bar"><button id="letter" class="b-add">✉️ 換一種說法</button><button id="listBtn" class="b-soft">☰ 條列版</button></div>
+  </section>
+  <details class="card c-mint">
+    <summary>③ 版面與字型</summary>
+    <label>字型 <select id="font">
+      <option value="Iansui">芫荽體</option><option value="Huninn">粉圓體</option><option value="Jason">清松手寫體</option>
+    </select></label>
+    <div class="bar" style="justify-content:flex-start">紙張方向 <button id="orient" title="按一下切換"></button></div>
+    <label>成績表占整張的高度 <span id="shareOut"></span><input id="share" type="range" min="30" max="75" step="1"></label>
+    <small>表格內的字會跟著紙張自動放大；下面說明的字會依字數自動調整。</small>
+  </details>
+  <details class="card c-lav">
+    <summary>④ 表格用字</summary>
+    <label>欄名 <small>（用逗號分開）</small><input id="heads" type="text"></label>
+    <label>科目名稱 <small>（用逗號分開）</small><input id="subjects" type="text"></label>
+    <label>姓名前面的字<input id="whoLabel" type="text"></label>
+    <div class="bar"><button id="reset" class="b-soft">↺ 全部設定改回預設</button></div>
+    <div class="bar"><button id="export" class="b-add">⬇ 匯出設定</button><button id="import">⬆ 匯入設定</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+    <small id="setMsg">改過的文字和版面會自動記住，換新版網頁也會保留。換電腦時用匯出／匯入。</small>
+  </details>
+</div>
+
+<section class="card c-cream">
+  <h2>⑤ 學生成績（可直接改）</h2>
+  <table class="list">
+    <colgroup><col style="width:6%"><col style="width:8%"><col style="width:13%"><col span="6"><col style="width:10%"></colgroup>
+    <thead><tr><th>印</th><th>座號</th><th>姓名</th><th>國語分數</th><th>通過</th><th>數學分數</th><th>通過</th><th>英語分數</th><th>通過</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="bar">
+    <button id="add" class="b-add">＋ 加一位</button>
+    <button id="all" class="b-soft">全選</button>
+    <button id="none" class="b-soft">全不選</button>
+  </div>
+</section>
+
+<div class="bar"><button id="reviewBtn" class="b-soft">📖 一次檢查全部信件版本</button></div>
+<section class="card c-cream" id="review" hidden></section>
+</div>
+</main>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+const KEY='test-notice-settings';
+const TYPES={
+ growth:{label:'12月 成長測驗 ⇄',title:'{年}年{月}月的成長測驗結果',file:'growth-test-notice'},
+ screen:{label:'6月 篩選測驗 ⇄',title:'{年}年{月}月的篩選測驗結果',file:'screening-test-notice'}
+};
+const PASS='四年級以下的篩選／成長測驗，答對率達80%即為通過。';
+const letter=(first,middle,wish)=>['親愛的家長：','您好，'+first,...middle,'祝',wish,'導師　敬上'].join('\n');
+const RANGE='本次測驗範圍是三年級的{科目}，答對率達80%即為通過。';
+const DONE='{未選考說明}';
+const PICK3='三年級的國語文和數學，由學校依規定比率提報學生參加，表上的「未選考」表示未被提報，不需施測；英語則由三年級全體學生參加。';
+const PICK4='四年級起，國語文、數學和英語都由學校依規定比率提報學生參加，表上的「未選考」表示該科未被提報，不需施測。';
+const SIGNBACK='閱畢後請在下方簽名，交回學校，謝謝您。';
+const RANGE3='本次只有{科目}紙筆測驗，範圍是二年級的學習內容，答對率達80%即為通過。';
+const TONES={letter1:'簡潔',letter2:'溫馨',letter3:'打氣'};
+const NOTES={
+ list:{
+  growth3:[PASS,'本次成長測驗只有{科目}紙筆測驗，範圍為二年級。','{未選考說明}','{鼓勵}'].join('\n'),
+  growth:[PASS,'三年級下學期參加學習扶助篩選測驗，國語文、數學、英語任一科未通過的學生，需參加本次成長測驗。','本次測驗範圍為三年級{科目}。','{未選考說明}','{鼓勵}'].join('\n'),
+  g3:[PASS,'國語文、數學由學校依規定比率提報學生參加；「未選考」表示未被提報，不需施測。','英語由三年級全體學生參加。','{鼓勵}'].join('\n'),
+  g4:[PASS,'國語文、數學、英語由學校依規定比率提報學生參加；「未選考」表示未被提報，不需施測。','{鼓勵}'].join('\n')
+ },
+ };
+// 信件＝開頭＋考試說明＋鼓勵＋結尾；{名} 換成孩子的名字，{鼓勵} 依成績自動換
+const G4=['這次測驗的範圍是三年級學過的{科目}。每一科只要答對率達到80%，就算通過。{名}的成績已經整理在上面的表格中，請您參考。',DONE];
+const G3=['這次是紙筆測驗，只考{科目}，範圍是二年級學過的內容。每一科只要答對率達到80%，就算通過。{名}的成績已經整理在上面的表格中，請您參考。',DONE];
+const S3=['每一科只要答對率達到80%，就算通過。{名}的成績已經整理在上面的表格中，請您參考。',PICK3];
+const S4=['每一科只要答對率達到80%，就算通過。{名}的成績已經整理在上面的表格中，請您參考。',PICK4];
+const thanks={
+ letter1:'孩子的進步需要學校和家庭一起幫忙，謝謝您一直以來的關心與配合。看完這張通知單後，請在下方簽名，再讓孩子帶回學校交給老師。',
+ letter2:'謝謝您平日用心照顧孩子，有您在家裡陪伴，孩子學習起來會更安心。看完這張通知單後，請在下方簽名，再讓孩子帶回學校交給老師。',
+ letter3:'讓我們一起當孩子的啦啦隊，陪著孩子一步一步往前走。看完這張通知單後，請在下方簽名，再讓孩子帶回學校交給老師。'
+};
+const make=(t,first,facts,wish)=>letter(first,[...facts,'{鼓勵}',thanks[t]],wish);
+const set=(t,a,b,c,d,w,x)=>NOTES[t]={
+ growth:make(t,a,G4,w), growth3:make(t,b,G3,w),
+ g3:make(t,c,S3,x), g4:make(t,d,S4,x)};
+set('letter1',
+ '{名}在三年級下學期參加了學習扶助篩選測驗，當時有科目還沒有達到通過標準，因此這個學期須再參加一次成長測驗，讓我們了解這段時間以來的學習情形。',
+ '{名}升上三年級了，這個學期參加了成長測驗，讓我們了解二年級所學的內容，孩子掌握得怎麼樣。',
+ '{名}在三年級下學期參加了學習扶助篩選測驗，這項測驗可以幫助我們了解孩子這一年的學習情形，看看有哪些地方需要再加強。',
+ '{名}在四年級下學期參加了學習扶助篩選測驗，這項測驗可以幫助我們了解孩子這一年的學習情形，看看有哪些地方需要再加強。',
+ '闔家平安','闔家平安');
+set('letter2',
+ '{名}在三年級下學期的學習扶助篩選測驗中，有科目還沒有達到通過標準，所以這個學期再參加一次成長測驗，看看這段日子以來的成長。',
+ '{名}升上三年級了。這次的成長測驗，是陪著孩子回頭看看二年級打下的基礎是不是穩固。',
+ '孩子的成長，藏在每一天的學習裡。{名}參加了學習扶助篩選測驗，讓我們一起看看孩子這一年的學習成果。',
+ '孩子的成長，藏在每一天的學習裡。{名}參加了學習扶助篩選測驗，讓我們一起看看孩子這一年的學習成果。',
+ '闔家安康','闔家安康');
+set('letter3',
+ '跟您分享{名}這次成長測驗的結果！三年級下學期的篩選測驗中，有科目還沒有達到通過標準，這次的成長測驗，就是孩子再挑戰一次、看看自己進步多少的好機會。',
+ '跟您分享{名}這次成長測驗的結果！這是升上三年級後的一次小小健檢，看看二年級學過的本領是不是還記得牢牢的。',
+ '跟您分享{名}這次學習扶助篩選測驗的結果！這是孩子第一次參加這項測驗，也是認識自己學習情形的好機會。',
+ '跟您分享{名}這次學習扶助篩選測驗的結果！這是回顧這一年學習情形的好機會。',
+ '闔家平安','闔家平安');
+// 鼓勵段落依這位學生的成績決定：pass 全通過／mix 部分通過／fail 都沒通過／none 沒有成績／unk 資料空白
+const PRAISE={
+ letter1:{
+  pass:'看到成績後，請好好稱讚孩子，這次應考的科目都通過了，這是認真學習的成果。{假期}裡可以安排一些輕鬆的閱讀和練習，讓學過的內容保持熟悉。',
+  mix:'看到成績後，通過的科目請記得稱讚孩子，讓孩子知道努力是看得見的。還沒通過的科目也請不要太擔心，{計畫}',
+  fail:'看到成績後，請先不要責備孩子。這次還沒通過，代表有些地方需要多一點時間和陪伴，孩子最需要的是您的鼓勵。{計畫}'},
+ letter2:{
+  pass:'這次應考的科目都通過了，很值得和孩子一起開心。請告訴孩子，您看見了孩子平日的用心。{假期}裡不妨一起讀讀書，讓這份信心延續下去。',
+  mix:'每個孩子學習的步調都不一樣。通過的科目，很值得和孩子一起開心；還沒通過的科目，只是提醒我們哪裡需要多一點陪伴，{計畫}',
+  fail:'每個孩子學習的步調都不一樣。這次還沒通過沒有關係，分數只是提醒我們哪裡需要多一點陪伴。請抱抱孩子，給孩子一點信心。{計畫}'},
+ letter3:{
+  pass:'太棒了！這次應考的科目全部通過，請大大稱讚孩子，這是認真學習換來的成果。{假期}裡繼續保持好習慣，下一次一定更有自信！',
+  mix:'通過的科目，請大大稱讚孩子，這是認真學習換來的成果！還沒通過的科目，正好是下一個可以挑戰的目標，{計畫}',
+  fail:'這次的題目有些挑戰，暫時還沒通過沒關係。請為孩子打打氣，告訴孩子：「我們一起慢慢練，一定會進步！」{計畫}'},
+ list:{pass:'請肯定孩子的表現，{假期}持續閱讀與練習。',mix:'請利用{假期}，針對未通過的科目加強複習。',fail:'請利用{假期}，針對未通過的科目加強複習。',
+  none:'本次沒有測驗成績，請利用{假期}陪孩子複習。',unk:'請利用{假期}陪孩子複習。'}
+};
+function praiseFor(s){
+  const v=s.v.slice(0,subjectCount()*2),marks=v.filter((x,i)=>i%2);
+  const ok=marks.includes('通過'),no=marks.includes('未通過'),absent=v.some(x=>x.includes('缺考'));
+  const kind=marks.includes('')?'unk':ok&&no?'mix':ok?'pass':no?'fail':'none';
+  const season=S.type==='growth'?'寒假':'暑假';
+  const plan=season+'期間每天安排一小段時間，陪著孩子把不熟的地方再練習一次，慢慢累積，'+(season==='寒假'?'開學後':'升上新的年級後')+'學起來就會比較輕鬆。';
+  let t=(PRAISE[S.style][kind]||{
+    none:'這次表上沒有測驗成績，如果對原因有疑問，歡迎和老師聯絡。{計畫}',
+    unk:'看到成績後，請和孩子一起看看哪些地方已經學會、哪些地方還可以加強。{計畫}'}[kind]);
+  const waiting=kind==='none'&&absent;   // 只是還沒施測
+  if(waiting)t=S.style==='list'?'缺考的科目尚未完成測驗，請先陪孩子複習。':'表上寫「缺考」的科目，是還沒有完成測驗。{計畫}';
+  t=t.replaceAll('{計畫}',plan).replaceAll('{假期}',season);
+  if(absent&&S.style!=='list'&&kind!=='none')t+='表上寫「缺考」的科目，是還沒有完成測驗，'+season+'裡也請陪孩子複習一下。';
+  if(showsPrev(s)){
+    const names=S.subjects.split(/[,，]/);
+    const up=idx().filter(i=>gain(s,i)>0).map(i=>`${names[i]}進步了${gain(s,i)}分`);
+    if(up.length)t=`和上次相比，{名}的${up.join('、')}，這份努力很值得肯定。`+t;
+    t+='（兩次測驗題目不同，分數僅供參考。）';
+  }
+  return t;
+}
+const noteKey=()=>S.type==='growth'?(S.grade===3?'growth3':'growth'):'g'+S.grade;
+const subjectCount=()=>noteKey()==='growth3'?2:3;   // 三年級成長測驗只考國語、數學
+const defaults=()=>({type:'growth',title:{growth:TYPES.growth.title,screen:TYPES.screen.title},notes:JSON.parse(JSON.stringify(NOTES)),style:'letter1',grade:4,
+  sign:'家長簽名：（　　　　　）',font:'Iansui',orient:'port',share:{list:62,letter1:40,letter2:40,letter3:40},heads:'科目,分數,是否通過',subjects:'國語,數學,英語',whoLabel:'學生：',showPrev:true});
+let S=defaults();
+function pack(){ // 只存改過的說明文字，日後新版的預設文字才進得來
+  const notes={};
+  for(const st in S.notes)for(const k in S.notes[st])if(NOTES[st]&&S.notes[st][k]!==NOTES[st][k])(notes[st]=notes[st]||{})[k]=S.notes[st][k];
+  return {...S,notes};
+}
+function unpack(o){
+  const d=defaults(),n=d.notes;
+  for(const st in o.notes||{})if(n[st])Object.assign(n[st],o.notes[st]);
+  return {...d,...o,notes:n,title:{...d.title,...o.title},share:{...d.share,...o.share}};
+}
+try{const o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('test-notice-v16'));if(o)S=unpack(o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}};
+const $=id=>document.getElementById(id);
+const now=new Date();
+let year=String(now.getFullYear()),month=S.type==='screen'?'6':'12';
+let students=[],cur=0;
+S.hideSkip=true;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function parseCSV(text){
+  const first=text.split(/\r?\n/).find(l=>l.includes('姓名'))||'';
+  const sep=first.includes('\t')?'\t':',';
+  const out=[];let row=[],v='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+    else if(c==='"'&&v==='')q=true;
+    else if(c===sep){row.push(v);v=''}
+    else if(c==='\n'){row.push(v);out.push(row);row=[];v=''}
+    else if(c!=='\r')v+=c;
+  }
+  if(v!==''||row.length){row.push(v);out.push(row)}
+  return out;
+}
+const SPECIAL=/缺考|未選考/;
+function passText(score,pass){
+  if(SPECIAL.test(score))return score;
+  const p=pass.toUpperCase();
+  if(p==='Y')return'通過';
+  if(p==='N')return'未通過';
+  return p==='--'?'':pass;
+}
+function loadRows(data,name,asPrev){
+  const h=data.findIndex(r=>r.some(c=>c.trim()==='姓名'));
+  if(h<0){$(asPrev?'prevMsg':'msg').textContent='⚠️ 找不到「姓名」欄，請確認選的是測驗報告。原本的資料沒有變動。';return}
+  const head=data[h].map(c=>c.trim()),col=n=>head.indexOf(n);
+  const need=['國語文分數','國語文通過','數學分數','數學通過','英語分數','英語通過'];
+  const miss=need.slice(0,4).filter(n=>col(n)<0);
+  if(miss.length){$(asPrev?'prevMsg':'msg').textContent='⚠️ 檔案缺少欄位：'+miss.join('、')+'。原本的資料沒有變動。';return}
+  const get=(r,n)=>(r[col(n)]||'').trim();
+  const list=data.slice(h+1).filter(r=>get(r,'姓名')||get(r,'新座號')||get(r,'座號')).map(r=>{
+    const s={name:get(r,'姓名'),entry:get(r,'入學年度'),cls:get(r,'新班級')||get(r,'班級'),seat:get(r,'新座號')||get(r,'座號'),on:true,v:[],caseMark:get(r,'個案')};
+    for(let i=0;i<3;i++){const sc=get(r,need[i*2]);s.v.push(sc,passText(sc,get(r,need[i*2+1])))}
+    return s;
+  });
+  const stamp=ymOf(name);
+  if(stamp)hist.set(stamp,{ym:stamp,list,name});
+  if(asPrev==='hist'){renderRows();return}
+  if(asPrev){
+    const d=name.match(/(20\d\d)[-_]?(0[1-9]|1[0-2])/),mm=d?+d[2]:0;
+    prevData={list,name,label:!mm?'上次':(mm>=4&&mm<=8?6:mm)+'月'};
+    renderRows();return;
+  }
+  students=list;curYm=stamp;
+  const raw=data.slice(h+1).flatMap(r=>[get(r,need[1]),get(r,need[3]),get(r,need[5])]);
+  const m=name.match(/(20\d\d)[-_]?(0[1-9]|1[0-2])/);
+  let type=raw.some(x=>/^[YN]$/i.test(x))?'growth':raw.some(x=>x.includes('通過'))?'screen':S.type;
+  if(m){year=m[1];const mm=+m[2];type=mm>=4&&mm<=8?'screen':'growth';month=String(type==='screen'?6:mm)}
+  else month=type==='screen'?'6':'12';
+  S.type=type;cur=0;
+  const first=data.slice(h+1).find(r=>get(r,'入學年度'));
+  const entry=col('入學年度')>=0&&first?+get(first,'入學年度'):0;
+  const g=entry?(+year-1911)-(+month>=8?0:1)-entry+1:0;
+  if(g===3||g===4)S.grade=g;
+  save();fill();renderRows();
+  const warn=students.filter(needsCheck).length;
+  $('msg').textContent=`✅ 讀到 ${students.length} 位學生（${name}）`+(warn?`，有 ${warn} 位資料空白，下方紅色格子請檢查`:'')+'。請確認年月。';
+}
+function needsCheck(s){return s.v.slice(0,subjectCount()*2).some(x=>x==='')}
+async function readXlsx(buf){
+  const d=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder();
+  let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw 0;
+  const files={};let p=d.getUint32(e+16,true);
+  for(let i=d.getUint16(e+10,true);i>0;i--){
+    const method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),off=d.getUint32(p+42,true);
+    const start=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true);
+    files[td.decode(u.subarray(p+46,p+46+nl))]={method,data:u.subarray(start,start+size)};
+    p+=46+nl+d.getUint16(p+30,true)+d.getUint16(p+32,true);
+  }
+  const xml=async n=>{const f=files[n];if(!f)return null;
+    const t=f.method?await new Response(new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(f.data);
+    return new DOMParser().parseFromString(t,'application/xml')};
+  const all=(n,tag)=>[...n.getElementsByTagNameNS('*',tag)];
+  const text=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+  const ss=await xml('xl/sharedStrings.xml'),strings=ss?all(ss,'si').map(text):[];
+  const sheets=Object.keys(files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>a.match(/\d+/)-b.match(/\d+/));
+  for(const n of sheets){
+    const rows=all(await xml(n),'row').map(r=>{
+      const out=[];
+      all(r,'c').forEach(c=>{
+        const col=[...(c.getAttribute('r')||'').replace(/\d/g,'')].reduce((a,x)=>a*26+x.charCodeAt(0)-64,0)-1;
+        const v=all(c,'v')[0],t=c.getAttribute('t');
+        out[col<0?out.length:col]=t==='s'?strings[+v?.textContent]||'':t==='inlineStr'?text(c):v?v.textContent:'';
+      });
+      return Array.from(out,x=>x||'');
+    });
+    if(rows.some(r=>r.some(c=>c.trim()==='姓名')))return rows;
+  }
+  return [];
+}
+async function loadFile(f,asPrev){
+  if(!f)return;
+  const say=t=>$(asPrev?'prevMsg':'msg').textContent=t;
+  const buf=await f.arrayBuffer();
+  if(/\.xls$/i.test(f.name)){say('⚠️ 舊版 .xls 讀不了，請在 Excel 另存成 .xlsx。');return}
+  if(/\.xlsx$/i.test(f.name)){
+    let rows;try{rows=await readXlsx(buf)}catch(e){console.error(e);$(asPrev?'prevMsg':'msg').textContent='⚠️ 這個 Excel 檔讀不了，請另存成 CSV 再試。原本的資料沒有變動。';return}
+    loadRows(rows,f.name,asPrev);return;
+  }
+  let t;
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('big5').decode(buf)}
+  loadRows(parseCSV(t.replace(/^\uFEFF/,'')),f.name,asPrev);
+}
+const ymOf=n=>{const m=n.match(/(20\d\d)[-_]?(0[1-9]|1[0-2])/);return m?+(m[1]+m[2]):0};
+const ym=f=>ymOf(f.name);
+const hist=new Map();let curYm=0,showHist=false,pick=0;   // 歷次成績只留在這次開啟的網頁裡
+async function loadFiles(list){
+  const f=[...list];
+  if(f.length<2){await loadFile(f[0]);return}
+  if(f.some(x=>!ym(x))||new Set(f.map(ym)).size<f.length){$('msg').textContent='⚠️ 從檔名分不出哪個是上次。請讓檔名帶年月（例如 202605），或一次載一個。';return}
+  f.sort((a,b)=>ym(b)-ym(a));
+  await loadFile(f[0]);await loadFile(f[1],true);
+  for(const x of f.slice(2))await loadFile(x,'hist');
+}
+$('file').onchange=async e=>{await loadFiles(e.target.files);e.target.value=''};
+['dragover','dragleave','drop'].forEach(n=>document.addEventListener(n,e=>{
+  e.preventDefault();$('drop').classList.toggle('over',n==='dragover');
+  if(n==='drop'){const f=e.dataTransfer.files;
+    if(f.length===1&&e.target.closest?.('#prevBar'))loadFile(f[0],true);else if(f.length)loadFiles(f)}
+}));
+
+let prevData=null;
+// 兩邊都有姓名就用姓名比對，否則用班級＋座號；姓名不同絕不配對
+function prevOf(s){
+  if(!prevData)return null;
+  const same=x=>!s.entry||!x.entry||s.entry===x.entry;
+  return prevData.list.find(x=>s.name&&x.name===s.name&&same(x))
+    ||prevData.list.find(x=>s.seat&&x.seat===s.seat&&x.cls===s.cls&&same(x)&&!(s.name&&x.name&&s.name!==x.name))||null;
+}
+const isNum=x=>x!==''&&x!=null&&!isNaN(x);
+const idx=()=>[...Array(subjectCount()).keys()];
+const gain=(s,i)=>{const o=prevOf(s);return o&&isNum(o.v[i*2])&&isNum(s.v[i*2])?+s.v[i*2]-+o.v[i*2]:null};
+const showsPrev=s=>{const o=prevOf(s);return !!(S.showPrev&&o&&idx().some(i=>isNum(o.v[i*2])))};
+// 12月的「未選考」：上次資料證明全都通過過，才寫「先前已經通過」
+function fixSkipped(line,s,shown=idx()){
+  if(S.type!=='growth')return line;
+  const o=prevOf(s),sk=shown.filter(i=>s.v[i*2].includes('未選考'));
+  if(o&&sk.every(i=>o.v[i*2+1]==='通過'))return line;
+  return line.replace(/(表上)?寫「未選考」的科目，是先前已經通過，這次不必再考。/g,'表上寫「未選考」的科目，這次不需施測。');
+}
+// 把 {科目}、{未選考說明} 換成這個孩子的內容
+function fillMarks(line,s,shown=idx()){
+  const names=['國語文','數學','英語'];
+  let t=idx().filter(i=>!(S.hideSkip&&s.v[i*2].includes('未選考'))).map(i=>names[i]);
+  if(!t.length)t=idx().map(i=>names[i]);
+  const list=t.length>1?t.slice(0,-1).join('、')+'和'+t[t.length-1]:t[0];
+  const scope=list+(t.includes('英語')?(t.length>1?'（英語含聽力）':'（含聽力）'):'');
+  const note=shown.some(i=>s.v[i*2].includes('未選考'))
+    ?fixSkipped('表上寫「未選考」的科目，是先前已經通過，這次不必再考。',s,shown):'';
+  return line.replaceAll('{科目}',scope).replaceAll('{未選考說明}',note);
+}
+function fitScope(line,s){
+  if(S.type!=='growth'||!S.hideSkip||!line.includes('範圍'))return line;
+  const names=['國語文','數學','英語'],t=idx().filter(i=>!s.v[i*2].includes('未選考')).map(i=>names[i]);
+  if(!t.length)return line;
+  const list=t.length>1?t.slice(0,-1).join('、')+'和'+t[t.length-1]:t[0];
+  if(!t.includes('英語'))line=line.replace(/，其中英語包含聽力|[（(]含聽力(測驗)?[）)]/g,'');
+  else if(t.length===1)line=line.replace('，其中英語包含聽力','，包含聽力');
+  return line.replace(/國語文(?:[、和及]數學)?(?:[、和及]英語)?/,list);
+}
+// 三個字的姓名取後兩字（楊展臣→展臣），其他用全名
+function given(n){n=n.trim();return /^[\u4e00-\u9fff]{3}$/.test(n)?n.slice(1):n||'孩子'}
+function sheet(s){
+  const heads=S.heads.split(/[,，]/),subs=S.subjects.split(/[,，]/);
+  const title=S.title[S.type].replaceAll('{年}',year).replaceAll('{月}',month);
+  const nums='①②③④⑤⑥⑦⑧⑨⑩';
+  // 這位學生沒有「未選考」的科目時，不印解釋未選考的文字
+  // 兩次都沒考的科目不列出；上次有分數的仍保留
+  const po=showsPrev(s)?prevOf(s):null;
+  let shown=idx().filter(i=>!(S.hideSkip&&s.v[i*2].includes('未選考')&&(!po||!po.v[i*2]||po.v[i*2].includes('未選考'))));
+  if(!shown.length)shown=idx();
+  const skipped=shown.some(i=>s.v[i*2].includes('未選考'));
+  const lines=S.notes[S.style][noteKey()].split('\n').map(x=>x.trim())
+    .map(x=>skipped?x:/^(表上|寫「未選考|「未選考)/.test(x)?'':x.replace(/[，；](表上的)?「未選考」表示[^；。]*/g,''))
+    .filter(Boolean).map(x=>fixSkipped(x,s,shown)).map(x=>fitScope(x,s)).map(x=>fillMarks(x,s,shown)).filter(Boolean).map(x=>x.replaceAll('{鼓勵}',praiseFor(s)).replaceAll('{名}',given(s.name)));
+  const notes=lines.map((x,i,all)=>{
+    if(S.style==='list')return`<div class="n"><span>${nums[i]||i+1}</span><span>${esc(x)}</span></div>`;
+    const c=/敬上$/.test(x)?'right':/[：:]$/.test(x)||all[i-1]==='祝'?'flat':'para';
+    return`<div class="${c}">${esc(x)}</div>`;
+  }).join('');
+  const two=showsPrev(s),o=prevOf(s),cols=two?4:3;
+  // 有上次成績時用兩層標題，清楚分開兩次測驗
+  const testHead=(k,y,m)=>`${k?Math.floor(k/100):y}年${m}<br>${m==='6月'?'篩選':'成長'}測驗`;
+  const pk=two?ymOf(prevData.name):0;
+  const tr=c=>`<tr class="r">${c.map(x=>`<td>${esc(x||'')}</td>`).join('')}</tr>`;
+  const rows=shown.map(i=>tr(two?[subs[i],o.v[i*2]||'—',s.v[i*2],s.v[i*2+1]]:[subs[i],s.v[i*2],s.v[i*2+1]])).join('');
+  return `<div class="sheet ${S.orient==='land'?'land':''}" style="font-family:'${S.font}','Microsoft JhengHei',sans-serif;${sizes(two)}"><table class="slip">
+  <tr class="head"><td colspan="${cols}"><div class="title">${esc(title)}</div><div class="who">${esc(S.whoLabel)}${esc(s.name)}</div></td></tr>
+  ${two?`<tr class="r g1"><td rowspan="2">${esc(heads[0])}</td><td>${testHead(pk,'',prevData.label)}</td><td colspan="2">${testHead(0,year,month+'月')}</td></tr>
+  <tr class="r g2"><td>${esc(heads[1])}</td><td>${esc(heads[1])}</td><td>${esc(heads[2])}</td></tr>`:tr(heads.slice(0,3))}${rows}</table>
+  <div class="below"><div class="notes">${notes}</div>${S.sign.trim()?`<div class="sign">${esc(S.sign)}</div>`:''}</div></div>`;
+}
+// 依紙張大小算出表格各部分尺寸（mm、pt）
+let noteSize=16;
+function sizes(two){
+  const land=S.orient==='land',W=(land?297:210)-16,H=(land?210:297)-16;
+  const box=H*S.share[S.style]/100,hh=box*.27,rh=(box-hh)/(subjectCount()+(two?2.3:1));
+  const pt=mm=>(mm*2.835).toFixed(1)+'pt';
+  const fs=Math.min(rh*.6,W/3/5.2);
+  return `--hh:${hh}mm;--rh:${rh}mm;--fs:${pt(fs)};--tt:${pt(Math.min(hh*.36,W/17))};--wh:${pt(Math.min(hh*.33,W/15))};--sg:${pt(Math.min(W/19,H*.047))};--ns:${noteSize}pt`;
+}
+// 欄內文字太長就縮小；說明文字放到最大但不超出
+function fit(el){
+  el.querySelectorAll('.slip tr:not(.g1):not(.g2) td:not([colspan]),.title,.who').forEach(c=>{
+    c.style.fontSize='';
+    const box=c.closest('td');let n=parseFloat(getComputedStyle(c).fontSize);
+    while(box.scrollWidth>box.clientWidth+1&&n>8)c.style.fontSize=(n-=1)+'px';
+  });
+  const nt=el.querySelector('.notes');let lo=6,hi=48;
+  for(let i=0;i<12;i++){
+    const m=(lo+hi)/2;nt.style.fontSize=m+'pt';
+    const h=[...nt.children].reduce((a,c)=>a+c.offsetHeight,0)+nt.children.length*4;
+    h<=nt.clientHeight?lo=m:hi=m;
+  }
+  noteSize=Math.floor(lo*10)/10;nt.style.fontSize=noteSize+'pt';
+  return nt;
+}
+const SAMPLE={name:'（範例）王小明',on:true,v:['92','通過','缺考','缺考','76','未通過']};
+let big=false;
+const isAbsent=s=>s.v.slice(0,subjectCount()*2).some(x=>x.includes('缺考'));
+function scalePreview(){
+  const w=$('previewWrap'),el=w.firstElementChild;if(!el)return;
+  const k=big?1:Math.min(1,620/el.offsetHeight);
+  w.style.transform=`scale(${k})`;$('previewBox').style.height=el.offsetHeight*k+20+'px';
+  $('zoom').textContent=big?'🔍 縮小預覽':'🔍 放大預覽';
+}
+function skipButton(){
+  const a=students.filter(isAbsent),b=$('skipAbsent');
+  b.hidden=!a.length;
+  b.textContent=a.some(s=>s.on)?`缺考 ${a.length} 位先不印`:`缺考 ${a.length} 位改回要印`;
+}
+function showTab(name){
+  for(const [t,p] of [['tabNotice','paneNotice'],['tabReport','paneReport']]){
+    const on=t===name;$(t).setAttribute('aria-selected',on);$(p).classList.toggle('off',!on);$(p).inert=!on;
+  }
+}
+function buildReview(){
+  const keep={type:S.type,grade:S.grade,style:S.style};
+  const groups=[['12月 成長・四年級','growth',4],['12月 成長・三年級','growth',3],['6月 篩選・三年級','screen',3],['6月 篩選・四年級','screen',4]];
+  const results=[['全部通過',['通過','通過','通過']],['部分通過',['通過','未通過','通過']],['全部未通過',['未通過','未通過','未通過']],['缺考未施測',['缺考','缺考','缺考']]];
+  const fake=m=>({name:'王小明',seat:'',cls:'',on:true,v:m.flatMap(x=>[x==='通過'?'90':x==='未通過'?'60':x,x])});
+  $('review').innerHTML='<h2>📖 全部信件版本</h2><div class="hint">範例名字是「小明」。灰底是依成績自動換的鼓勵段落；按「改這一版」會跳到文字框。</div>'+
+  groups.map(([label,type,grade])=>`<details class="kind"><summary>${label}</summary>${['letter1','letter2','letter3','list'].map(style=>{
+    Object.assign(S,{type,grade,style});
+    const full={v:['90','通過','90','通過','未選考','未選考']},all={v:Array(6).fill('90')};
+    const lines=S.notes[style][noteKey()].split('\n').map(x=>fillMarks(x.includes('{科目}')?fillMarks(x,all):x,full)).filter(x=>x.trim());
+    const body=lines.map(x=>x.includes('{鼓勵}')
+      ?results.map(([t,m])=>`<p class="var"><b>${t}：</b>${esc(x.replaceAll('{鼓勵}',praiseFor(fake(m))).replaceAll('{名}','小明'))}</p>`).join('')
+      :`<p>${esc(x.replaceAll('{名}','小明'))}</p>`).join('');
+    return `<div class="ver"><h4>${style==='list'?'條列版':TONES[style]+'語氣'}　<button data-edit="${type},${grade},${style}">✏️ 改這一版</button></h4>${body}</div>`}).join('')}</details>`).join('');
+  Object.assign(S,keep);
+}
+$('tabNotice').onclick=()=>showTab('tabNotice');
+$('tabReport').onclick=()=>showTab('tabReport');
+$('hideSkip').onchange=e=>{S.hideSkip=e.target.checked;preview()};
+$('zoom').onclick=()=>{big=!big;scalePreview()};
+$('skipAbsent').onclick=()=>{const a=students.filter(isAbsent),to=!a.some(s=>s.on);a.forEach(s=>s.on=to);renderRows()};
+$('reviewBtn').onclick=()=>{const r=$('review');r.hidden=!r.hidden;if(!r.hidden)buildReview()};
+$('review').addEventListener('click',e=>{
+  const d=e.target.dataset.edit;if(!d)return;
+  const [type,grade,style]=d.split(',');
+  if(type!==S.type)month=type==='screen'?'6':'12';
+  Object.assign(S,{type,grade:+grade,style});save();fill();renderRows();
+  $('notes').scrollIntoView({block:'center'});$('notes').focus();
+});
+function preview(){
+  $('prevClear').hidden=!prevData;$('showPrev').checked=S.showPrev;$('hideSkip').checked=S.hideSkip;
+  if(prevData){const n=students.filter(prevOf).length;$('prevMsg').textContent=`✅ ${prevData.label}成績（${prevData.name}）${students.length?`：對到 ${n}／${students.length} 人`:''}`}
+  else if(!$('prevMsg').textContent.startsWith('⚠️'))$('prevMsg').textContent='';
+  cur=Math.max(0,Math.min(cur,students.length-1));
+  $('previewWrap').innerHTML=sheet(students[cur]||SAMPLE);
+  const n=students.filter(s=>s.on).length;
+  $('pos').textContent=students.length?`預覽 ${cur+1}／${students.length}，將印 ${n} 張`:'目前是範例';
+  [...$('rows').children].forEach((tr,i)=>tr.classList.toggle('on',i===cur&&students.length>0));
+  renderReport();renderHist();
+  $('noReport').hidden=students.length>0;skipButton();
+  const nt=fit($('previewWrap').firstElementChild);scalePreview();
+  $('pageCss').textContent=`@page{size:A4 ${S.orient==='land'?'landscape':'portrait'};margin:0}`;
+  if(nt.scrollHeight>nt.clientHeight+2||noteSize<9)$('pos').textContent+='　⚠️ 說明太長，字會很小，請刪減或調低成績表高度';
+}
+const testName=()=>`${year}年${month}月 ${S.type==='growth'?'成長':'篩選'}測驗・${S.grade===4?'四':'三'}年級`;
+function analyse(){
+  const n=subjectCount(),subs=S.subjects.split(/[,，]/).slice(0,n);
+  const many=new Set(students.map(s=>s.cls).filter(Boolean)).size>1;
+  const list=[...students].sort((a,b)=>(+a.cls||0)-(+b.cls||0)||(+a.seat||999)-(+b.seat||999));
+  const id=s=>s.seat?(many?`${s.cls}班`:'')+`${s.seat}號`:'';
+  const who=s=>`${id(s)} ${s.name||'（沒有姓名）'}`.trim();
+  const issues=[],seen={},bad=new Set();
+  const flag=(s,t)=>{issues.push(`${who(s)}：${t}`);bad.add(s)};
+  list.forEach(s=>{
+    if(!s.name)flag(s,'沒有姓名');
+    if(!s.seat)flag(s,'沒有座號');
+    else{const k=s.cls+'-'+s.seat;if(seen[k])flag(s,`座號和 ${seen[k]} 重複`);seen[k]=s.name}
+    subs.forEach((sub,i)=>{
+      const sc=s.v[i*2],ps=s.v[i*2+1],num=sc!==''&&!isNaN(sc);
+      if(sc===''||ps==='')flag(s,`${sub}有空白`);
+      else if(!num&&!SPECIAL.test(sc))flag(s,`${sub}分數「${sc}」看不懂`);
+      else if(num&&(+sc<0||+sc>100))flag(s,`${sub}分數 ${sc} 超出 0–100`);
+      else if(num&&!['通過','未通過'].includes(ps))flag(s,`${sub}有分數，但通過欄是「${ps}」`);
+    });
+  });
+  if(prevData){const miss=list.filter(s=>!prevOf(s));if(miss.length)issues.push(`上次成績裡找不到：${miss.map(who).join('、')}`)}
+  const stats=subs.map((name,i)=>{
+    const has=m=>list.filter(s=>s.v[i*2+1]===m),ok=has('通過'),no=has('未通過');
+    const absent=list.filter(s=>s.v[i*2].includes('缺考')),skip=list.filter(s=>s.v[i*2].includes('未選考'));
+    const nums=[...ok,...no].map(s=>s.v[i*2]).filter(x=>x!==''&&!isNaN(x)).map(Number);
+    const val=a=>a.map(s=>+s.v[i*2]).filter(x=>!isNaN(x));
+    if(ok.length&&no.length&&Math.max(...val(no))>=Math.min(...val(ok)))issues.push(`${name}：有未通過的分數不低於通過的分數，請核對通過欄`);
+    return {name,i,ok,no,absent,skip,avg:nums.length?(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(1):'—'};
+  });
+  const marks=s=>subs.map((_,i)=>s.v[i*2+1]);
+  return {n,subs,list,id,who,issues,bad,stats,
+    allPass:list.filter(s=>marks(s).includes('通過')&&!marks(s).includes('未通過')),
+    fail:list.filter(s=>marks(s).includes('未通過')),
+    absent:list.filter(s=>s.v.slice(0,n*2).some(x=>x.includes('缺考')))};
+}
+function renderReport(){
+  $('reportCard').hidden=!students.length;
+  if(!students.length){$('report').innerHTML='';return}
+  const a=analyse();
+  const tile=(c,label,num)=>`<div class="tile ${c}"><b>${num}</b>${label}</div>`;
+  const chips=(arr,f)=>arr.map(f).join('')||'<span>沒有</span>';
+  const cls=x=>x==='通過'?'p':x==='未通過'?'f':x.includes('缺考')?'a':'';
+  $('report').innerHTML=`<h2 class="rptTitle">${esc(testName())}　班級總覽</h2>
+  <div class="tiles">${tile('t1','學生人數',a.list.length)}${tile('t2','應考科目全過',a.allPass.length)}${tile('t3','有未通過',a.fail.length)}${tile('t4','有缺考',a.absent.length)}${tile('t5','資料待確認',a.bad.size)}</div>
+  <div class="check ${a.issues.length?'':'ok'}">${a.issues.length?`⚠️ 印之前請看一下：<ul>${a.issues.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'✅ 沒有發現空白、重複座號或看不懂的資料'}</div>
+  <h3>各科情形與加強名單</h3>
+  <div class="subs" style="--n:${a.n}">${a.stats.map(t=>{
+    const all=t.ok.length+t.no.length+t.absent.length||1,taken=t.ok.length+t.no.length;
+    const bar=(c,x)=>`<i class="${c}" style="width:${x/all*100}%"></i>`;
+    return `<div class="sub"><b>${esc(t.name)}</b>　通過 ${t.ok.length}／應考 ${taken}
+    <div class="meter">${bar('ok-c',t.ok.length)}${bar('no-c',t.no.length)}${bar('ab-c',t.absent.length)}</div>
+    <div>平均 ${t.avg}　未選考 ${t.skip.length}</div>
+    <div>要加強：${chips(t.no,s=>{const v=+s.v[t.i*2],g=gain(s,t.i);return `<span class="chip ${v>=70?'near':v<50?'low':''}">${esc(a.who(s))} ${esc(s.v[t.i*2])}${g===null?'':g>0?' ↑'+g:g<0?' ↓'+-g:' →'}</span>`})}</div></div>`}).join('')}</div>
+  <div class="hint">黃底粗體＝70 分以上、還沒通過（差一點就過）；紅框＝50 分以下${prevData?'；↑↓→＝和'+esc(prevData.label)+'相比':''}</div>
+  <h3>缺考名單</h3>
+  <div>${chips(a.absent,s=>`<span class="chip ab">${esc(a.who(s))}（${esc(a.subs.filter((_,i)=>s.v[i*2].includes('缺考')).join('、'))}）</span>`)}</div>
+  <h3>全班一覽</h3>
+  <table class="matrix"><thead><tr><th>座號</th><th>姓名</th>${a.subs.map(x=>`<th>${esc(x)}</th>`).join('')}<th>要加強</th></tr></thead><tbody>
+  ${a.list.map(s=>{const k=a.subs.filter((_,i)=>s.v[i*2+1]==='未通過').length;
+    return `<tr><td>${esc(a.id(s).replace('號',''))}</td><td>${esc(s.name)}</td>${a.subs.map((_,i)=>`<td class="${cls(s.v[i*2+1])}">${prevOf(s)&&isNum(prevOf(s).v[i*2])?`<small>${esc(prevOf(s).v[i*2])}→</small>`:''}${esc(s.v[i*2])}</td>`).join('')}<td>${k?k+' 科':''}</td></tr>`}).join('')}
+  <tr class="avg"><td colspan="2">各科平均</td>${a.stats.map(t=>`<td>${t.avg}<small>（${t.ok.length+t.no.length}人）</small></td>`).join('')}<td></td></tr>
+  </tbody></table>
+  <div class="bar binBtn"><button type="button" data-bins class="b-add">📊 ${showBins?'收起':'看'}分數組距</button></div>
+  ${showBins?binTable(a):''}`;
+}
+let showBins=false;   // 平常收起，按了才出現
+const BINS=[['100',100,100],['90–99',90,99.99],['80–89',80,89.99],['70–79',70,79.99],['60–69',60,69.99],['50–59',50,59.99],['49 以下',0,49.99]];
+function binTable(a){
+  return `<h3>分數組距</h3><table class="matrix bins"><thead><tr><th>分數</th>${a.subs.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>
+  ${BINS.map(([label,lo,hi])=>`<tr><td>${label}</td>${a.stats.map(t=>{
+    const hit=[...t.ok,...t.no].filter(s=>{const v=s.v[t.i*2];return isNum(v)&&+v>=lo&&+v<=hi});
+    hit.sort((x,y)=>a.list.indexOf(x)-a.list.indexOf(y));
+    return `<td>${hit.length?`<b>${hit.length} 人</b><small>　${hit.map(s=>esc(a.id(s)||s.name)).join('、')}</small>`:'—'}</td>`}).join('')}</tr>`).join('')}
+  </tbody></table><div class="hint">只算有分數的學生；缺考、未選考不列入平均和組距。</div>`;
+}
+$('report').addEventListener('click',e=>{if(e.target.closest('[data-bins]')){showBins=!showBins;renderReport()}});
+// ───── 個人成長紀錄（老師自己看，不印在通知單上） ─────
+const sameChild=(list,s)=>{const same=x=>!s.entry||!x.entry||s.entry===x.entry;
+  return list.find(x=>s.name&&x.name===s.name&&same(x))
+    ||list.find(x=>s.seat&&x.seat===s.seat&&x.cls===s.cls&&same(x)&&!(s.name&&x.name&&s.name!==x.name))||null};
+function records(){
+  const r=[...hist.values()].filter(x=>x.ym!==curYm);
+  r.push({ym:curYm||+year*100+ +month,list:students});
+  return r.sort((a,b)=>a.ym-b.ym);
+}
+const monthOf=k=>{const m=k%100;return m>=4&&m<=8?6:m};
+const when=k=>`${Math.floor(k/100)}年${monthOf(k)}月`;
+function gradeAt(k,entry){
+  const y=Math.floor(k/100),m=k%100,g=(y-1911)-(m>=8?0:1)-entry+1;
+  return entry&&g>=1&&g<=6?'一二三四五六'[g-1]+(m>=8||m===1?'上':'下'):'';
+}
+function renderHist(){
+  $('histBar').hidden=!students.length;
+  $('histBtn').textContent=showHist?'📈 收起成長紀錄':'📈 看個人成長紀錄';
+  $('hist').hidden=!showHist||!students.length;
+  if($('hist').hidden)return;
+  const recs=records(),a=analyse(),subs=S.subjects.split(/[,，]/).slice(0,3);
+  const kids=a.list.map(s=>({s,rows:recs.map(r=>({ym:r.ym,x:r.list===students?s:sameChild(r.list,s)})).filter(r=>r.x)}));
+  pick=Math.max(0,Math.min(pick,kids.length-1));
+  const done=x=>x==='通過'||x==='未通過';
+  const groups={clear:[],twice:[],back:[],once:[],one:[],many:[],absent:[]};
+  kids.forEach(k=>{
+    let weak=0,miss=0;
+    subs.forEach((sub,i)=>{
+      const t=k.rows.filter(r=>done(r.x.v[i*2+1]));
+      miss+=k.rows.filter(r=>(r.x.v[i*2]||'').includes('缺考')).length;
+      if(!t.length)return;
+      const last=t[t.length-1],before=t[t.length-2];
+      const item={k,text:sub+(last.ym===recs[recs.length-1].ym?'':`，最近一次是${monthOf(last.ym)}月`)};
+      if(last.x.v[i*2+1]==='通過'){if(before&&before.x.v[i*2+1]==='未通過')groups.clear.push(item)}
+      else{weak++;(!before?groups.once:before.x.v[i*2+1]==='未通過'?groups.twice:groups.back).push(item)}
+    });
+    if(weak===1)groups.one.push({k});if(weak>1)groups.many.push({k,text:weak+'科'});
+    if(miss)groups.absent.push({k,text:miss+'次'});
+  });
+  const chip=(g,c)=>g.map(({k,text})=>`<span class="chip ${c}">${k.s.caseMark==='1'?'★':''}${esc(a.who(k.s))}${text?`（${esc(text)}）`:''}</span>`).join('')||'<span>沒有</span>';
+  const line=(t,g,c='')=>`<p><b>${t}</b>　${chip(g,c)}</p>`;
+  const cell=(x,i)=>{const sc=x.v[i*2]||'',ps=x.v[i*2+1]||'';
+    return `<td class="${ps==='通過'?'p':ps==='未通過'?'f':sc.includes('缺考')?'a':''}">${esc(sc||'—')}${done(ps)?`<small>　${ps}</small>`:''}</td>`};
+  const me=kids[pick];
+  const weakNow=k=>subs.some((_,i)=>{const t=k.rows.filter(r=>done(r.x.v[i*2+1]));return t.length&&t[t.length-1].x.v[i*2+1]==='未通過'});
+  const hasCase=kids.some(k=>k.s.caseMark==='1');
+  $('hist').innerHTML=`<h2>📈 個人成長紀錄</h2>
+  <div class="hint">只給老師看，不會印在通知單上。目前有 ${recs.length} 次成績：${recs.map(r=>when(r.ym)).join('、')}。檔名要帶年月，例如 202512。</div>
+  <div class="bar"><button type="button" data-hist="add" class="b-soft">＋ 加入更早的成績（可一次選多個）</button></div>
+  <div class="who-pick">${kids.map((k,n)=>`<button type="button" data-kid="${n}" aria-pressed="${n===pick}">${k.s.caseMark==='1'?'★':''}${esc(a.who(k.s))}</button>`).join('')}</div>
+  ${me?`<h3>${esc(a.who(me.s))}</h3><table class="matrix"><thead><tr><th>測驗時間</th><th>年級</th>${subs.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>
+  ${me.rows.map(r=>`<tr><td>${when(r.ym)}</td><td>${gradeAt(r.ym,+(r.x.entry||me.s.entry))}</td>${subs.map((_,i)=>cell(r.x,i)).join('')}</tr>`).join('')}</tbody></table>`:''}
+  <h3>狀態分類</h3>
+  ${line('🎉 這次過關了',groups.clear)}
+  ${line('🔴 連續兩次以上沒過',groups.twice,'low')}
+  ${line('↩️ 上次通過、這次沒過',groups.back,'near')}
+  ${line('🟡 沒過（目前只有一次紀錄）',groups.once,'near')}
+  ${line('缺考累計',groups.absent,'ab')}
+  <h3>跨科情形</h3>
+  ${line('一科要加強',groups.one)}
+  ${line('兩科以上要加強',groups.many,'low')}
+  ${hasCase?`<h3>★ 個案（檔案標 1）</h3>
+  ${line('個案・仍有科目沒過',kids.filter(k=>k.s.caseMark==='1'&&weakNow(k)).map(k=>({k})))}
+  ${line('個案・目前沒有沒過的科目',kids.filter(k=>k.s.caseMark==='1'&&!weakNow(k)).map(k=>({k})))}
+  ${line('非個案・有科目沒過',kids.filter(k=>k.s.caseMark!=='1'&&weakNow(k)).map(k=>({k})))}`:''}
+  <h3>班級趨勢（通過／應考）</h3>
+  <table class="matrix"><thead><tr><th>測驗時間</th>${subs.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>
+  ${recs.map(r=>{const mine=kids.map(k=>k.rows.find(q=>q.ym===r.ym)).filter(Boolean);
+    return `<tr><td>${when(r.ym)}</td>${subs.map((_,i)=>{const t=mine.filter(q=>done(q.x.v[i*2+1])),ok=t.filter(q=>q.x.v[i*2+1]==='通過').length;
+      return `<td>${t.length?`${ok}／${t.length}<small>　${Math.round(ok/t.length*100)}%</small>`:'—'}</td>`}).join('')}</tr>`}).join('')}</tbody></table>
+  <div class="hint">每次題目和應考的人不同，分數和通過率只能當參考。</div>`;
+}
+$('histBtn').onclick=()=>{showHist=!showHist;renderHist()};
+$('hist').addEventListener('click',e=>{
+  if(e.target.closest('[data-hist]'))$('histFile').click();
+  const b=e.target.closest('[data-kid]');if(b){pick=+b.dataset.kid;renderHist()}
+});
+$('histFile').onchange=async e=>{
+  for(const f of [...e.target.files]){
+    if(!ym(f)){$('prevMsg').textContent='⚠️ 檔名沒有年月，沒有加入：'+f.name;continue}
+    if(ym(f)!==curYm)await loadFile(f,'hist');
+  }
+  e.target.value='';
+};
+function summaryText(){
+  const a=analyse(),line=(t,arr)=>`${t}（${arr.length}）：${arr.map(a.who).join('、')||'無'}`;
+  return [testName(),`人數 ${a.list.length}`,line('應考科目全過',a.allPass),...a.stats.map(t=>line(t.name+'要加強',t.no)),line('缺考',a.absent)].join('\n');
+}
+function renderRows(){
+  $('rows').innerHTML=students.map((s,i)=>`<tr data-i="${i}" class="${s.on?'':'off'}">
+  <td><input type="checkbox" data-k="on" ${s.on?'checked':''} aria-label="列印"></td>
+  <td><input type="text" data-k="seat" value="${esc(s.seat||'')}" aria-label="座號"></td>
+  <td><input type="text" data-k="name" value="${esc(s.name)}" aria-label="姓名"></td>
+  ${s.v.map((x,j)=>`<td><input type="text" data-k="${j}" value="${esc(x)}" class="${x===''&&j<subjectCount()*2?'warn':''}"></td>`).join('')}
+  <td><button data-del>移除</button></td></tr>`).join('')||'<tr><td colspan="10">載入檔案後，學生會列在這裡</td></tr>';
+  preview();
+}
+$('rows').addEventListener('input',e=>{
+  const tr=e.target.closest('tr'),k=e.target.dataset.k;if(!k)return;
+  const s=students[tr.dataset.i];
+  if(k==='on'){s.on=e.target.checked;tr.classList.toggle('off',!s.on)}
+  else if(k==='name'||k==='seat')s[k]=e.target.value;
+  else{s.v[k]=e.target.value;e.target.classList.toggle('warn',e.target.value===''&&k<subjectCount()*2)}
+  cur=+tr.dataset.i;preview();
+});
+$('rows').addEventListener('click',e=>{
+  const tr=e.target.closest('tr[data-i]');if(!tr)return;
+  if(e.target.matches('[data-del]')){students.splice(+tr.dataset.i,1);renderRows()}
+  else{cur=+tr.dataset.i;preview()}
+});
+$('add').onclick=()=>{students.push({name:'',seat:'',cls:'',on:true,v:['','','','','','']});cur=students.length-1;renderRows()};
+$('all').onclick=()=>{students.forEach(s=>s.on=true);renderRows()};
+$('none').onclick=()=>{students.forEach(s=>s.on=false);renderRows()};
+$('prev').onclick=()=>{cur--;preview()};
+$('next').onclick=()=>{cur++;preview()};
+
+function fill(){
+  $('typeBtn').textContent=TYPES[S.type].label;
+  $('year').value=year;$('month').value=month;
+  $('title').value=S.title[S.type];$('notes').value=S.notes[S.style][noteKey()];
+  $('gradeBtn').textContent=(S.grade===4?'四':'三')+'年級版 ⇄';
+  $('noteHint').textContent='現在是'+(S.style!=='list'?'✉️ 書信版・'+TONES[S.style]+'語氣（一行一段，{名}、{科目}、{未選考說明}、{鼓勵} 會自動填入）':'☰ 條列版（一行一點，最後一行印粗體）')+'。各版本改過的文字會分開記住。';
+  for(const k of ['sign','font','heads','subjects','whoLabel'])$(k).value=S[k];
+  $('share').value=S.share[S.style];$('shareOut').textContent=S.share[S.style]+'%';$('orient').textContent=(S.orient==='land'?'橫式':'直式')+' ⇄';
+}
+$('prevBtn').onclick=()=>$('prevFile').click();
+$('prevFile').onchange=e=>{loadFile(e.target.files[0],true);e.target.value=''};
+$('prevClear').onclick=()=>{const k=ymOf(prevData.name);if(k!==curYm)hist.delete(k);prevData=null;renderRows()};
+$('showPrev').onchange=e=>{S.showPrev=e.target.checked;save();preview()};
+$('typeBtn').onclick=()=>{S.type=S.type==='growth'?'screen':'growth';month=S.type==='screen'?'6':'12';save();fill();renderRows()};
+$('year').oninput=e=>{year=e.target.value;preview()};
+$('month').oninput=e=>{month=e.target.value;preview()};
+$('title').oninput=e=>{S.title[S.type]=e.target.value;save();preview()};
+$('notes').oninput=e=>{S.notes[S.style][noteKey()]=e.target.value;save();preview()};
+for(const k of ['sign','font','heads','subjects','whoLabel'])$(k).addEventListener('input',e=>{S[k]=e.target.value;save();fill();preview()});
+$('reset').onclick=()=>{const t=S.type;S=defaults();S.type=t;save();fill();preview()};
+
+$('orient').onclick=()=>{S.orient=S.orient==='land'?'port':'land';save();fill();preview()};
+$('share').oninput=e=>{S.share[S.style]=+e.target.value;save();fill();preview()};
+$('letter').onclick=()=>{const t=Object.keys(TONES);S.style=t[(t.indexOf(S.style)+1)%t.length];save();fill();preview()};
+$('listBtn').onclick=()=>{S.style='list';save();fill();preview()};
+$('gradeBtn').onclick=()=>{S.grade=S.grade===3?4:3;save();fill();renderRows()};
+let oldTitle=document.title,reportMode=false;
+$('printReport').onclick=()=>{reportMode=true;document.fonts.ready.then(()=>window.print())};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(summaryText());$('copyMsg').textContent='✅ 已複製，可以直接貼上'}
+  catch(e){$('copyMsg').textContent='⚠️ 這個瀏覽器不讓網頁複製，請用「列印總覽」'}
+};
+$('export').onclick=async()=>{
+  const blob=new Blob([JSON.stringify(pack(),null,1)],{type:'application/json'}),name='test-notice-settings.json';
+  if(window.showSaveFilePicker){
+    try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'設定檔',accept:{'application/json':['.json']}}]});
+      const w=await h.createWritable();await w.write(blob);await w.close();$('setMsg').textContent='✅ 設定已存好';return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name;l.click();
+  setTimeout(()=>URL.revokeObjectURL(l.href),1000);$('setMsg').textContent='✅ 已下載到「下載」資料夾，可拖到雲端硬碟保存';
+};
+$('import').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||!TYPES[o.type]||typeof o.notes!=='object')throw 0;
+    S=unpack(o);save();fill();renderRows();$('setMsg').textContent='✅ 設定已匯入'}
+  catch(x){$('setMsg').textContent='⚠️ 這不是通知單的設定檔，原本的設定沒有變動'}
+};
+function buildPrint(){
+  if(reportMode&&students.length){
+    renderReport();
+    $('printArea').innerHTML=`<div class="report">${$('report').innerHTML}</div>`;
+    $('pageCss').textContent='@page{size:A4 portrait;margin:10mm}';
+    oldTitle=document.title;document.title=`class-summary-${year}${String(month).padStart(2,'0')}`;return;
+  }
+  const list=students.filter(s=>s.on);
+  preview(); // 先量好說明文字大小，再套到每一張
+  const P=$('printArea');P.innerHTML=(students.length?list:[SAMPLE]).map(sheet).join('');
+  // 在畫面外量每張表格，長姓名或長文字自動縮小
+  P.style.cssText='display:block;position:absolute;left:-9999px;top:0';
+  const keep=noteSize;[...P.children].forEach(fit);noteSize=keep;
+  P.style.cssText='';
+  oldTitle=document.title;
+  document.title=`${TYPES[S.type].file}-${year}${String(month).padStart(2,'0')}`;
+}
+window.addEventListener('beforeprint',buildPrint);
+window.addEventListener('afterprint',()=>{document.title=oldTitle;$('printArea').innerHTML='';if(reportMode){reportMode=false;preview()}});
+$('print').onclick=()=>{
+  if(students.length&&!students.some(s=>s.on)){$('pos').textContent='⚠️ 沒有勾選任何學生';return}
+  document.fonts.ready.then(()=>window.print());
+};
+fill();showTab('tabNotice');renderRows();
+document.fonts.ready.then(preview);
+document.fonts.onloadingdone=()=>preview();
+</script>
+</body>
+</html>
